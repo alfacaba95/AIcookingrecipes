@@ -3,12 +3,13 @@
   <circle cx="300" cy="300" r="230" fill="#1E7A4C"/>
   <g transform="translate(300,300) scale(0.52) translate(-512,-510)">
   <g fill="#FFF6E9">
-    <rect x="402" y="250" width="44" height="240" rx="22"/>
-    <rect x="578" y="250" width="44" height="240" rx="22"/>
-    <path d="M402,450 L622,450 L622,505 C622,560 580,592 547,602 L477,602 C444,592 402,560 402,505 Z"/>
+    <rect x="382" y="330" width="44" height="160" rx="22"/>
+    <rect x="454" y="290" width="44" height="200" rx="22"/>
+    <rect x="526" y="250" width="44" height="240" rx="22"/>
+    <rect x="598" y="195" width="44" height="295" rx="22"/>
+    <path d="M382,450 L642,450 L642,505 C642,560 590,592 547,602 L477,602 C434,592 382,560 382,505 Z"/>
     <rect x="477" y="580" width="70" height="265" rx="35"/>
   </g>
-  <path d="M512,175 C575,240 585,340 512,440 C439,340 449,240 512,175 Z" fill="#B8E05A"/>
-  <path d="M512,230 L512,425" stroke="#1E7A4C" stroke-width="10" stroke-linecap="round"/></g>
+</g>
   <text x="590" y="320" font-family="Inter Display" font-weight="900" font-size="190" fill="#1E7A4C" letter-spacing="-4">Fit Fork</text>
   <text x="596" y="420" font-family="Inter" font-weight="600" font-size="58" fill="#FF8A3D">Quick. Healthy. High-protein.</text></svg>
