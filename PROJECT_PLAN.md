@@ -34,3 +34,16 @@
 - YouTube (July 2026 update): channels of generic, repetitive or template-based content are removed from the Partner Program. Vary hooks, angles and tips.
 - TikTok Creator Rewards: 10K followers, 100K views in 30 days, videos of 60s+.
 - No copyrighted music; use royalty-free or generated tracks.
+
+## Code
+
+| Path | What it does |
+|---|---|
+| `fitfork/recipe.py` | Reads a recipe page and pulls out ingredients, steps, time and nutrition from its schema.org data |
+| `fitfork/plan.py` | Asks Claude for a shot-by-shot video plan in English and Spanish (image and motion prompts, on-screen text, voiceover lines, captions per platform) |
+| `fitfork/assemble.py` | Builds the final 1080×1920 video with FFmpeg: hook over shot 1, branded text cards, end card, music |
+| `scripts/demo_assemble.py` | Renders a demo with placeholder clips (`output/demo_en.mp4`, `output/demo_es.mp4`) |
+
+Setup: `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`, then `.venv/bin/python -m pytest`.
+
+Still to build once keys are in: kie.ai image and video generation, music, Google Sheet queue, treg.to posting, daily schedule.
