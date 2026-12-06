@@ -44,6 +44,11 @@ Target 50 to 60 seconds.
 - Short: amounts, temperatures (°F and °C), times. Max about 6 words.
 - Spanish is neutral Latin American, with ingredient names understood across Mexico, the US and South America.
 
+## Recipe choice
+- Whole foods, healthy and high-protein (25 g or more per serving).
+- Simple: about 12 ingredients or fewer and 30 minutes or less. The Harissa bowl (31 ingredients, 1 h 40 min)
+  was rated 8/10 for complexity: too much. Aim for 5/10 or lower.
+
 ## Recipe
 - Rewrite the steps in our own words. Keep amounts accurate. Do not copy the source's text.
 - Use the source's nutrition when it has it; otherwise estimate carefully.
@@ -64,3 +69,5 @@ Target 50 to 60 seconds.
 - 2026-12-06: Toppings as whole + already cut, no cutting action; marinating must visibly coat the food;
   cooking shows the food going into the oven/grill/pan; plating in phases (base, protein, toppings, dressing, extras);
   rustic, warm, vintage wooden table as the background.
+- 2026-12-06: Harissa bowl rated 8/10 for complexity (too many ingredients, too long). Prefer whole-food recipes
+  with about 12 ingredients or fewer, ready in 30 minutes or less.
