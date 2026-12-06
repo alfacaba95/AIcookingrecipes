@@ -33,9 +33,17 @@ class RecipeNotFound(Exception):
 
 
 def fetch_recipe(url: str, timeout: float = 20) -> Recipe:
-    resp = requests.get(url, headers={"User-Agent": USER_AGENT}, timeout=timeout)
-    resp.raise_for_status()
-    return parse_recipe_html(resp.text, url)
+    """Fetch directly; if the site or the network blocks that, fetch through treg's scraper."""
+    try:
+        resp = requests.get(url, headers={"User-Agent": USER_AGENT}, timeout=timeout)
+        resp.raise_for_status()
+        html = resp.text
+    except requests.RequestException:
+        from . import treg
+        data = treg.call("crawl4ai.web.scrape", "POST",
+                         json={"url": url, "format": "html", "timeout": 60}, timeout=120).json()
+        html = data.get("html") or ""
+    return parse_recipe_html(html, url)
 
 
 def parse_recipe_html(html: str, url: str) -> Recipe:
