@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import subprocess
 import tempfile
-from dataclasses import dataclass
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
@@ -20,13 +19,6 @@ BRANDS = {
     "en": {"name": "Fit Fork", "follow": "Follow for a new recipe every day"},
     "es": {"name": "Tenedor Fit", "follow": "Síguenos: una receta nueva cada día"},
 }
-
-
-@dataclass
-class Segment:
-    clip: Path
-    overlay: str
-    duration: float
 
 
 def _font(name: str, size: int) -> ImageFont.FreeTypeFont:
@@ -91,52 +83,178 @@ def render_end_card(lang: str, out: Path) -> Path:
     return out
 
 
+def _pill(d: ImageDraw.ImageDraw, x: float, y: float, text: str, bg, fg, clock: bool = False) -> float:
+    """Draw a rounded badge; returns its width. clock=True adds a small clock icon."""
+    font = _font("Inter-Bold.otf", 50)
+    icon = 56 if clock else 0
+    w = d.textlength(text, font=font) + 64 + icon
+    d.rounded_rectangle([x, y, x + w, y + 84], radius=42, fill=bg)
+    if clock:
+        cx, cy, r = x + 32 + 21, y + 42, 21
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], outline=fg, width=5)
+        d.line([cx, cy, cx, cy - 13], fill=fg, width=5)
+        d.line([cx, cy, cx + 10, cy], fill=fg, width=5)
+    d.text((x + 32 + icon, y + 12), text, font=font, fill=fg)
+    return w
+
+
+def _badges(d: ImageDraw.ImageDraw, y: float, protein: str, time: str) -> None:
+    font = _font("Inter-Bold.otf", 50)
+    w1 = d.textlength(protein, font=font) + 64
+    w2 = d.textlength(time, font=font) + 64 + 56
+    x = (W - (w1 + 24 + w2)) / 2
+    _pill(d, x, y, protein, ORANGE + (255,), CREAM)
+    _pill(d, x + w1 + 24, y, time, CREAM + (245,), GREEN, clock=True)
+
+
+def render_hook(title: str, protein: str, time: str, out: Path) -> Path:
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    font = _font("InterDisplay-Black.otf", 88)
+    lines = _wrap(d, title, font, 880)
+    line_h = int(font.size * 1.12)
+    box_w = max(d.textlength(l, font=font) for l in lines) + 88
+    box_h = line_h * len(lines) + 60
+    x0, y0 = (W - box_w) / 2, 300
+    d.rounded_rectangle([x0, y0, x0 + box_w, y0 + box_h], radius=36, fill=GREEN + (240,))
+    for i, l in enumerate(lines):
+        d.text(((W - d.textlength(l, font=font)) / 2, y0 + 30 + i * line_h - 7), l, font=font, fill=CREAM)
+    _badges(d, y0 + box_h + 28, protein, time)
+    img.save(out)
+    return out
+
+
+LABELS = {
+    "en": {"ingredients": "Ingredients", "per": "Per serving", "kcal": "calories", "protein": "protein",
+           "carbs": "carbs", "fat": "fat", "full": "Full recipe in the caption"},
+    "es": {"ingredients": "Ingredientes", "per": "Por porción", "kcal": "calorías", "protein": "proteína",
+           "carbs": "carbohidratos", "fat": "grasa", "full": "Receta completa en la descripción"},
+}
+
+
+def render_ingredient_card(lang: str, items: list[str], servings: str, time: str, out: Path) -> Path:
+    """Cream card over the lower part of the flat-lay, clear of the platforms' buttons."""
+    lab = LABELS[lang]
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    head = _font("InterDisplay-Black.otf", 72)
+    meta = _font("Inter-Bold.otf", 40)
+    size = 42 if len(items) <= 10 else 38
+    body = _font("Inter-SemiBold.otf", size)
+    lines = []
+    for it in items:
+        wrapped = _wrap(d, it, body, 820)
+        lines += [("• " if i == 0 else "  ") + l for i, l in enumerate(wrapped)]
+    line_h = int(size * 1.32)
+    card_h = 70 + 80 + 64 + 30 + line_h * len(lines) + 50
+    x0, x1 = 70, W - 70
+    y0 = min(560, 1490 - card_h)
+    d.rounded_rectangle([x0, y0, x1, y0 + card_h], radius=40, fill=CREAM + (244,))
+    d.text((x0 + 56, y0 + 50), lab["ingredients"], font=head, fill=GREEN)
+    d.text((x0 + 56, y0 + 150), f"{servings}  ·  {time}", font=meta, fill=ORANGE)
+    for i, l in enumerate(lines):
+        d.text((x0 + 56, y0 + 244 + i * line_h), l, font=body, fill=(40, 52, 45))
+    img.save(out)
+    return out
+
+
+def render_recap(lang: str, title: str, macros: dict, servings: str, time: str, out: Path) -> Path:
+    """Recipe recap with macros per serving, over a dimmed shot of the finished dish."""
+    lab = LABELS[lang]
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 110))
+    d = ImageDraw.Draw(img)
+    x0, x1, y0 = 80, W - 80, 380
+    tfont = _font("InterDisplay-Black.otf", 66)
+    tlines = _wrap(d, title, tfont, x1 - x0 - 100)
+    card_h = 60 + len(tlines) * 76 + 30 + 60 + 2 * 230 + 20 + 110 + 50
+    d.rounded_rectangle([x0, y0, x1, y0 + card_h], radius=44, fill=CREAM + (250,))
+    y = y0 + 54
+    for l in tlines:
+        d.text(((W - d.textlength(l, font=tfont)) / 2, y), l, font=tfont, fill=GREEN)
+        y += 76
+    y += 24
+    sfont = _font("Inter-Bold.otf", 42)
+    sub = f"{lab['per']}  ·  {servings}  ·  {time}"
+    d.text(((W - d.textlength(sub, font=sfont)) / 2, y), sub, font=sfont, fill=ORANGE)
+    y += 80
+    tiles = [(f"{macros['calories']}", lab["kcal"]), (f"{macros['protein_g']} g", lab["protein"]),
+             (f"{macros['carbs_g']} g", lab["carbs"]), (f"{macros['fat_g']} g", lab["fat"])]
+    tw, th, gap = (x1 - x0 - 100 - 30) / 2, 210, 30
+    big, small = _font("InterDisplay-Black.otf", 84), _font("Inter-SemiBold.otf", 40)
+    for i, (num, name) in enumerate(tiles):
+        tx = x0 + 50 + (i % 2) * (tw + gap)
+        ty = y + (i // 2) * (th + 20)
+        fill = GREEN if i == 1 else (233, 242, 228)
+        fg_num, fg_lab = (CREAM, CREAM) if i == 1 else (GREEN, (70, 90, 78))
+        d.rounded_rectangle([tx, ty, tx + tw, ty + th], radius=30, fill=fill)
+        d.text((tx + (tw - d.textlength(num, font=big)) / 2, ty + 28), num, font=big, fill=fg_num)
+        d.text((tx + (tw - d.textlength(name, font=small)) / 2, ty + 138), name, font=small, fill=fg_lab)
+    y += 2 * (th + 20) + 40
+    ffont = _font("Inter-SemiBold.otf", 40)
+    d.text(((W - d.textlength(lab["full"], font=ffont)) / 2, y), lab["full"], font=ffont, fill=(70, 90, 78))
+    img.save(out)
+    return out
+
+
 def _run(args: list[str]) -> None:
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *args], check=True)
 
 
+def _duration(path: Path) -> float:
+    r = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
+                        str(path)], capture_output=True, text=True, check=True)
+    return float(r.stdout.strip())
+
+
 _ENCODE = ["-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p", "-r", str(FPS)]
+_FIT = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1"
 
 
-def _clip_segment(clip: Path, overlay_png: Path, duration: float, out: Path) -> None:
-    vf = (f"[0:v]scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},"
-          f"fps={FPS},setsar=1[v];[v][1:v]overlay=0:0")
+def clip_part(clip: Path, overlay_png: Path, duration: float, out: Path) -> Path:
+    """A generated clip, sped up (Tasty-style) to fit the duration, with the overlay on top."""
+    factor = duration / _duration(clip)
+    vf = f"[0:v]setpts={factor:.4f}*PTS,{_FIT},fps={FPS}[v];[v][1:v]overlay=0:0"
     _run(["-i", str(clip), "-i", str(overlay_png), "-filter_complex", vf,
           "-t", f"{duration:.2f}", "-an", *_ENCODE, str(out)])
+    return out
 
 
-def _still_segment(png: Path, duration: float, out: Path) -> None:
+def still_part(image: Path, overlay_png: Path | None, duration: float, out: Path,
+               zoom: float = 0.07) -> Path:
+    """A photo with a slow push-in, with an optional overlay on top."""
+    n = max(1, round(duration * FPS))
+    vf = (f"[0:v]scale={2 * W}:{2 * H}:force_original_aspect_ratio=increase,crop={2 * W}:{2 * H},"
+          f"zoompan=z='1+{zoom}*on/{n}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={n}:s={W}x{H}:fps={FPS},"
+          f"setsar=1[v]")
+    inputs = ["-loop", "1", "-i", str(image)]
+    if overlay_png:
+        inputs += ["-i", str(overlay_png)]
+        vf += ";[v][1:v]overlay=0:0[o]"
+        last = "[o]"
+    else:
+        last = "[v]"
+    _run([*inputs, "-filter_complex", vf, "-map", last, "-frames:v", str(n), "-an", *_ENCODE, str(out)])
+    return out
+
+
+def card_part(png: Path, duration: float, out: Path) -> Path:
     _run(["-loop", "1", "-i", str(png), "-vf", f"scale={W}:{H},setsar=1",
           "-t", f"{duration:.2f}", "-an", *_ENCODE, str(out)])
+    return out
 
 
-def assemble(segments: list[Segment], lang: str, out: Path,
-             hook: str | None = None, music: Path | None = None,
-             end_card_s: float = 3.0) -> Path:
-    """Build the final video. The hook is drawn over the first segment."""
+def join(parts: list[Path], out: Path, music: Path | None = None) -> Path:
+    """Concatenate finished parts and lay the music under them."""
     out.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
-        tmp = Path(tmp)
-        parts = []
-        for i, seg in enumerate(segments):
-            is_hook = i == 0 and bool(hook)
-            png = render_overlay(hook if is_hook else seg.overlay, tmp / f"ov{i}.png", hook=is_hook)
-            part = tmp / f"seg{i}.mp4"
-            _clip_segment(seg.clip, png, seg.duration, part)
-            parts.append(part)
-        end = tmp / "end.mp4"
-        _still_segment(render_end_card(lang, tmp / "end.png"), end_card_s, end)
-        parts.append(end)
-
-        listing = tmp / "list.txt"
-        listing.write_text("".join(f"file '{p}'\n" for p in parts))
-        video = tmp / "video.mp4"
+        listing = Path(tmp) / "list.txt"
+        listing.write_text("".join(f"file '{p.resolve()}'\n" for p in parts))
+        video = Path(tmp) / "video.mp4"
         _run(["-f", "concat", "-safe", "0", "-i", str(listing), "-c", "copy", str(video)])
-
-        total = sum(s.duration for s in segments) + end_card_s
+        total = _duration(video)
         if music:
             audio_in = ["-stream_loop", "-1", "-i", str(music)]
-            af = f"volume=0.7,afade=t=in:d=0.5,afade=t=out:st={total - 2:.2f}:d=2"
+            af = f"volume=0.7,afade=t=in:d=0.3,afade=t=out:st={total - 1.5:.2f}:d=1.5"
         else:
             audio_in = ["-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo"]
             af = "anull"

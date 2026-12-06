@@ -13,13 +13,30 @@ MODEL = "claude-opus-5-5"
 
 
 class Shot(BaseModel):
-    duration_s: float = Field(description="6 to 8 seconds; Veo clips are 8 s, so never more than 8.")
-    image_prompt: str = Field(description="Prompt for the first-frame still image (English).")
-    motion_prompt: str = Field(description="Prompt for animating that image into a video clip (English).")
-    overlay_en: str = Field(description="Short on-screen text, max ~6 words, e.g. '2 cups Greek yogurt'.")
-    overlay_es: str = Field(description="Same on-screen text in neutral Latin American Spanish.")
-    voiceover_en: str = Field(description="One spoken line for this shot, fits in the shot's duration.")
-    voiceover_es: str = Field(description="Same spoken line in neutral Latin American Spanish.")
+    kind: Literal["clip", "still", "pair"] = Field(description=(
+        "clip: one short animated action (whisking, tossing, shaking). "
+        "still: a single photo with a slow zoom (finished components, side-by-side results). "
+        "pair: a quick before/after cut, e.g. raw on the pan then baked."))
+    image_prompt: str = Field(description="Overhead photo of the first frame. Describe the food, vessel and props. English.")
+    image_after_prompt: str | None = Field(None, description="pair only: the 'after' photo, same pan and position.")
+    motion_prompt: str | None = Field(None, description="clip only: one simple continuous hand action, glossy appetizing result.")
+    seconds: float = Field(description="clip and still: 2.5 to 3. pair: 3.5 total.")
+    overlay_en: str = Field(description="Short on-screen text, max ~6 words: amounts, temperature or time.")
+    overlay_es: str
+
+
+class BuildStage(BaseModel):
+    contents: str = Field(description="What is in the serving bowl at this stage, e.g. 'only brown rice'. "
+                                      "The last stage is the finished dish: write 'finished'.")
+    overlay_en: str
+    overlay_es: str
+
+
+class Macros(BaseModel):
+    calories: int
+    protein_g: int
+    carbs_g: int
+    fat_g: int
 
 
 class PlatformCopy(BaseModel):
@@ -32,15 +49,22 @@ class PlatformCopy(BaseModel):
 
 
 class VideoPlan(BaseModel):
+    """Fixed Tasty-style structure: hook, ingredient card, steps, bowl build, recipe recap, end card."""
     title_en: str
     title_es: str
-    hook_en: str = Field(description="Text shown over the first shot, max ~6 words.")
+    hook_en: str = Field(description="Max ~6 words over the finished dish: why watch (speed, protein, a twist).")
     hook_es: str
-    ingredients_en: list[str]
+    time_en: str = Field(description="Total time, e.g. '25 min' or '1 h 40 min'.")
+    time_es: str
+    servings_en: str = Field(description="e.g. 'Serves 4'.")
+    servings_es: str = Field(description="e.g. '4 porciones'.")
+    macros: Macros = Field(description="Per serving. Use the source's nutrition when given; otherwise estimate carefully.")
+    ingredients_en: list[str] = Field(description="Ingredient card: 8 to 12 short lines, combine minor items.")
     ingredients_es: list[str]
-    steps_en: list[str] = Field(description="Steps rewritten in our own words, not copied from the source.")
-    steps_es: list[str]
-    shots: list[Shot]
+    hero_prompt: str = Field(description="The finished dish, overhead. Used for the hook, the last build stage and the recap.")
+    flatlay_prompt: str = Field(description="All raw ingredients in small bowls, overhead flat-lay.")
+    shots: list[Shot] = Field(description="4 to 7 cooking steps. Show results, not slow prep like cutting.")
+    build: list[BuildStage] = Field(description="3 to 5 plating stages ending with 'finished'; empty if not plated.")
     copy_en: PlatformCopy
     copy_es: PlatformCopy
     music_mood: Literal["upbeat", "chill", "cozy", "energetic"]
@@ -49,26 +73,30 @@ class VideoPlan(BaseModel):
 SYSTEM = """You plan short vertical recipe videos for the Fit Fork (English) and Tenedor Fit (Spanish) channels.
 
 Brand: quick, healthy, high-protein recipes, sometimes from different countries.
-Look: overhead "hands only" cooking shots on a clean light countertop, natural daylight, appetizing close-ups. No faces. Same countertop, bowls and hand style in every shot so the clips match.
 
-Video rules:
-- Total length 60 to 75 seconds, made of 9 to 11 shots of 6 to 8 seconds each.
-- Shot 1 shows the finished dish, the most appetizing angle, with the hook over it. The hook gives a reason to watch (speed, protein, few ingredients, a twist), not just the dish name.
-- Then ingredients, then each cooking step, then a final reveal/bite shot.
-- On-screen text is short and readable on a phone: ingredient amounts, key steps, protein per serving when known.
-- Vary hooks, angles and phrasing from video to video; never fall into a fixed template.
+Every video has the same structure, rendered by our template:
+1. Hook (3 s): the finished dish, the hook text, protein and total-time badges.
+2. Ingredient card (5 s): flat-lay of the ingredients with the list, servings and time.
+3. Cooking steps (about 3 s each, 4 to 7 of them).
+4. Plating build (stop-motion of the bowl or plate filling up), if the dish is plated.
+5. Recipe recap with macros per serving (5 s), then the end card.
+Target 35 to 50 seconds.
+
+Shot rules:
+- The camera is always directly overhead on the same white marble counter. Every image shares one look.
+- Show results and the satisfying moments: glossy sauces being whisked, food going into and coming out of the oven.
+- Never show slow prep like chopping or cutting. Show the result instead (for example a whole cooked piece next to the cubed pieces).
+- Sauces, marinades and dressings must look smooth, glossy and fully blended.
+- Images: no hands, no text. Motion prompts: hands only, no faces.
+- On-screen text is short: amounts, temperatures, times.
 
 Recipe rules:
 - Rewrite the steps in your own words. Keep amounts accurate. Do not copy the source's text.
 - If a step is unsafe or the amounts look wrong, fix it and keep the dish faithful.
-- Spanish is neutral Latin American: use common ingredient names understood across Mexico, the US and South America.
+- Spanish is neutral Latin American: common ingredient names understood across Mexico, the US and South America.
+- Temperatures in both °F and °C.
 
-Prompt rules for image_prompt and motion_prompt:
-- Describe the scene concretely: ingredients, vessel, action, camera (top-down or 45 degrees), lighting.
-- Vertical 9:16 framing. Photorealistic. No text, logos, or watermarks in the image.
-- motion_prompt describes one simple continuous action that fits in the shot (pouring, stirring, sprinkling, slicing).
-
-Captions: credit the original recipe with "Inspired by" and the source site's name. Mention the AI-made visuals only if asked; platform AI labels are set separately. 5 to 10 relevant hashtags per language."""
+Captions: credit the original recipe with "Inspired by" and the source site's name and link. 5 to 10 relevant hashtags per language."""
 
 
 def plan_video(recipe: Recipe, client: anthropic.Anthropic | None = None,

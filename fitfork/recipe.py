@@ -26,6 +26,8 @@ class Recipe(BaseModel):
     cuisine: str | None = None
     calories: str | None = None
     protein: str | None = None
+    carbs: str | None = None
+    fat: str | None = None
 
 
 class RecipeNotFound(Exception):
@@ -139,4 +141,6 @@ def _to_recipe(node: dict, url: str) -> Recipe:
         cuisine=cuisine or None,
         calories=nutrition.get("calories"),
         protein=nutrition.get("proteinContent"),
+        carbs=nutrition.get("carbohydrateContent"),
+        fat=nutrition.get("fatContent"),
     )

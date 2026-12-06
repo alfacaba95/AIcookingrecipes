@@ -1,23 +1,115 @@
 {
  "title_en": "Harissa Honey Chicken Bowl (Better Than Takeout)",
  "title_es": "Bowl de pollo con harissa y miel (mejor que pedirlo)",
- "hook_en": "Better than takeout: 31 g protein",
- "hook_es": "Mejor que pedirlo: 31 g de proteína",
- "ingredients_en": ["2 lb boneless skinless chicken thighs", "½ cup harissa + 2 tbsp for dressing", "5 cloves garlic", "3 tbsp + 2 tbsp lemon juice, ½ tsp lemon zest", "¼ cup + 1 tbsp honey", "1 cup brown jasmine rice", "6 cups salad greens", "Cucumber, cherry tomatoes, pickled red onion, corn, Kalamata olives", "Hummus, tzatziki, feta", "¼ cup olive oil", "Salt and pepper"],
- "ingredients_es": ["900 g de muslos de pollo sin hueso ni piel", "½ taza de harissa + 2 cdas para el aderezo", "5 dientes de ajo", "3 cdas + 2 cdas de jugo de limón, ½ cdta de ralladura", "¼ taza + 1 cda de miel", "1 taza de arroz jazmín integral", "6 tazas de hojas verdes", "Pepino, tomates cherry, cebolla morada encurtida, maíz, aceitunas Kalamata", "Hummus, tzatziki, queso feta", "¼ taza de aceite de oliva", "Sal y pimienta"],
- "steps_en": ["Season the chicken with salt and pepper.", "Whisk harissa, garlic, lemon zest and juice, and honey; coat the chicken and chill at least 30 minutes.", "Roast at 400°F for 13–15 minutes, to 165°F inside. Rest 10 minutes, then cube.", "Simmer the rice covered for 30 minutes, rest 10, fluff.", "Shake olive oil, lemon, harissa, honey, garlic, salt and pepper into a quick dressing.", "Build bowls: rice, greens, chicken, hummus, tzatziki, feta and veggies. Drizzle and serve."],
- "steps_es": ["Sazona el pollo con sal y pimienta.", "Bate harissa, ajo, ralladura y jugo de limón y miel; cubre el pollo y refrigera al menos 30 minutos.", "Hornea a 200 °C de 13 a 15 minutos, hasta 74 °C por dentro. Reposa 10 minutos y corta en cubos.", "Cocina el arroz tapado a fuego bajo 30 minutos, reposa 10 y esponja.", "Agita aceite de oliva, limón, harissa, miel, ajo, sal y pimienta para un aderezo rápido.", "Arma los bowls: arroz, hojas verdes, pollo, hummus, tzatziki, feta y verduras. Rocía y sirve."],
+ "hook_en": "Better-than-takeout harissa chicken bowl",
+ "hook_es": "Bowl de pollo con harissa mejor que pedirlo",
+ "time_en": "1 h 40 min",
+ "time_es": "1 h 40 min",
+ "servings_en": "Serves 6",
+ "servings_es": "6 porciones",
+ "macros": {
+  "calories": 786,
+  "protein_g": 31,
+  "carbs_g": 65,
+  "fat_g": 47
+ },
+ "ingredients_en": [
+  "2 lb boneless chicken thighs",
+  "½ cup + 2 tbsp harissa",
+  "¼ cup + 1 tbsp honey",
+  "6 garlic cloves",
+  "2 lemons (zest + juice)",
+  "1 cup brown rice",
+  "¼ cup + 1 tbsp olive oil",
+  "6 cups salad greens",
+  "Cucumber, cherry tomatoes, pickled red onion",
+  "Hummus, tzatziki, feta",
+  "Kalamata olives, corn"
+ ],
+ "ingredients_es": [
+  "900 g de muslos de pollo sin hueso",
+  "½ taza + 2 cdas de harissa",
+  "¼ taza + 1 cda de miel",
+  "6 dientes de ajo",
+  "2 limones amarillos (ralladura + jugo)",
+  "1 taza de arroz integral",
+  "¼ taza + 1 cda de aceite de oliva",
+  "6 tazas de hojas verdes",
+  "Pepino, tomates cherry, cebolla morada encurtida",
+  "Hummus, tzatziki, queso feta",
+  "Aceitunas Kalamata, maíz"
+ ],
+ "hero_prompt": "A wide shallow matte white ceramic bowl in the center, seen from directly above, filled with: a base of brown rice and mixed salad greens; a generous section of glossy deep-red harissa honey chicken cubes; a scoop of smooth hummus; a scoop of white tzatziki; crumbled feta; diced cucumber; halved cherry tomatoes; bright pink pickled red onions; black kalamata olives; yellow corn kernels. A light drizzle of red-orange dressing on top. Neatly arranged in sections, like a fast-casual restaurant bowl.",
+ "flatlay_prompt": "Ingredient flat-lay seen from directly above, neatly arranged in rows in small matte white bowls: raw boneless skinless chicken thighs on a plate, red harissa paste, golden honey, garlic cloves, two lemons, uncooked brown rice, olive oil in a small glass cruet, mixed salad greens, a cucumber, cherry tomatoes, pink pickled red onions, hummus, tzatziki, crumbled feta, kalamata olives, corn kernels.",
  "shots": [
-  {"duration_s": 6.5, "image_prompt": "", "motion_prompt": "Overhead shot of a finished Mediterranean chicken bowl: cubes of glossy caramelized red-orange harissa honey chicken, brown rice, mixed salad greens, a scoop of hummus, a dollop of tzatziki, crumbled feta, halved cherry tomatoes, diced cucumber, bright pink pickled red onions, corn, Kalamata olives. A hand drizzles a red harissa vinaigrette over the top from a small spoon. Slow push-in.", "overlay_en": "", "overlay_es": "", "voiceover_en": "", "voiceover_es": ""},
-  {"duration_s": 6.5, "image_prompt": "", "motion_prompt": "Overhead shot of raw boneless skinless chicken thighs on a parchment-lined board. Hands sprinkle kosher salt and cracked black pepper over them.", "overlay_en": "2 lb chicken thighs + salt & pepper", "overlay_es": "900 g de muslos de pollo + sal y pimienta", "voiceover_en": "", "voiceover_es": ""},
-  {"duration_s": 6.5, "image_prompt": "", "motion_prompt": "Overhead shot of a large glass mixing bowl with red harissa paste, minced garlic, lemon zest, lemon juice and a ribbon of golden honey. A hand whisks it into a smooth glossy red sauce.", "overlay_en": "Harissa + honey + garlic + lemon", "overlay_es": "Harissa + miel + ajo + limón", "voiceover_en": "", "voiceover_es": ""},
-  {"duration_s": 6.5, "image_prompt": "", "motion_prompt": "Overhead shot of chicken thighs in a glass bowl being tossed by hands with tongs until fully coated in glossy red harissa honey marinade.", "overlay_en": "Coat & chill 30 min (or overnight)", "overlay_es": "Cubre y refrigera 30 min (o toda la noche)", "voiceover_en": "", "voiceover_es": ""},
-  {"duration_s": 6.5, "image_prompt": "", "motion_prompt": "Overhead shot of a parchment-lined baking sheet with roasted harissa honey chicken thighs, caramelized and slightly charred at the edges, steam rising. A hand in an oven mitt sets the pan down on the counter.", "overlay_en": "Roast 400°F, 13–15 min", "overlay_es": "Hornea a 200 °C, 13–15 min", "voiceover_en": "", "voiceover_es": ""},
-  {"duration_s": 6.5, "image_prompt": "", "motion_prompt": "Close overhead shot on a wooden cutting board: a chef knife slices roasted caramelized harissa chicken thighs into bite-sized cubes. Juicy interior visible.", "overlay_en": "Rest 10 min, then cube", "overlay_es": "Reposa 10 min y corta en cubos", "voiceover_en": "", "voiceover_es": ""},
-  {"duration_s": 6.5, "image_prompt": "", "motion_prompt": "Overhead shot of a saucepan of cooked brown jasmine rice. A fork fluffs the grains, then a hand sprinkles chopped fresh parsley on top. Gentle steam.", "overlay_en": "Brown jasmine rice, fluffed", "overlay_es": "Arroz jazmín integral, esponjado", "voiceover_en": "", "voiceover_es": ""},
-  {"duration_s": 6.5, "image_prompt": "", "motion_prompt": "Overhead shot of a small glass mason jar with olive oil, lemon juice, red harissa and honey. A hand screws on the lid and shakes it until the dressing turns smooth and emulsified.", "overlay_en": "Harissa dressing: shake 30 sec", "overlay_es": "Aderezo de harissa: agita 30 seg", "voiceover_en": "", "voiceover_es": ""},
-  {"duration_s": 6.5, "image_prompt": "", "motion_prompt": "Overhead shot of a wide white bowl with brown rice and salad greens. Hands add cubes of harissa chicken, a scoop of hummus, a dollop of tzatziki, then cherry tomatoes, cucumber, pickled red onions, corn, Kalamata olives and crumbled feta, one after another.", "overlay_en": "Build: hummus, tzatziki, feta + veggies", "overlay_es": "Arma: hummus, tzatziki, feta + verduras", "voiceover_en": "", "voiceover_es": ""},
-  {"duration_s": 6.5, "image_prompt": "", "motion_prompt": "Close 45-degree shot of the finished Mediterranean harissa chicken bowl. A fork lifts a bite of chicken with rice, hummus and feta toward the camera. Slow motion.", "overlay_en": "31 g protein per bowl", "overlay_es": "31 g de proteína por bowl", "voiceover_en": "", "voiceover_es": ""}
+  {
+   "kind": "clip",
+   "image_prompt": "A large matte white mixing bowl in the center holding a thick, glossy, deep brick-red harissa honey marinade, smooth and fully blended, with tiny flecks of grated garlic and lemon zest. A light wooden whisk rests in the bowl. A halved lemon beside the bowl.",
+   "motion_prompt": "A hand whisks the glossy red marinade in smooth circles; the sauce is thick, silky and shiny.",
+   "seconds": 3,
+   "overlay_en": "Harissa + honey + garlic + lemon",
+   "overlay_es": "Harissa + miel + ajo + limón"
+  },
+  {
+   "kind": "clip",
+   "image_prompt": "The same large matte white mixing bowl now holding raw boneless skinless chicken thighs fully coated in the glossy deep-red harissa honey marinade. Light wooden tongs rest on the rim.",
+   "motion_prompt": "A hand uses the wooden tongs to toss and turn the chicken thighs in the glossy red marinade.",
+   "seconds": 3,
+   "overlay_en": "Coat the chicken · chill 30 min",
+   "overlay_es": "Cubre el pollo · refrigera 30 min"
+  },
+  {
+   "kind": "pair",
+   "image_prompt": "A rimmed sheet pan lined with parchment paper, holding six raw boneless skinless chicken thighs coated in glossy red harissa marinade, evenly spaced.",
+   "image_after_prompt": "The exact same sheet pan and parchment, the same six chicken thighs in the same positions, now baked: caramelized, sticky, deep red with slightly charred edges, juicy and glistening.",
+   "seconds": 3.5,
+   "overlay_en": "Bake 400°F (200°C) · 15 min",
+   "overlay_es": "Hornea a 200 °C (400 °F) · 15 min"
+  },
+  {
+   "kind": "still",
+   "image_prompt": "A light wooden cutting board. On the left, one whole baked harissa honey chicken thigh, caramelized and glossy deep red. On the right, a loose pile of the same chicken already cut into separate bite-size cubes, scattered apart, showing juicy white meat inside. No knife.",
+   "seconds": 3,
+   "overlay_en": "Rest 10 min, then cube",
+   "overlay_es": "Reposa 10 min y córtalo en cubos"
+  },
+  {
+   "kind": "still",
+   "image_prompt": "A matte white saucepan full of fluffy cooked brown rice with a little chopped parsley on top, a light wooden fork resting on the rim.",
+   "seconds": 2.5,
+   "overlay_en": "1 cup brown rice · 30 min",
+   "overlay_es": "1 taza de arroz integral · 30 min"
+  },
+  {
+   "kind": "clip",
+   "image_prompt": "A small clear glass mason jar standing directly on the marble countertop, three-quarters full of smooth, glossy, emulsified red-orange harissa vinaigrette, creamy and fully blended, no separated oil. A small light wooden spoon rests inside the jar. A halved lemon and a small dish of honey beside the jar. No salad, no bowl.",
+   "motion_prompt": "A hand stirs the smooth glossy red-orange dressing in the jar with the small wooden spoon; it is creamy and fully blended.",
+   "seconds": 3,
+   "overlay_en": "Dressing: oil, lemon, harissa, honey",
+   "overlay_es": "Aderezo: aceite, limón, harissa, miel"
+  }
+ ],
+ "build": [
+  {
+   "contents": "only brown rice on one side and mixed salad greens on the other side",
+   "overlay_en": "Rice + greens",
+   "overlay_es": "Arroz + hojas verdes"
+  },
+  {
+   "contents": "brown rice, mixed salad greens and a generous section of glossy deep-red harissa honey chicken cubes",
+   "overlay_en": "Harissa chicken",
+   "overlay_es": "Pollo con harissa"
+  },
+  {
+   "contents": "brown rice, salad greens, the harissa chicken cubes, a scoop of hummus, a scoop of tzatziki and crumbled feta",
+   "overlay_en": "Hummus, tzatziki, feta",
+   "overlay_es": "Hummus, tzatziki, feta"
+  },
+  {
+   "contents": "finished",
+   "overlay_en": "Veggies + dressing",
+   "overlay_es": "Verduras + aderezo"
+  }
  ],
  "copy_en": {
   "youtube_title": "Harissa Honey Chicken Bowl – Better Than Takeout (31g Protein) #shorts",
@@ -25,7 +117,16 @@
   "instagram_caption": "Better than takeout 🔥 Harissa honey chicken bowl with hummus, tzatziki, feta and all the veggies. 31 g protein per bowl and meal-prep friendly. Save it for this week 📌\n\nInspired by Foolproof Living (link in their site: foolproofliving.com)",
   "tiktok_caption": "Harissa honey chicken bowl that beats takeout 🔥 31g protein #highprotein #mealprep",
   "facebook_caption": "Better than takeout: harissa honey chicken bowl with hummus, tzatziki, feta and fresh veggies. 31 g protein per bowl. Inspired by Foolproof Living.",
-  "hashtags": ["#highprotein", "#mealprep", "#chickenbowl", "#mediterraneanfood", "#harissa", "#healthyrecipes", "#easyrecipes", "#fitfood"]
+  "hashtags": [
+   "#highprotein",
+   "#mealprep",
+   "#chickenbowl",
+   "#mediterraneanfood",
+   "#harissa",
+   "#healthyrecipes",
+   "#easyrecipes",
+   "#fitfood"
+  ]
  },
  "copy_es": {
   "youtube_title": "Bowl de pollo con harissa y miel – mejor que pedirlo (31 g de proteína) #shorts",
@@ -33,7 +134,16 @@
   "instagram_caption": "Mejor que pedirlo 🔥 Bowl de pollo con harissa y miel, hummus, tzatziki, feta y muchas verduras. 31 g de proteína por bowl. Guárdala para esta semana 📌\n\nInspirado en Foolproof Living (foolproofliving.com)",
   "tiktok_caption": "Bowl de pollo con harissa y miel mejor que pedirlo 🔥 31 g de proteína #altoenproteina #mealprep",
   "facebook_caption": "Mejor que pedirlo: bowl de pollo con harissa y miel, hummus, tzatziki, feta y verduras frescas. 31 g de proteína por bowl. Inspirado en Foolproof Living.",
-  "hashtags": ["#altoenproteina", "#recetasfit", "#mealprep", "#comidasaludable", "#recetasfaciles", "#pollo", "#comidamediterranea", "#fit"]
+  "hashtags": [
+   "#altoenproteina",
+   "#recetasfit",
+   "#mealprep",
+   "#comidasaludable",
+   "#recetasfaciles",
+   "#pollo",
+   "#comidamediterranea",
+   "#fit"
+  ]
  },
  "music_mood": "upbeat"
 }

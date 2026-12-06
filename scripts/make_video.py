@@ -1,35 +1,116 @@
-"""Generate clips for a plan and assemble the English and Spanish videos.
+"""Generate the images and clips for a plan and assemble the English and Spanish videos.
 
-Usage: python scripts/make_video.py plans/<slug>.json [--music path.mp3]
+Usage: python scripts/make_video.py plans/<slug>.json
+
+Fixed structure: hook, ingredient card, cooking steps, plating build, recap with macros, end card.
+Every image is made with the finished-dish photo as a reference, so the set and the food match.
+Already generated files are reused, so a re-run only pays for what is missing.
 """
 
 import argparse
 import json
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from fitfork.assemble import Segment, assemble  # noqa: E402
-from fitfork.generate import generate_clips, generate_music  # noqa: E402
+from fitfork import assemble as A  # noqa: E402
+from fitfork.generate import animate_image, generate_image, generate_music  # noqa: E402
 from fitfork.plan import VideoPlan  # noqa: E402
+
+SET_REF = ("Match the reference photo's marble countertop, daylight, white dishware and overhead camera exactly. "
+           "New scene: ")
+PROTEIN = {"en": "{} g protein", "es": "{} g de proteína"}
+HOOK_S, CARD_S, STAGE_S, RECAP_S, END_S, PAIR_BEFORE_S = 3.0, 5.0, 1.3, 5.0, 2.5, 1.5
+
+
+def make_media(plan: VideoPlan, d: Path) -> dict:
+    img = d / "images"
+    hero = generate_image(plan.hero_prompt, img / "hero.jpg")
+    jobs = {"flatlay": (SET_REF + plan.flatlay_prompt, [hero])}
+    for i, s in enumerate(plan.shots):
+        jobs[f"shot{i}"] = (SET_REF + s.image_prompt, [hero])
+    with ThreadPoolExecutor(6) as pool:
+        futures = {k: pool.submit(generate_image, p, img / f"{k}.jpg", r) for k, (p, r) in jobs.items()}
+        media = {k: f.result() for k, f in futures.items()}
+    media["hero"] = hero
+    # Plating stages are made backwards from the finished dish, each from the next one,
+    # so the bowl and the food stay in place from stage to stage.
+    nxt = hero
+    for i in reversed(range(len(plan.build))):
+        b = plan.build[i]
+        if b.contents == "finished":
+            continue
+        nxt = media[f"stage{i}"] = generate_image(
+            "Edit of the reference photo: the exact same bowl, position, angle, lighting and countertop, "
+            f"and every remaining food in exactly the same place, but the bowl now contains only {b.contents}. "
+            "Remove everything else; the empty part of the bowl shows clean white ceramic.",
+            img / f"stage{i}.jpg", [nxt])
+    with ThreadPoolExecutor(6) as pool:
+        futures = {}
+        for i, s in enumerate(plan.shots):
+            if s.kind == "pair":
+                futures[f"shot{i}_after"] = pool.submit(
+                    generate_image,
+                    "Edit of the reference photo: the exact same pan, parchment and positions. " + s.image_after_prompt,
+                    img / f"shot{i}_after.jpg", [media[f"shot{i}"]])
+            elif s.kind == "clip":
+                futures[f"clip{i}"] = pool.submit(animate_image, media[f"shot{i}"], s.motion_prompt,
+                                                  d / "clips" / f"clip{i}.mp4")
+        media.update({k: f.result() for k, f in futures.items()})
+    return media
+
+
+def music_for(mood: str) -> Path:
+    """Reuse the brand's track for this mood; make one only the first time."""
+    return generate_music(mood, ROOT / "brand" / f"music-{mood}-01.mp3")
+
+
+def build_video(plan: VideoPlan, media: dict, lang: str, d: Path, music: Path) -> Path:
+    tmp = d / f"parts_{lang}"
+    tmp.mkdir(parents=True, exist_ok=True)
+    g = lambda name: getattr(plan, f"{name}_{lang}")  # noqa: E731
+    protein = PROTEIN[lang].format(plan.macros.protein_g)
+    parts = [
+        A.still_part(media["hero"], A.render_hook(g("hook"), protein, g("time"), tmp / "hook.png"),
+                     HOOK_S, tmp / "00_hook.mp4"),
+        A.still_part(media["flatlay"], A.render_ingredient_card(lang, g("ingredients"), g("servings"), g("time"),
+                                                                tmp / "card.png"),
+                     CARD_S, tmp / "01_card.mp4", zoom=0.04),
+    ]
+    for i, s in enumerate(plan.shots):
+        cap = A.render_overlay(getattr(s, f"overlay_{lang}"), tmp / f"cap{i}.png")
+        out = tmp / f"10_shot{i:02d}.mp4"
+        if s.kind == "clip":
+            parts.append(A.clip_part(media[f"clip{i}"], cap, s.seconds, out))
+        elif s.kind == "still":
+            parts.append(A.still_part(media[f"shot{i}"], cap, s.seconds, out))
+        else:
+            parts.append(A.still_part(media[f"shot{i}"], cap, PAIR_BEFORE_S, tmp / f"10_shot{i:02d}a.mp4", zoom=0.02))
+            parts.append(A.still_part(media[f"shot{i}_after"], cap, s.seconds - PAIR_BEFORE_S, out, zoom=0.04))
+    for i, b in enumerate(plan.build):
+        cap = A.render_overlay(getattr(b, f"overlay_{lang}"), tmp / f"build{i}.png")
+        image = media["hero"] if b.contents == "finished" else media[f"stage{i}"]
+        parts.append(A.still_part(image, cap, STAGE_S, tmp / f"20_build{i}.mp4", zoom=0.015))
+    recap = A.render_recap(lang, g("title").split(" (")[0], plan.macros.model_dump(), g("servings"), g("time"),
+                           tmp / "recap.png")
+    parts.append(A.still_part(media["hero"], recap, RECAP_S, tmp / "30_recap.mp4", zoom=0.03))
+    parts.append(A.card_part(A.render_end_card(lang, tmp / "end.png"), END_S, tmp / "40_end.mp4"))
+    return A.join(parts, d / f"{d.name}_{lang}.mp4", music)
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("plan")
-    ap.add_argument("--music", type=Path)
     args = ap.parse_args()
     plan_path = Path(args.plan)
     plan = VideoPlan.model_validate(json.loads(plan_path.read_text()))
-    out = ROOT / "output" / plan_path.stem
-    clips = generate_clips([s.motion_prompt for s in plan.shots], out / "clips")
-    music = args.music or generate_music(plan.music_mood, out / "music.mp3")
+    d = ROOT / "output" / plan_path.stem
+    media = make_media(plan, d)
+    music = music_for(plan.music_mood)
     for lang in ("en", "es"):
-        segs = [Segment(c, getattr(s, f"overlay_{lang}"), s.duration_s) for c, s in zip(clips, plan.shots)]
-        path = assemble(segs, lang, out / f"{plan_path.stem}_{lang}.mp4",
-                        hook=getattr(plan, f"hook_{lang}"), music=music)
-        print("wrote", path)
+        print("wrote", build_video(plan, media, lang, d, music))
 
 
 if __name__ == "__main__":

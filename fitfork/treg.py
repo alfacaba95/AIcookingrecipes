@@ -32,9 +32,9 @@ def await_task(status_tool: str, task_id: str, every: float = 20, limit: float =
     while time.time() < deadline:
         task = call(status_tool, params={"id": task_id}).json()
         status = task.get("status")
-        if status == "completed":
+        if status in ("completed", "succeeded"):
             return task
-        if status in ("failed", "cancelled", "expired"):
+        if status in ("failed", "cancelled", "canceled", "expired"):
             raise RuntimeError(f"task {task_id} {status}: {task}")
         time.sleep(every)
     raise TimeoutError(f"task {task_id} still running after {limit}s")

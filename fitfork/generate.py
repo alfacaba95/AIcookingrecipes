@@ -60,3 +60,54 @@ def generate_music(mood: str, out: Path, extra: str = "") -> Path:
             out.write_bytes(base64.b64decode(part["inlineData"]["data"]))
             return out
     raise RuntimeError("no audio in music response")
+
+
+IMAGE_TOOL = "google-ai.image-gen.gemini-3-1-flash-lite-image"
+I2V_TOOL = "replicate.video-gen.seedance-1-lite"
+I2V_STATUS = "replicate.predictions.get"
+
+PHOTO_STYLE = ("Photorealistic overhead food photo, camera directly above, looking straight down. "
+               "White marble countertop, soft natural daylight from the left, matte white ceramic dishes, "
+               "light wooden utensils. Appetizing, vibrant, sharp focus. No people, no hands, "
+               "no text, no labels, no logos. ")
+
+
+def generate_image(prompt: str, out: Path, refs: list[Path] = (), aspect: str = "9:16") -> Path:
+    """One 1K image with Gemini Flash Lite Image (about $0.04). refs keep the set consistent."""
+    if out.exists():
+        return out
+    parts = [{"text": PHOTO_STYLE + prompt}]
+    for r in refs:
+        mime = "image/png" if r.suffix == ".png" else "image/jpeg"
+        parts.append({"inlineData": {"mimeType": mime, "data": base64.b64encode(r.read_bytes()).decode()}})
+    data = treg.call(IMAGE_TOOL, "POST", params={
+        "model": "gemini-3.1-flash-lite-image",
+        "fields": "candidates(content(parts(text,inlineData)),finishReason),usageMetadata"},
+        json={"contents": [{"parts": parts}],
+              "generationConfig": {"responseModalities": ["IMAGE"],
+                                   "imageConfig": {"imageSize": "1K", "aspectRatio": aspect}}},
+        timeout=300).json()
+    for part in data["candidates"][0]["content"]["parts"]:
+        if "inlineData" in part:
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_bytes(base64.b64decode(part["inlineData"]["data"]))
+            return out
+    raise RuntimeError(f"no image returned: {str(data)[:300]}")
+
+
+def animate_image(image: Path, prompt: str, out: Path, seconds: int = 4) -> Path:
+    """Image-to-video with Seedance 1 Lite at 720p (about $0.036/s). The first frame is the image."""
+    if out.exists() and out.stat().st_size > 50_000:
+        return out
+    mime = "image/png" if image.suffix == ".png" else "image/jpeg"
+    uri = f"data:{mime};base64," + base64.b64encode(image.read_bytes()).decode()
+    body = {"input": {"prompt": prompt + " Camera locked overhead, no zoom, no cuts. "
+                      "Realistic hands only, no faces, no text.",
+                      "image": uri, "duration": seconds, "resolution": "720p", "aspect_ratio": "9:16"}}
+    task = treg.call(I2V_TOOL, "POST", json=body).json()
+    task = treg.await_task(I2V_STATUS, task["id"], every=5)
+    url = task["output"] if isinstance(task["output"], str) else task["output"][0]
+    import requests
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_bytes(requests.get(url, timeout=300).content)
+    return out
