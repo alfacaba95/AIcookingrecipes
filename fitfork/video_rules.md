@@ -30,8 +30,9 @@ Target 50 to 60 seconds.
 - Sauces, marinades and dressings look smooth, glossy and fully blended.
 - Marinating or coating: about 5 s. Start with the plain raw food and the sauce poured over it, not yet mixed,
   so the viewer sees it go from uncoated to fully coated.
-- Any cooking (oven, grill, griddle, pan): show the food going into or onto it (e.g. hands in oven mitts sliding
-  the pan into the oven, chicken laid on the grill), then the cooked result (e.g. tongs lifting a piece).
+- Any cooking (oven, grill, griddle, pan): ONE clip of the food going into or onto it (e.g. hands in oven mitts
+  sliding the pan into the oven, chicken sizzling in the skillet). Never a second clip of the same pan.
+  The next shot shows the cooked protein (e.g. a whole cooked piece next to it sliced).
   This is the one shot that may leave the overhead view. Cooked food is evenly golden and caramelized, never burnt.
   Avoid actions that add new pieces to a pan: the AI duplicates or deforms them. Start the clip with the food
   already on the heat (sizzling, being pressed or slid in), and keep the pan centered and fully in frame.
@@ -74,3 +75,4 @@ Target 50 to 60 seconds.
 - 2026-12-06: Harissa bowl rated 8/10 for complexity (too many ingredients, too long). Prefer whole-food recipes
   with about 12 ingredients or fewer, ready in 30 minutes or less.
 - 2026-12-06 (chicken bowl test): clips must not add new pieces; pans centered; no finished bowl in step photos.
+- 2026-12-06: Only one pan/oven clip per cooking step, then the cooked protein. Clips moved to Veo 3.1 Fast for quality.

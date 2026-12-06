@@ -53,10 +53,8 @@
    "kind": "cook",
    "image_prompt": "One raw boneless skinless chicken breast seasoned with salt and black pepper on a small plate, next to a black cast-iron skillet with a thin film of olive oil.",
    "image_into_prompt": "Close-up, framed tightly from above on the hot black cast-iron skillet centered on a vintage stovetop: the one seasoned raw chicken breast just laid in shimmering olive oil. Only one piece of chicken. No people in the frame.",
-   "image_after_prompt": "The black cast-iron skillet centered in the frame, fully visible, with the same single chicken breast inside it (no plate): seared, evenly golden brown, juicy and glistening, never burnt.",
    "motion_prompt": "The single raw chicken breast sizzles in the hot oil, bubbles around its edges; a hand with wooden tongs presses it down gently. No other food is added; only the hand and forearm are visible.",
-   "motion_after_prompt": "A hand with wooden tongs flips the golden seared chicken breast in the skillet, showing the browned side.",
-   "seconds": 5,
+   "seconds": 3.5,
    "overlay_en": "Sear 5–6 min per side",
    "overlay_es": "Dora 5–6 min por lado"
   },

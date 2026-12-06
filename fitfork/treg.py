@@ -20,8 +20,12 @@ def _headers() -> dict:
 
 def call(tool: str, method: str = "GET", params: dict | None = None, json: dict | None = None,
          timeout: float = 300) -> requests.Response:
-    resp = requests.request(method, BASE + tool, params=params, json=json,
-                            headers=_headers(), timeout=timeout)
+    for attempt in range(8):
+        resp = requests.request(method, BASE + tool, params=params, json=json,
+                                headers=_headers(), timeout=timeout)
+        if resp.status_code != 429:
+            break
+        time.sleep(5 * (attempt + 1))  # the provider's rate limit; wait and retry
     if resp.status_code >= 400:
         raise RuntimeError(f"treg {tool} -> HTTP {resp.status_code}: {resp.text[:500]}")
     return resp

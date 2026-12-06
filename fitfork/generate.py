@@ -63,7 +63,6 @@ def generate_music(mood: str, out: Path, extra: str = "") -> Path:
 
 
 IMAGE_TOOL = "google-ai.image-gen.gemini-3-1-flash-lite-image"
-I2V_TOOL = "replicate.video-gen.seedance-1-lite"
 I2V_STATUS = "replicate.predictions.get"
 
 PHOTO_STYLE = ("Photorealistic overhead food photo, camera directly above, looking straight down. "
@@ -100,23 +99,32 @@ def generate_image(prompt: str, out: Path, refs: list[Path] = (), aspect: str = 
     raise RuntimeError(f"no image returned: {str(data)[:300]}")
 
 
-def animate_image(image: Path, prompt: str, out: Path, seconds: int = 4) -> Path:
-    """Image-to-video with Seedance 1 Lite at 720p (about $0.036/s). The first frame is the image."""
+I2V_MODELS = {
+    # name: (treg tool, extra input fields, allowed durations)
+    "veo": ("replicate.video-gen.veo-3.1-fast", {"generate_audio": False, "resolution": "720p"}, (4, 6, 8)),
+    "seedance": ("replicate.video-gen.seedance-1-lite", {"resolution": "720p"}, tuple(range(4, 13))),
+}
+I2V_DEFAULT = "veo"  # better motion and food realism; about $0.10/s. Seedance is about $0.036/s.
+
+
+def animate_image(image: Path, prompt: str, out: Path, seconds: int = 4, model: str = I2V_DEFAULT) -> Path:
+    """Image-to-video: the first frame is the image, so the food matches the stills."""
     if out.exists() and out.stat().st_size > 50_000:
         return out
+    tool, extra, allowed = I2V_MODELS[model]
+    seconds = min(allowed, key=lambda d: (d < seconds, abs(d - seconds)))
     mime = "image/png" if image.suffix == ".png" else "image/jpeg"
     uri = f"data:{mime};base64," + base64.b64encode(image.read_bytes()).decode()
-    body = {"input": {"prompt": prompt + " Camera locked overhead, no zoom, no cuts. "
+    body = {"input": {"prompt": prompt + " Camera locked, no zoom, no cuts. "
                       "Only hands and forearms enter the frame from the edge; no head, no face, no body. No text.",
-                      "image": uri, "duration": seconds, "resolution": "720p", "aspect_ratio": "9:16"}}
-    task = treg.call(I2V_TOOL, "POST", json=body).json()
+                      "image": uri, "duration": seconds, "aspect_ratio": "9:16", **extra}}
+    task = treg.call(tool, "POST", json=body).json()
     task = treg.await_task(I2V_STATUS, task["id"], every=5)
     url = task["output"] if isinstance(task["output"], str) else task["output"][0]
     import requests
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_bytes(requests.get(url, timeout=300).content)
     return out
-
 
 def _find_bowl(path: Path):
     """Center and radius of the serving bowl, seen from overhead (largest circle)."""

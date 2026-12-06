@@ -23,7 +23,7 @@ SET_REF = ("Match the reference photo's rustic wooden table, warm daylight, dish
            "but do not copy its food or its bowl: show only the items described next, nothing else on the table "
            "except the linen napkin and utensils. New scene: ")
 PROTEIN = {"en": "{} g protein", "es": "{} g de proteína"}
-HOOK_S, CARD_S, STAGE_S, RECAP_S, END_S = 3.0, 5.0, 1.3, 5.0, 2.5
+HOOK_S, CARD_S, STAGE_S, RECAP_S, END_S, COOKED_S = 3.0, 5.0, 1.3, 5.0, 2.5, 2.0
 
 
 def clip_seconds(shown: float) -> int:
@@ -66,10 +66,11 @@ def make_media(plan: VideoPlan, d: Path) -> dict:
                 generate_image,
                 "The same pan with the same food as the reference photo, unchanged. New scene: " + s.image_into_prompt,
                 img / f"shot{i}_into.jpg", [media[f"shot{i}"]], "9:16", False)
-            futures[f"shot{i}_after"] = pool.submit(
-                generate_image,
-                "Edit of the reference photo: the exact same pan, parchment and positions. " + s.image_after_prompt,
-                img / f"shot{i}_after.jpg", [media[f"shot{i}"]])
+            if s.image_after_prompt:
+                futures[f"shot{i}_after"] = pool.submit(
+                    generate_image,
+                    "Edit of the reference photo: the exact same pan, parchment and positions. " + s.image_after_prompt,
+                    img / f"shot{i}_after.jpg", [media[f"shot{i}"]])
         media.update({k: f.result() for k, f in futures.items()})
     with ThreadPoolExecutor(6) as pool:
         futures = {}
@@ -77,13 +78,9 @@ def make_media(plan: VideoPlan, d: Path) -> dict:
             if s.kind == "clip":
                 futures[f"clip{i}"] = pool.submit(animate_image, media[f"shot{i}"], s.motion_prompt,
                                                   d / "clips" / f"clip{i}.mp4", clip_seconds(s.seconds))
-            elif s.kind == "cook":
-                half = clip_seconds(s.seconds / 2)
+            elif s.kind == "cook":  # one clip of the food going onto the heat
                 futures[f"clip{i}"] = pool.submit(animate_image, media[f"shot{i}_into"], s.motion_prompt,
-                                                  d / "clips" / f"clip{i}.mp4", half)
-                futures[f"clip{i}_after"] = pool.submit(animate_image, media[f"shot{i}_after"],
-                                                        s.motion_after_prompt or s.motion_prompt,
-                                                        d / "clips" / f"clip{i}_after.mp4", half)
+                                                  d / "clips" / f"clip{i}.mp4", clip_seconds(s.seconds))
         media.update({k: f.result() for k, f in futures.items()})
     return media
 
@@ -112,9 +109,10 @@ def build_video(plan: VideoPlan, media: dict, lang: str, d: Path, music: Path) -
             parts.append(A.clip_part(media[f"clip{i}"], cap, s.seconds, out))
         elif s.kind == "still":
             parts.append(A.still_part(media[f"shot{i}"], cap, s.seconds, out))
-        else:  # cook: into the heat, then the cooked result
-            parts.append(A.clip_part(media[f"clip{i}"], cap, s.seconds / 2, tmp / f"10_shot{i:02d}a.mp4"))
-            parts.append(A.clip_part(media[f"clip{i}_after"], cap, s.seconds / 2, out))
+        else:  # cook: one clip onto the heat, then (optionally) the cooked result as a photo
+            parts.append(A.clip_part(media[f"clip{i}"], cap, s.seconds, tmp / f"10_shot{i:02d}a.mp4"))
+            if f"shot{i}_after" in media:
+                parts.append(A.still_part(media[f"shot{i}_after"], cap, COOKED_S, out))
     if plan.build:
         images = [media[f"build{i}"] for i in range(1, len(plan.build) + 1)]
         caps = [A.render_overlay(getattr(b, f"overlay_{lang}"), tmp / f"build{i}.png")

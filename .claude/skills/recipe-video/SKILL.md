@@ -24,5 +24,5 @@ For every comment, do all three:
 3. **This video:** update its plan in `plans/`, delete only the affected images or clips, re-run, check, re-send.
 
 ## Cost
-About $0.04 per image and $0.036 per second of animated clip (720p). Prefer photos with a slow zoom over clips
+About $0.04 per image and $0.10 per second of animated clip (Veo 3.1 Fast, 720p; Seedance is $0.036/s). Prefer photos with a slow zoom over clips
 when nothing moves. Music is reused from `brand/music-<mood>-01.mp3`.

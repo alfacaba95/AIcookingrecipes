@@ -64,8 +64,7 @@
    "image_into_prompt": "Close-up, framed tightly on the open oven: the glowing oven interior and the open door fill the frame. The sheet pan with the same six glossy red marinated raw thighs rests on the front edge of the oven rack, about to slide in. No people in the frame.",
    "image_after_prompt": "The same six chicken thighs in the same positions, now baked: evenly golden and caramelized, sticky glossy red-orange glaze, juicy, appetizing, never burnt or black.",
    "motion_prompt": "Two hands in oven mitts enter from the bottom edge and slide the sheet pan of red marinated chicken into the glowing oven. Only the mitts and forearms are visible.",
-   "motion_after_prompt": "A hand with wooden tongs lifts one juicy, glistening baked chicken thigh off the pan, steam rising.",
-   "seconds": 5,
+   "seconds": 3,
    "overlay_en": "Bake 400°F (200°C) · 15 min",
    "overlay_es": "Hornea a 200 °C (400 °F) · 15 min"
   },
