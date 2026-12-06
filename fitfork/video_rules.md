@@ -1,0 +1,59 @@
+# Fit Fork / Tenedor Fit video rules
+
+This file is the single source of truth for how every video is made.
+`fitfork/plan.py` sends it to Claude each time a recipe is planned, so a change here applies to every future video.
+When the owner gives feedback, update the rules here and add a line to the feedback log at the bottom.
+
+## Channels
+- Fit Fork (English) and Tenedor Fit (Spanish, neutral Latin American).
+- Quick, healthy, high-protein recipes, sometimes from different countries.
+
+## Structure (always the same, in this order)
+1. **Hook, 3 s.** The finished dish, the dish name only (e.g. "Harissa Chicken Bowl") and a protein badge.
+   No prep time in the hook.
+2. **Ingredient card, 5 s.** Flat-lay of the ingredients, the list (8 to 12 short lines), servings, total time,
+   and a "Save this" / "Guárdala" button.
+3. **Steps, 2 to 5 s each.** Cooking steps, then quick prep of every topping, then a shot of the ready-made toppings.
+4. **Plating build.** Starts from the empty bowl or plate and adds one element per stage, in a sensible order
+   (base, greens, protein, sauces and cheese, vegetables, garnish, dressing last). Smooth cross-fades.
+5. **Recipe recap, 5 s.** Dish name, macros per serving (calories, protein, carbs, fat), servings and total time.
+6. **End card, 2.5 s.**
+Target 50 to 60 seconds.
+
+## Shots
+- Camera always directly overhead, on the same white marble counter, daylight from the left,
+  matte white dishes, light wooden utensils. Every image is generated from the finished dish as a reference.
+- Images have no hands and no text. Animated clips show hands only, never faces.
+- All text is added by our code, never drawn by the AI.
+- Sauces, marinades and dressings look smooth, glossy and fully blended.
+- Coating or mixing a protein: about 5 s, so the viewer sees it get fully coated.
+- Baking is two short clips: an action on the raw food on the pan (e.g. brushing on the leftover marinade),
+  then tongs lifting a cooked piece. Cooked food is evenly golden and caramelized, never burnt or black.
+  Avoid actions that add new pieces to a pan: the AI duplicates or deforms them.
+- Never show cutting cooked meat: show one whole cooked piece next to the cubed pieces.
+- Show the prep of every topping: a 2 s clip of a knife on a board for each cut vegetable
+  (tomatoes halved, cucumber diced, olives sliced), and one shot of ready toppings (pickled onion, hummus, cheese...).
+- Shots that only show a result (rice in the pot, the cubed chicken) are photos with a slow zoom.
+- Each image shows only what the step needs: no extra bowls or plated dishes in the background.
+
+## On-screen text
+- Short: amounts, temperatures (°F and °C), times. Max about 6 words.
+- Spanish is neutral Latin American, with ingredient names understood across Mexico, the US and South America.
+
+## Recipe
+- Rewrite the steps in our own words. Keep amounts accurate. Do not copy the source's text.
+- Use the source's nutrition when it has it; otherwise estimate carefully.
+- If a step is unsafe or the amounts look wrong, fix it and keep the dish faithful.
+
+## Captions
+- Credit the original recipe with "Inspired by", the site's name and link.
+- 5 to 10 relevant hashtags per language.
+
+## Feedback log
+- 2026-12-06: Same structure in every video; food must look identical across shots; ingredient card at the start;
+  always show prep time; Tasty as the reference.
+- 2026-12-06: Whisking 3 s and better-looking; no cutting of the chicken (whole + cubed instead);
+  better dressing mix; no final drizzle/bite shot; recipe recap with macros before the end card.
+- 2026-12-06: Hook = dish name + protein only, no time; "Save this" button on the ingredient card;
+  coating the chicken 5 s; better baking shots; plating one element at a time, smoothly;
+  show the prep of every topping (tomatoes, cucumber, olives, pickled onion, cheese, hummus).

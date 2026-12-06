@@ -16,48 +16,66 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from fitfork import assemble as A  # noqa: E402
-from fitfork.generate import animate_image, generate_image, generate_music  # noqa: E402
+from fitfork.generate import animate_image, generate_image, generate_music, keep_background  # noqa: E402
 from fitfork.plan import VideoPlan  # noqa: E402
 
 SET_REF = ("Match the reference photo's marble countertop, daylight, white dishware and overhead camera exactly. "
            "New scene: ")
 PROTEIN = {"en": "{} g protein", "es": "{} g de proteína"}
-HOOK_S, CARD_S, STAGE_S, RECAP_S, END_S, PAIR_BEFORE_S = 3.0, 5.0, 1.3, 5.0, 2.5, 1.5
+HOOK_S, CARD_S, STAGE_S, RECAP_S, END_S, PAIR_BEFORE_S = 3.0, 5.0, 0.8, 5.0, 2.5, 1.5
+
+
+def clip_seconds(shown: float) -> int:
+    """Generate a bit longer than shown, then speed it up (Tasty-style)."""
+    return max(4, min(12, round(shown * 1.25)))
 
 
 def make_media(plan: VideoPlan, d: Path) -> dict:
     img = d / "images"
-    hero = generate_image(plan.hero_prompt, img / "hero.jpg")
+    media = {}
+    if plan.build:
+        # The bowl is filled one element at a time, each image an edit of the one before,
+        # so nothing jumps between stages. The last stage is the finished dish.
+        base = prev = generate_image(plan.bowl_prompt or "An empty wide shallow matte white ceramic bowl.",
+                                     img / "build00.jpg")
+        for i, b in enumerate(plan.build, start=1):
+            raw = generate_image(
+                "Edit of the reference photo. Keep everything exactly the same: the bowl, its position, the angle, "
+                "the lighting, the countertop, the utensils, and every food already in the bowl, unchanged and in place. "
+                f"Add only this: {b.add}. Nothing else changes.", img / f"build{i:02d}_raw.jpg", [prev])
+            out = img / f"build{i:02d}.jpg"
+            prev = media[f"build{i}"] = out if out.exists() else keep_background(base, raw, out)
+        media["build0"] = img / "build00.jpg"
+        hero = prev
+    else:
+        hero = generate_image(plan.hero_prompt, img / "hero.jpg")
+    media["hero"] = hero
     jobs = {"flatlay": (SET_REF + plan.flatlay_prompt, [hero])}
     for i, s in enumerate(plan.shots):
         jobs[f"shot{i}"] = (SET_REF + s.image_prompt, [hero])
     with ThreadPoolExecutor(6) as pool:
         futures = {k: pool.submit(generate_image, p, img / f"{k}.jpg", r) for k, (p, r) in jobs.items()}
-        media = {k: f.result() for k, f in futures.items()}
-    media["hero"] = hero
-    # Plating stages are made backwards from the finished dish, each from the next one,
-    # so the bowl and the food stay in place from stage to stage.
-    nxt = hero
-    for i in reversed(range(len(plan.build))):
-        b = plan.build[i]
-        if b.contents == "finished":
-            continue
-        nxt = media[f"stage{i}"] = generate_image(
-            "Edit of the reference photo: the exact same bowl, position, angle, lighting and countertop, "
-            f"and every remaining food in exactly the same place, but the bowl now contains only {b.contents}. "
-            "Remove everything else; the empty part of the bowl shows clean white ceramic.",
-            img / f"stage{i}.jpg", [nxt])
+        media.update({k: f.result() for k, f in futures.items()})
+    with ThreadPoolExecutor(6) as pool:
+        futures = {f"shot{i}_after": pool.submit(
+            generate_image,
+            "Edit of the reference photo: the exact same pan, parchment and positions. " + s.image_after_prompt,
+            img / f"shot{i}_after.jpg", [media[f"shot{i}"]])
+            for i, s in enumerate(plan.shots) if s.kind == "pair"}
+        media.update({k: f.result() for k, f in futures.items()})
     with ThreadPoolExecutor(6) as pool:
         futures = {}
         for i, s in enumerate(plan.shots):
-            if s.kind == "pair":
-                futures[f"shot{i}_after"] = pool.submit(
-                    generate_image,
-                    "Edit of the reference photo: the exact same pan, parchment and positions. " + s.image_after_prompt,
-                    img / f"shot{i}_after.jpg", [media[f"shot{i}"]])
-            elif s.kind == "clip":
+            if s.kind == "clip":
                 futures[f"clip{i}"] = pool.submit(animate_image, media[f"shot{i}"], s.motion_prompt,
-                                                  d / "clips" / f"clip{i}.mp4")
+                                                  d / "clips" / f"clip{i}.mp4", clip_seconds(s.seconds))
+            elif s.kind == "pair" and s.motion_prompt:
+                half = clip_seconds(s.seconds / 2)
+                futures[f"clip{i}"] = pool.submit(animate_image, media[f"shot{i}"], s.motion_prompt,
+                                                  d / "clips" / f"clip{i}.mp4", half)
+                futures[f"clip{i}_after"] = pool.submit(animate_image, media[f"shot{i}_after"],
+                                                        s.motion_after_prompt or s.motion_prompt,
+                                                        d / "clips" / f"clip{i}_after.mp4", half)
         media.update({k: f.result() for k, f in futures.items()})
     return media
 
@@ -73,7 +91,7 @@ def build_video(plan: VideoPlan, media: dict, lang: str, d: Path, music: Path) -
     g = lambda name: getattr(plan, f"{name}_{lang}")  # noqa: E731
     protein = PROTEIN[lang].format(plan.macros.protein_g)
     parts = [
-        A.still_part(media["hero"], A.render_hook(g("hook"), protein, g("time"), tmp / "hook.png"),
+        A.still_part(media["hero"], A.render_hook(g("hook"), protein, tmp / "hook.png"),
                      HOOK_S, tmp / "00_hook.mp4"),
         A.still_part(media["flatlay"], A.render_ingredient_card(lang, g("ingredients"), g("servings"), g("time"),
                                                                 tmp / "card.png"),
@@ -86,13 +104,19 @@ def build_video(plan: VideoPlan, media: dict, lang: str, d: Path, music: Path) -
             parts.append(A.clip_part(media[f"clip{i}"], cap, s.seconds, out))
         elif s.kind == "still":
             parts.append(A.still_part(media[f"shot{i}"], cap, s.seconds, out))
+        elif f"clip{i}" in media:
+            parts.append(A.clip_part(media[f"clip{i}"], cap, s.seconds / 2, tmp / f"10_shot{i:02d}a.mp4"))
+            parts.append(A.clip_part(media[f"clip{i}_after"], cap, s.seconds / 2, out))
         else:
             parts.append(A.still_part(media[f"shot{i}"], cap, PAIR_BEFORE_S, tmp / f"10_shot{i:02d}a.mp4", zoom=0.02))
             parts.append(A.still_part(media[f"shot{i}_after"], cap, s.seconds - PAIR_BEFORE_S, out, zoom=0.04))
-    for i, b in enumerate(plan.build):
-        cap = A.render_overlay(getattr(b, f"overlay_{lang}"), tmp / f"build{i}.png")
-        image = media["hero"] if b.contents == "finished" else media[f"stage{i}"]
-        parts.append(A.still_part(image, cap, STAGE_S, tmp / f"20_build{i}.mp4", zoom=0.015))
+    if plan.build:
+        images = [media[f"build{i}"] for i in range(1, len(plan.build) + 1)]
+        caps = [A.render_overlay(getattr(b, f"overlay_{lang}"), tmp / f"build{i}.png")
+                for i, b in enumerate(plan.build)]
+        images.insert(0, media["build0"])
+        caps.insert(0, A.render_overlay("", tmp / "build_empty.png"))
+        parts.append(A.build_part(images, caps, STAGE_S, tmp / "20_build.mp4"))
     recap = A.render_recap(lang, g("title").split(" (")[0], plan.macros.model_dump(), g("servings"), g("time"),
                            tmp / "recap.png")
     parts.append(A.still_part(media["hero"], recap, RECAP_S, tmp / "30_recap.mp4", zoom=0.03))

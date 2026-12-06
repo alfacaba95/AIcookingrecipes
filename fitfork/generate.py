@@ -111,3 +111,39 @@ def animate_image(image: Path, prompt: str, out: Path, seconds: int = 4) -> Path
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_bytes(requests.get(url, timeout=300).content)
     return out
+
+
+def _find_bowl(path: Path):
+    """Center and radius of the serving bowl, seen from overhead (largest circle)."""
+    import cv2
+    gray = cv2.medianBlur(cv2.imread(str(path), cv2.IMREAD_GRAYSCALE), 7)
+    w = gray.shape[1]
+    c = cv2.HoughCircles(gray, cv2.HOUGH_GRADIENT, dp=1.5, minDist=w, param1=80, param2=60,
+                         minRadius=int(w * 0.2), maxRadius=int(w * 0.5))
+    return None if c is None else c[0][0]
+
+
+def keep_background(base: Path, stage: Path, out: Path) -> Path:
+    """Paste the bowl from an edited stage onto the clean first image.
+
+    Each edit re-draws the whole picture, so after many edits the counter degrades.
+    Keeping only the bowl from each edit stops that, and pins the bowl's size and position.
+    """
+    from PIL import Image, ImageDraw, ImageFilter
+    b, s = _find_bowl(base), _find_bowl(stage)
+    if b is None or s is None:
+        out.write_bytes(stage.read_bytes())
+        return out
+    bg = Image.open(base).convert("RGB")
+    fg = Image.open(stage).convert("RGB")
+    scale = b[2] / s[2]
+    fg = fg.resize((round(fg.width * scale), round(fg.height * scale)), Image.LANCZOS)
+    off = (round(b[0] - s[0] * scale), round(b[1] - s[1] * scale))
+    layer = bg.copy()
+    layer.paste(fg, off)
+    r = b[2] * 1.04
+    mask = Image.new("L", bg.size, 0)
+    ImageDraw.Draw(mask).ellipse([b[0] - r, b[1] - r, b[0] + r, b[1] + r], fill=255)
+    bg.paste(layer, (0, 0), mask.filter(ImageFilter.GaussianBlur(4)))
+    bg.save(out, quality=95)
+    return out

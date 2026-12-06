@@ -107,7 +107,7 @@ def _badges(d: ImageDraw.ImageDraw, y: float, protein: str, time: str) -> None:
     _pill(d, x + w1 + 24, y, time, CREAM + (245,), GREEN, clock=True)
 
 
-def render_hook(title: str, protein: str, time: str, out: Path) -> Path:
+def render_hook(title: str, protein: str, out: Path) -> Path:
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     font = _font("InterDisplay-Black.otf", 88)
@@ -119,16 +119,17 @@ def render_hook(title: str, protein: str, time: str, out: Path) -> Path:
     d.rounded_rectangle([x0, y0, x0 + box_w, y0 + box_h], radius=36, fill=GREEN + (240,))
     for i, l in enumerate(lines):
         d.text(((W - d.textlength(l, font=font)) / 2, y0 + 30 + i * line_h - 7), l, font=font, fill=CREAM)
-    _badges(d, y0 + box_h + 28, protein, time)
+    font_b = _font("Inter-Bold.otf", 50)
+    _pill(d, (W - d.textlength(protein, font=font_b) - 64) / 2, y0 + box_h + 28, protein, ORANGE + (255,), CREAM)
     img.save(out)
     return out
 
 
 LABELS = {
     "en": {"ingredients": "Ingredients", "per": "Per serving", "kcal": "calories", "protein": "protein",
-           "carbs": "carbs", "fat": "fat", "full": "Full recipe in the caption"},
+           "carbs": "carbs", "fat": "fat", "full": "Full recipe in the caption", "save": "Save this"},
     "es": {"ingredients": "Ingredientes", "per": "Por porción", "kcal": "calorías", "protein": "proteína",
-           "carbs": "carbohidratos", "fat": "grasa", "full": "Receta completa en la descripción"},
+           "carbs": "carbohidratos", "fat": "grasa", "full": "Receta completa en la descripción", "save": "Guárdala"},
 }
 
 
@@ -148,14 +149,26 @@ def render_ingredient_card(lang: str, items: list[str], servings: str, time: str
     line_h = int(size * 1.32)
     card_h = 70 + 80 + 64 + 30 + line_h * len(lines) + 50
     x0, x1 = 70, W - 70
-    y0 = min(560, 1490 - card_h)
+    y0 = min(540, 1450 - card_h - 110)
     d.rounded_rectangle([x0, y0, x1, y0 + card_h], radius=40, fill=CREAM + (244,))
     d.text((x0 + 56, y0 + 50), lab["ingredients"], font=head, fill=GREEN)
     d.text((x0 + 56, y0 + 150), f"{servings}  ·  {time}", font=meta, fill=ORANGE)
     for i, l in enumerate(lines):
         d.text((x0 + 56, y0 + 244 + i * line_h), l, font=body, fill=(40, 52, 45))
+    _save_button(d, y0 + card_h + 26, lab["save"])
     img.save(out)
     return out
+
+
+def _save_button(d: ImageDraw.ImageDraw, y: float, text: str) -> None:
+    """Orange 'Save this' pill with a bookmark icon."""
+    font = _font("InterDisplay-Black.otf", 56)
+    w = d.textlength(text, font=font) + 64 + 52
+    x = (W - w) / 2
+    d.rounded_rectangle([x, y, x + w, y + 96], radius=48, fill=ORANGE + (255,))
+    bx, by = x + 34, y + 24
+    d.polygon([(bx, by), (bx + 30, by), (bx + 30, by + 48), (bx + 15, by + 36), (bx, by + 48)], fill=CREAM)
+    d.text((x + 32 + 52, y + 14), text, font=font, fill=CREAM)
 
 
 def render_recap(lang: str, title: str, macros: dict, servings: str, time: str, out: Path) -> Path:
@@ -234,6 +247,38 @@ def still_part(image: Path, overlay_png: Path | None, duration: float, out: Path
     else:
         last = "[v]"
     _run([*inputs, "-filter_complex", vf, "-map", last, "-frames:v", str(n), "-an", *_ENCODE, str(out)])
+    return out
+
+
+def _compose(image: Path, overlay_png: Path) -> Image.Image:
+    im = Image.open(image).convert("RGBA")
+    scale = max(W / im.width, H / im.height)
+    im = im.resize((round(im.width * scale), round(im.height * scale)), Image.LANCZOS)
+    left, top = (im.width - W) // 2, (im.height - H) // 2
+    im = im.crop((left, top, left + W, top + H))
+    im.alpha_composite(Image.open(overlay_png).convert("RGBA"))
+    return im.convert("RGB")
+
+
+def build_part(images: list[Path], overlays: list[Path], per: float, out: Path, fade: float = 0.25) -> Path:
+    """Plating stop-motion: a locked camera, each stage cross-fading into the next."""
+    with tempfile.TemporaryDirectory() as tmp:
+        frames = []
+        for i, (im, ov) in enumerate(zip(images, overlays)):
+            f = Path(tmp) / f"f{i}.png"
+            _compose(im, ov).save(f)
+            frames.append(f)
+        last_hold = per + 0.6
+        args, chain = [], ""
+        for i, f in enumerate(frames):
+            hold = (last_hold if i == len(frames) - 1 else per) + fade
+            args += ["-loop", "1", "-t", f"{hold:.2f}", "-i", str(f)]
+        prev = "[0:v]"
+        for i in range(1, len(frames)):
+            chain += f"{prev}[{i}:v]xfade=transition=fade:duration={fade}:offset={i * per:.2f}[x{i}];"
+            prev = f"[x{i}]"
+        chain += f"{prev}fps={FPS},setsar=1[out]"
+        _run([*args, "-filter_complex", chain, "-map", "[out]", "-an", *_ENCODE, str(out)])
     return out
 
 
