@@ -1,0 +1,54 @@
+name: Daily recipe video
+
+on:
+  schedule:
+    - cron: "47 11 * * *"   # 5:47 am US Central (standard time)
+  workflow_dispatch:         # "Run workflow" button for a manual run
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-video
+
+jobs:
+  make-video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install ffmpeg and Python packages
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q ffmpeg
+          pip install -q -r requirements.txt
+
+      - name: Plan and render the next recipe
+        id: run
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TREG_TOKEN: ${{ secrets.TREG_TOKEN }}
+        run: |
+          python scripts/daily.py | tee run.log
+          echo "slug=$(tail -n 1 run.log)" >> "$GITHUB_OUTPUT"
+
+      - name: Upload the videos for review
+        if: hashFiles('output/**/*_en.mp4') != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: videos-${{ steps.run.outputs.slug }}
+          path: |
+            output/*/*_en.mp4
+            output/*/*_es.mp4
+          retention-days: 14
+
+      - name: Save the plan
+        run: |
+          git config user.name "fitfork-bot"
+          git config user.email "fitfork-bot@users.noreply.github.com"
+          git add plans/
+          git diff --cached --quiet || (git commit -m "Plan: ${{ steps.run.outputs.slug }}" && git push)

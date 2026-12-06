@@ -71,9 +71,13 @@ Prompt rules for image_prompt and motion_prompt:
 Captions: credit the original recipe with "Inspired by" and the source site's name. Mention the AI-made visuals only if asked; platform AI labels are set separately. 5 to 10 relevant hashtags per language."""
 
 
-def plan_video(recipe: Recipe, client: anthropic.Anthropic | None = None) -> VideoPlan:
+def plan_video(recipe: Recipe, client: anthropic.Anthropic | None = None,
+               notes: dict | None = None) -> VideoPlan:
     client = client or anthropic.Anthropic()
     recipe_text = recipe.model_dump_json(indent=2)
+    if notes:
+        recipe_text += "\n\nOwner's notes for this video:\n" + "\n".join(
+            f"- {k}: {v}" for k, v in notes.items() if v)
     response = client.beta.messages.parse(
         model=MODEL,
         max_tokens=16000,
