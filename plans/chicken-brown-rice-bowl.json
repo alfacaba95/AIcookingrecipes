@@ -1,0 +1,156 @@
+{
+ "title_en": "Chicken Brown Rice Bowl (48 g Protein)",
+ "title_es": "Bowl de pollo con arroz integral (48 g de proteína)",
+ "hook_en": "Chicken Brown Rice Bowl",
+ "hook_es": "Bowl de pollo con arroz integral",
+ "time_en": "25 min",
+ "time_es": "25 min",
+ "servings_en": "Serves 1",
+ "servings_es": "1 porción",
+ "macros": {
+  "calories": 455,
+  "protein_g": 48,
+  "carbs_g": 33,
+  "fat_g": 15
+ },
+ "ingredients_en": [
+  "4 oz chicken breast",
+  "1 tsp olive oil",
+  "½ cup cooked brown rice",
+  "1 ½ cups baby arugula",
+  "1 oz avocado",
+  "6 grape tomatoes",
+  "½ oz Gruyère cheese",
+  "2 tbsp Greek yogurt",
+  "1 ½ tsp sriracha",
+  "Salt + pepper"
+ ],
+ "ingredients_es": [
+  "115 g de pechuga de pollo",
+  "1 cdta de aceite de oliva",
+  "½ taza de arroz integral cocido",
+  "1 ½ tazas de arúgula baby",
+  "30 g de aguacate",
+  "6 tomates uva",
+  "15 g de queso gruyère",
+  "2 cdas de yogur griego",
+  "1 ½ cdtas de sriracha",
+  "Sal y pimienta"
+ ],
+ "hero_prompt": "A wide shallow cream stoneware bowl, seen from directly above: baby arugula and brown rice, sliced golden seared chicken breast, avocado cubes, halved grape tomatoes, thin shavings of Gruyère, a drizzle of pale orange sriracha yogurt sauce and cracked black pepper.",
+ "bowl_prompt": "An empty wide shallow cream stoneware bowl in the center, vintage wooden fork and spoon to the upper right. Nothing in the bowl.",
+ "flatlay_prompt": "Ingredient flat-lay seen from directly above, neatly arranged in small cream stoneware bowls: one raw boneless skinless chicken breast on a small plate, a small cruet of olive oil, cooked brown rice, baby arugula, half an avocado, grape tomatoes, a small wedge of Gruyère cheese, thick Greek yogurt, a small bowl of red sriracha sauce, salt and a pepper mill.",
+ "shots": [
+  {
+   "kind": "clip",
+   "image_prompt": "A small cream stoneware bowl of thick white Greek yogurt with a swirl of red sriracha on top, not yet mixed, a small vintage spoon resting in it.",
+   "motion_prompt": "A hand stirs the yogurt and sriracha with the spoon until it becomes a smooth, creamy, pale orange sauce, fully blended and glossy.",
+   "seconds": 3,
+   "overlay_en": "Greek yogurt + sriracha",
+   "overlay_es": "Yogur griego + sriracha"
+  },
+  {
+   "kind": "cook",
+   "image_prompt": "One raw boneless skinless chicken breast seasoned with salt and black pepper on a small plate, next to a black cast-iron skillet with a thin film of olive oil.",
+   "image_into_prompt": "Close-up, framed tightly from above on the hot black cast-iron skillet centered on a vintage stovetop: the one seasoned raw chicken breast just laid in shimmering olive oil. Only one piece of chicken. No people in the frame.",
+   "image_after_prompt": "The black cast-iron skillet centered in the frame, fully visible, with the same single chicken breast inside it (no plate): seared, evenly golden brown, juicy and glistening, never burnt.",
+   "motion_prompt": "The single raw chicken breast sizzles in the hot oil, bubbles around its edges; a hand with wooden tongs presses it down gently. No other food is added; only the hand and forearm are visible.",
+   "motion_after_prompt": "A hand with wooden tongs flips the golden seared chicken breast in the skillet, showing the browned side.",
+   "seconds": 5,
+   "overlay_en": "Sear 5–6 min per side",
+   "overlay_es": "Dora 5–6 min por lado"
+  },
+  {
+   "kind": "still",
+   "image_prompt": "A vintage wooden cutting board: on the left one whole golden seared chicken breast, on the right the same chicken cut into neat slices showing juicy white meat. No knife.",
+   "seconds": 3,
+   "overlay_en": "Rest 5 min, then slice",
+   "overlay_es": "Reposa 5 min y córtalo"
+  },
+  {
+   "kind": "still",
+   "image_prompt": "A cream stoneware saucepan full of fluffy cooked brown rice, a vintage wooden fork resting on the rim.",
+   "seconds": 2.5,
+   "overlay_en": "½ cup cooked brown rice",
+   "overlay_es": "½ taza de arroz integral cocido"
+  },
+  {
+   "kind": "still",
+   "image_prompt": "A vintage wooden cutting board: on the left half an avocado with the pit, on the right a small pile of neat avocado cubes. No knife.",
+   "seconds": 2,
+   "overlay_en": "1 oz avocado, cubed",
+   "overlay_es": "30 g de aguacate en cubos"
+  },
+  {
+   "kind": "still",
+   "image_prompt": "A vintage wooden cutting board (no plate): on the left a few whole red grape tomatoes, on the right a small pile of the same tomatoes cut in half. No knife.",
+   "seconds": 2,
+   "overlay_en": "6 grape tomatoes, halved",
+   "overlay_es": "6 tomates uva en mitades"
+  },
+  {
+   "kind": "still",
+   "image_prompt": "A vintage wooden cutting board: on the left a small wedge of Gruyère cheese, on the right a small pile of thin curled Gruyère shavings. No knife, no grater.",
+   "seconds": 2,
+   "overlay_en": "½ oz Gruyère, shaved",
+   "overlay_es": "15 g de gruyère en láminas"
+  }
+ ],
+ "build": [
+  {
+   "add": "the base: a bed of baby arugula filling the upper half of the bowl and a mound of brown rice in the lower half",
+   "overlay_en": "Arugula + brown rice",
+   "overlay_es": "Arúgula + arroz integral"
+  },
+  {
+   "add": "the sliced golden seared chicken breast fanned out across the center of the bowl",
+   "overlay_en": "Sliced chicken",
+   "overlay_es": "Pollo en rebanadas"
+  },
+  {
+   "add": "the toppings in neat small heaps around the chicken: avocado cubes, halved grape tomatoes and thin curled Gruyère shavings",
+   "overlay_en": "Avocado, tomatoes, Gruyère",
+   "overlay_es": "Aguacate, tomates, gruyère"
+  },
+  {
+   "add": "a zigzag drizzle of smooth pale orange sriracha yogurt sauce over the bowl and a little cracked black pepper",
+   "overlay_en": "Sriracha yogurt sauce",
+   "overlay_es": "Salsa de yogur con sriracha"
+  }
+ ],
+ "copy_en": {
+  "youtube_title": "Chicken Brown Rice Bowl – 48 g Protein in 25 Minutes #shorts",
+  "youtube_description": "Seared chicken, brown rice, arugula, avocado, tomatoes and Gruyère with a creamy sriracha yogurt sauce. 48 g protein, 455 calories.\n\nInspired by Skinnytaste: https://www.skinnytaste.com/chicken-brown-rice-bowl/\n\nNew high-protein recipe every day. Subscribe!",
+  "instagram_caption": "48 g of protein in one bowl 💪 Seared chicken, brown rice, arugula, avocado and Gruyère with a creamy sriracha yogurt sauce. Ready in 25 minutes. Save it for lunch this week 📌\n\nInspired by Skinnytaste (skinnytaste.com)",
+  "tiktok_caption": "48 g protein chicken bowl in 25 minutes 💪 #highprotein #chickenbowl",
+  "facebook_caption": "Chicken brown rice bowl with avocado, Gruyère and a creamy sriracha yogurt sauce. 48 g protein, ready in 25 minutes. Inspired by Skinnytaste: https://www.skinnytaste.com/chicken-brown-rice-bowl/",
+  "hashtags": [
+   "#highprotein",
+   "#chickenbowl",
+   "#healthyrecipes",
+   "#easyrecipes",
+   "#mealprep",
+   "#wholefoods",
+   "#fitfood",
+   "#lunchideas"
+  ]
+ },
+ "copy_es": {
+  "youtube_title": "Bowl de pollo con arroz integral – 48 g de proteína en 25 minutos #shorts",
+  "youtube_description": "Pollo dorado, arroz integral, arúgula, aguacate, tomates y queso gruyère con salsa cremosa de yogur y sriracha. 48 g de proteína, 455 calorías.\n\nInspirado en Skinnytaste: https://www.skinnytaste.com/chicken-brown-rice-bowl/\n\nUna receta alta en proteína cada día. ¡Suscríbete!",
+  "instagram_caption": "48 g de proteína en un solo bowl 💪 Pollo dorado, arroz integral, arúgula, aguacate y gruyère con salsa cremosa de yogur y sriracha. Listo en 25 minutos. Guárdala para tus almuerzos 📌\n\nInspirado en Skinnytaste (skinnytaste.com)",
+  "tiktok_caption": "Bowl de pollo con 48 g de proteína en 25 minutos 💪 #altoenproteina #recetasfit",
+  "facebook_caption": "Bowl de pollo con arroz integral, aguacate, gruyère y salsa cremosa de yogur con sriracha. 48 g de proteína, listo en 25 minutos. Inspirado en Skinnytaste: https://www.skinnytaste.com/chicken-brown-rice-bowl/",
+  "hashtags": [
+   "#altoenproteina",
+   "#recetasfit",
+   "#comidasaludable",
+   "#recetasfaciles",
+   "#pollo",
+   "#bowl",
+   "#mealprep",
+   "#fit"
+  ]
+ },
+ "music_mood": "upbeat"
+}

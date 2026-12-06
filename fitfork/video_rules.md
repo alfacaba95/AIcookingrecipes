@@ -33,7 +33,9 @@ Target 50 to 60 seconds.
 - Any cooking (oven, grill, griddle, pan): show the food going into or onto it (e.g. hands in oven mitts sliding
   the pan into the oven, chicken laid on the grill), then the cooked result (e.g. tongs lifting a piece).
   This is the one shot that may leave the overhead view. Cooked food is evenly golden and caramelized, never burnt.
-  Avoid actions that add new pieces to a pan: the AI duplicates or deforms them.
+  Avoid actions that add new pieces to a pan: the AI duplicates or deforms them. Start the clip with the food
+  already on the heat (sizzling, being pressed or slid in), and keep the pan centered and fully in frame.
+- Step photos never copy the finished bowl or add extra dishes: only what the step needs, the napkin and utensils.
 - Never show cutting cooked meat: show one whole cooked piece next to the cubed pieces.
 - Show every topping: for each cut ingredient, a photo of the whole ingredient next to it already cut
   (no knife action), about 2 s each; then one shot of the ready toppings (pickled onion, hummus, cheese...).
@@ -71,3 +73,4 @@ Target 50 to 60 seconds.
   rustic, warm, vintage wooden table as the background.
 - 2026-12-06: Harissa bowl rated 8/10 for complexity (too many ingredients, too long). Prefer whole-food recipes
   with about 12 ingredients or fewer, ready in 30 minutes or less.
+- 2026-12-06 (chicken bowl test): clips must not add new pieces; pans centered; no finished bowl in step photos.

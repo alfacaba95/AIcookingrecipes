@@ -19,8 +19,9 @@ from fitfork import assemble as A  # noqa: E402
 from fitfork.generate import animate_image, generate_image, generate_music, keep_background  # noqa: E402
 from fitfork.plan import VideoPlan  # noqa: E402
 
-SET_REF = ("Match the reference photo's rustic wooden table, warm daylight, dishware and overhead camera exactly. "
-           "New scene: ")
+SET_REF = ("Match the reference photo's rustic wooden table, warm daylight, dishware and overhead camera exactly, "
+           "but do not copy its food or its bowl: show only the items described next, nothing else on the table "
+           "except the linen napkin and utensils. New scene: ")
 PROTEIN = {"en": "{} g protein", "es": "{} g de proteína"}
 HOOK_S, CARD_S, STAGE_S, RECAP_S, END_S = 3.0, 5.0, 1.3, 5.0, 2.5
 
