@@ -12,8 +12,8 @@
 | Style | Overhead "hands" cooking, finished dish in the first second, bold on-screen text. A/B test: music only vs. AI voiceover |
 | Review | Approve every video for the first 2–3 weeks, then switch to automatic |
 | Recipe input | Google Sheet "Fit Fork – Recipe Queue" (links pasted by owner) |
-| Posting | treg.to (fallback: Upload-Post) |
-| Generation | kie.ai (Veo 3.1 video, image models for keyframes, Suno for music) |
+| Posting | treg.to (a tool gateway: free posting tools for YouTube, Instagram, Facebook, TikTok through connected accounts) |
+| Generation | Veo 3.1 and image models, through treg.to or kie.ai (compare prices) |
 | Writing | Claude API (recipe extraction, rewrite, shot list, prompts, captions, Spanish translation) |
 
 ## Pipeline
@@ -47,3 +47,13 @@
 Setup: `python3 -m venv .venv && .venv/bin/pip install -r requirements.txt`, then `.venv/bin/python -m pytest`.
 
 Still to build once keys are in: kie.ai image and video generation, music, Google Sheet queue, treg.to posting, daily schedule.
+
+## treg.to connections (team fitforkint-s-team)
+
+| Connection | Account | Status |
+|---|---|---|
+| facebook | Pages FitFork and TenedorFit | connected |
+| instagram-fitfork | @fitforken | connected |
+| instagram-tenedorfit | @tenedorfites | connected |
+| youtube | one channel, not yet identified | connected, but treg's shared Google project is out of quota; needs our own Google Cloud OAuth client |
+| tiktok | - | not yet (accounts not created) |
