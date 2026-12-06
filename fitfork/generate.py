@@ -62,61 +62,59 @@ def generate_music(mood: str, out: Path, extra: str = "") -> Path:
     raise RuntimeError("no audio in music response")
 
 
-IMAGE_TOOL = "google-ai.image-gen.gemini-3-1-flash-lite-image"
+IMAGE_TOOL = "reapi.image-gen.gemini-3-pro-image"  # Nano Banana Pro, 2K, about $0.03 per image
+IMAGE_STATUS = "reapi.tasks.get"
 I2V_STATUS = "replicate.predictions.get"
 
-PHOTO_STYLE = ("Photorealistic overhead food photo, camera directly above, looking straight down. "
-               "Rustic warm wooden table: weathered planks of honey-brown wood with visible grain, vintage and cozy. "
-               "Warm soft natural daylight from the left. Cream stoneware dishes, vintage wooden utensils, "
-               "a folded linen napkin at the edge. Appetizing, vibrant, sharp focus. No people, no hands, "
-               "no text, no labels, no logos. ")
+PHOTO_STYLE = ("Candid real photo taken with a phone held directly above the table, looking straight down. "
+               "Rustic weathered wooden kitchen table with honey-brown planks and real grain, natural window light "
+               "from the left, soft real shadows. Cream stoneware dishes, vintage cutlery, a linen napkin. "
+               "Real home cooking, slightly imperfect: natural drips and smudges, uneven cuts, real browning, "
+               "true-to-life colors, not over-saturated, no studio styling, realistic texture. "
+               "No people, no hands, no text, no labels, no logos. ")
 
 
 def generate_image(prompt: str, out: Path, refs: list[Path] = (), aspect: str = "9:16",
                    overhead: bool = True) -> Path:
-    """One 1K image with Gemini Flash Lite Image (about $0.04). refs keep the set consistent."""
+    """One 2K image with Nano Banana Pro (about $0.03). refs keep the set and the food consistent."""
     if out.exists():
         return out
     style = PHOTO_STYLE if overhead else (
-        "Photorealistic food photo, cozy rustic kitchen with warm wood tones and soft natural daylight, appetizing, sharp focus. "
-        "No people, no faces, no text, no labels, no logos. ")
-    parts = [{"text": style + prompt}]
-    for r in refs:
-        mime = "image/png" if r.suffix == ".png" else "image/jpeg"
-        parts.append({"inlineData": {"mimeType": mime, "data": base64.b64encode(r.read_bytes()).decode()}})
-    data = treg.call(IMAGE_TOOL, "POST", params={
-        "model": "gemini-3.1-flash-lite-image",
-        "fields": "candidates(content(parts(text,inlineData)),finishReason),usageMetadata"},
-        json={"contents": [{"parts": parts}],
-              "generationConfig": {"responseModalities": ["IMAGE"],
-                                   "imageConfig": {"imageSize": "1K", "aspectRatio": aspect}}},
-        timeout=300).json()
-    for part in data["candidates"][0]["content"]["parts"]:
-        if "inlineData" in part:
-            out.parent.mkdir(parents=True, exist_ok=True)
-            out.write_bytes(base64.b64decode(part["inlineData"]["data"]))
-            return out
-    raise RuntimeError(f"no image returned: {str(data)[:300]}")
+        "Candid real photo in a cozy rustic kitchen with warm wood tones and natural window light, true-to-life "
+        "colors, realistic texture, no studio styling. No people, no faces, no text, no labels, no logos. ")
+    body = {"model": "gemini-3-pro-image-preview", "prompt": style + prompt, "size": aspect, "resolution": "2K"}
+    if refs:
+        body["image_urls"] = [treg.host(r) for r in refs]
+    task = treg.call(IMAGE_TOOL, "POST", json=body).json()
+    task = treg.await_task(IMAGE_STATUS, task["id"], every=5)
+    import requests
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_bytes(requests.get(task["output"]["image_urls"][0], timeout=300).content)
+    return out
 
 
 I2V_MODELS = {
     # name: (treg tool, extra input fields, allowed durations)
-    "veo": ("replicate.video-gen.veo-3.1-fast", {"generate_audio": False, "resolution": "720p"}, (4, 6, 8)),
+    "veo": ("replicate.video-gen.veo-3.1-fast", {"resolution": "1080p"}, (4, 6, 8)),
     "seedance": ("replicate.video-gen.seedance-1-lite", {"resolution": "720p"}, tuple(range(4, 13))),
 }
 I2V_DEFAULT = "veo"  # better motion and food realism; about $0.10/s. Seedance is about $0.036/s.
 
 
-def animate_image(image: Path, prompt: str, out: Path, seconds: int = 4, model: str = I2V_DEFAULT) -> Path:
-    """Image-to-video: the first frame is the image, so the food matches the stills."""
+def animate_image(image: Path, prompt: str, out: Path, seconds: int = 4, model: str = I2V_DEFAULT,
+                  sound: bool = False) -> Path:
+    """Image-to-video: the first frame is the image, so the food matches the stills.
+    sound=True keeps Veo's own audio (e.g. a sizzle); about $0.15/s instead of $0.10/s."""
     if out.exists() and out.stat().st_size > 50_000:
         return out
     tool, extra, allowed = I2V_MODELS[model]
     seconds = min(allowed, key=lambda d: (d < seconds, abs(d - seconds)))
-    mime = "image/png" if image.suffix == ".png" else "image/jpeg"
-    uri = f"data:{mime};base64," + base64.b64encode(image.read_bytes()).decode()
+    uri = treg.host(image)
+    if model == "veo":
+        extra = {**extra, "generate_audio": sound}
     body = {"input": {"prompt": prompt + " Camera locked, no zoom, no cuts. "
-                      "Only hands and forearms enter the frame from the edge; no head, no face, no body. No text.",
+                      "Only hands and forearms enter the frame from the edge; no head, no face, no body. No text. "
+                      + ("Natural kitchen sound only, no music, no voices." if sound else ""),
                       "image": uri, "duration": seconds, "aspect_ratio": "9:16", **extra}}
     task = treg.call(tool, "POST", json=body).json()
     task = treg.await_task(I2V_STATUS, task["id"], every=5)

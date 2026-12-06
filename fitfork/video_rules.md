@@ -43,6 +43,14 @@ Target 50 to 60 seconds.
 - Shots that only show a result (rice in the pot, the cubed chicken) are photos with a slow zoom.
 - Each image shows only what the step needs: no extra bowls or plated dishes in the background.
 
+## Realism
+- Photos look like real phone photos of home cooking: slightly imperfect, natural drips, real browning,
+  true colors, not over-saturated, no studio styling. 2K images (Nano Banana Pro).
+- Animate the key moments with Veo at 1080p: the finished dish in the hook and recap (steam, a drizzle),
+  every cooking step, the cooked protein (steam, a fork lifting a slice). Photos with zoom only for simple items.
+- Cooking clips keep their natural sound (the sizzle) under the music.
+- The whole video gets one gentle colour grade and light film grain, so all shots look like one camera.
+
 ## On-screen text
 - Short: amounts, temperatures (°F and °C), times. Max about 6 words.
 - Spanish is neutral Latin American, with ingredient names understood across Mexico, the US and South America.
@@ -76,3 +84,4 @@ Target 50 to 60 seconds.
   with about 12 ingredients or fewer, ready in 30 minutes or less.
 - 2026-12-06 (chicken bowl test): clips must not add new pieces; pans centered; no finished bowl in step photos.
 - 2026-12-06: Only one pan/oven clip per cooking step, then the cooked protein. Clips moved to Veo 3.1 Fast for quality.
+- 2026-12-06: Videos still looked fake: real-photo style, better image model, more Veo motion, sizzle sound, film finish.

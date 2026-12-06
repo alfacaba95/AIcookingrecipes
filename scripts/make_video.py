@@ -75,12 +75,17 @@ def make_media(plan: VideoPlan, d: Path) -> dict:
     with ThreadPoolExecutor(6) as pool:
         futures = {}
         for i, s in enumerate(plan.shots):
-            if s.kind == "clip":
+            if s.kind == "clip" or (s.kind == "still" and s.motion_prompt):
                 futures[f"clip{i}"] = pool.submit(animate_image, media[f"shot{i}"], s.motion_prompt,
-                                                  d / "clips" / f"clip{i}.mp4", clip_seconds(s.seconds))
+                                                  d / "clips" / f"clip{i}.mp4", clip_seconds(s.seconds),
+                                                  sound=s.sound)
             elif s.kind == "cook":  # one clip of the food going onto the heat
                 futures[f"clip{i}"] = pool.submit(animate_image, media[f"shot{i}_into"], s.motion_prompt,
-                                                  d / "clips" / f"clip{i}.mp4", clip_seconds(s.seconds))
+                                                  d / "clips" / f"clip{i}.mp4", clip_seconds(s.seconds),
+                                                  sound=s.sound)
+        if plan.hero_motion_prompt:
+            futures["hero_clip"] = pool.submit(animate_image, media["hero"], plan.hero_motion_prompt,
+                                               d / "clips" / "hero.mp4", 6)
         media.update({k: f.result() for k, f in futures.items()})
     return media
 
@@ -95,22 +100,27 @@ def build_video(plan: VideoPlan, media: dict, lang: str, d: Path, music: Path) -
     tmp.mkdir(parents=True, exist_ok=True)
     g = lambda name: getattr(plan, f"{name}_{lang}")  # noqa: E731
     protein = PROTEIN[lang].format(plan.macros.protein_g)
+    hero_clip = media.get("hero_clip")
+    hook_png = A.render_hook(g("hook"), protein, tmp / "hook.png")
     parts = [
-        A.still_part(media["hero"], A.render_hook(g("hook"), protein, tmp / "hook.png"),
-                     HOOK_S, tmp / "00_hook.mp4"),
+        A.clip_part(hero_clip, hook_png, HOOK_S, tmp / "00_hook.mp4", speed=False) if hero_clip
+        else A.still_part(media["hero"], hook_png, HOOK_S, tmp / "00_hook.mp4"),
         A.still_part(media["flatlay"], A.render_ingredient_card(lang, g("ingredients"), g("servings"), g("time"),
                                                                 tmp / "card.png"),
                      CARD_S, tmp / "01_card.mp4", zoom=0.04),
     ]
+    sounds = []  # (part index, clip with audio, shown seconds)
     for i, s in enumerate(plan.shots):
         cap = A.render_overlay(getattr(s, f"overlay_{lang}"), tmp / f"cap{i}.png")
         out = tmp / f"10_shot{i:02d}.mp4"
-        if s.kind == "clip":
+        if s.kind == "clip" or f"clip{i}" in media and s.kind == "still":
             parts.append(A.clip_part(media[f"clip{i}"], cap, s.seconds, out))
         elif s.kind == "still":
             parts.append(A.still_part(media[f"shot{i}"], cap, s.seconds, out))
         else:  # cook: one clip onto the heat, then (optionally) the cooked result as a photo
             parts.append(A.clip_part(media[f"clip{i}"], cap, s.seconds, tmp / f"10_shot{i:02d}a.mp4"))
+            if s.sound:
+                sounds.append((len(parts) - 1, media[f"clip{i}"], s.seconds))
             if f"shot{i}_after" in media:
                 parts.append(A.still_part(media[f"shot{i}_after"], cap, COOKED_S, out))
     if plan.build:
@@ -122,9 +132,15 @@ def build_video(plan: VideoPlan, media: dict, lang: str, d: Path, music: Path) -
         parts.append(A.build_part(images, caps, STAGE_S, tmp / "20_build.mp4"))
     recap = A.render_recap(lang, g("title").split(" (")[0], plan.macros.model_dump(), g("servings"), g("time"),
                            tmp / "recap.png")
-    parts.append(A.still_part(media["hero"], recap, RECAP_S, tmp / "30_recap.mp4", zoom=0.03))
+    parts.append(A.clip_part(hero_clip, recap, RECAP_S, tmp / "30_recap.mp4", speed=False) if hero_clip
+                 else A.still_part(media["hero"], recap, RECAP_S, tmp / "30_recap.mp4", zoom=0.03))
     parts.append(A.card_part(A.render_end_card(lang, tmp / "end.png"), END_S, tmp / "40_end.mp4"))
-    return A.join(parts, d / f"{d.name}_{lang}.mp4", music)
+    starts, t = [], 0.0
+    for p in parts:
+        starts.append(t)
+        t += A._duration(p)
+    sfx = [(starts[k], clip, A._duration(clip) / shown) for k, clip, shown in sounds]
+    return A.join(parts, d / f"{d.name}_{lang}.mp4", music, sfx)
 
 
 def main() -> None:

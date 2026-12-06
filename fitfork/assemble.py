@@ -223,9 +223,10 @@ _ENCODE = ["-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yu
 _FIT = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1"
 
 
-def clip_part(clip: Path, overlay_png: Path, duration: float, out: Path) -> Path:
-    """A generated clip, sped up (Tasty-style) to fit the duration, with the overlay on top."""
-    factor = duration / _duration(clip)
+def clip_part(clip: Path, overlay_png: Path, duration: float, out: Path, speed: bool = True) -> Path:
+    """A generated clip with the overlay on top. speed=True speeds it up (Tasty-style) to fit the duration;
+    speed=False plays it at real speed and cuts it (for steam and other slow, natural motion)."""
+    factor = duration / _duration(clip) if speed else 1.0
     vf = f"[0:v]setpts={factor:.4f}*PTS,{_FIT},fps={FPS}[v];[v][1:v]overlay=0:0"
     _run(["-i", str(clip), "-i", str(overlay_png), "-filter_complex", vf,
           "-t", f"{duration:.2f}", "-an", *_ENCODE, str(out)])
@@ -288,8 +289,14 @@ def card_part(png: Path, duration: float, out: Path) -> Path:
     return out
 
 
-def join(parts: list[Path], out: Path, music: Path | None = None) -> Path:
-    """Concatenate finished parts and lay the music under them."""
+FINISH = "eq=contrast=1.03:saturation=0.94,noise=alls=5:allf=t+u"  # one camera look: gentle grade + film grain
+
+
+def join(parts: list[Path], out: Path, music: Path | None = None,
+         sfx: list[tuple[float, Path, float]] = ()) -> Path:
+    """Concatenate the parts, add the film finish, lay the music under them and mix in clip sounds.
+
+    sfx: (start time in the video, clip with audio, speed factor) for sounds like a sizzle."""
     out.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
         listing = Path(tmp) / "list.txt"
@@ -298,12 +305,24 @@ def join(parts: list[Path], out: Path, music: Path | None = None) -> Path:
         _run(["-f", "concat", "-safe", "0", "-i", str(listing), "-c", "copy", str(video)])
         total = _duration(video)
         if music:
-            audio_in = ["-stream_loop", "-1", "-i", str(music)]
-            af = f"volume=0.7,afade=t=in:d=0.3,afade=t=out:st={total - 1.5:.2f}:d=1.5"
+            inputs = ["-stream_loop", "-1", "-i", str(music)]
+            chain = f"[1:a]volume=0.55,afade=t=in:d=0.3,afade=t=out:st={total - 1.5:.2f}:d=1.5[m]"
         else:
-            audio_in = ["-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo"]
-            af = "anull"
-        _run(["-i", str(video), *audio_in, "-filter:a", af, "-map", "0:v", "-map", "1:a",
-              "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", f"{total:.2f}",
-              "-movflags", "+faststart", str(out)])
+            inputs = ["-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo"]
+            chain = "[1:a]anull[m]"
+        mix = ["[m]"]
+        for k, (start, clip, speed) in enumerate(sfx):
+            inputs += ["-i", str(clip)]
+            idx = k + 2
+            tempo = min(max(speed, 0.5), 2.0)
+            chain += (f";[{idx}:a]atempo={tempo:.3f},volume=1.4,afade=t=in:d=0.15,"
+                      f"adelay={int(start * 1000)}:all=1[s{k}]")
+            mix.append(f"[s{k}]")
+        if len(mix) > 1:
+            chain += f";{''.join(mix)}amix=inputs={len(mix)}:normalize=0:duration=first[a]"
+        else:
+            chain += ";[m]anull[a]"
+        _run(["-i", str(video), *inputs, "-filter_complex", chain + f";[0:v]{FINISH}[v]",
+              "-map", "[v]", "-map", "[a]", *_ENCODE, "-c:a", "aac", "-b:a", "192k",
+              "-t", f"{total:.2f}", "-movflags", "+faststart", str(out)])
     return out

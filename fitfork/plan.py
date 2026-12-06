@@ -16,7 +16,8 @@ MODEL = "claude-opus-5-5"
 class Shot(BaseModel):
     kind: Literal["clip", "still", "cook"] = Field(description=(
         "clip: one short animated action (whisking, coating, stirring). "
-        "still: a single photo with a slow zoom (finished components, a whole ingredient next to it cut). "
+        "still: a photo (a whole ingredient next to it cut, a finished component). With motion_prompt it is "
+        "animated with a subtle action (steam rising, a fork lifting a slice); use that for the cooked protein. "
         "cook: any cooking (oven, grill, griddle, pan): one clip of the food going onto the heat; "
         "the next shot shows the cooked protein."))
     image_prompt: str = Field(description=("Overhead photo of the first frame. Describe the food, vessel and props. English. "
@@ -27,7 +28,9 @@ class Shot(BaseModel):
         "cook only, optional: the cooked result as a photo, same pan, overhead. Leave empty when the next shot "
         "already shows the cooked protein (e.g. whole next to sliced)."))
     motion_prompt: str | None = Field(None, description=(
-        "clip: one simple continuous hand action. cook: hands putting the food into or onto the heat."))
+        "clip: one simple continuous hand action. cook: hands putting the food into or onto the heat. "
+        "still: optional subtle motion; never add new pieces of food."))
+    sound: bool = Field(False, description="Keep the clip's natural sound under the music (true for every cook shot).")
     seconds: float = Field(description="Usually 2 to 3. 5 for coating or mixing, 3 for cook.")
     overlay_en: str = Field(description="Short on-screen text, max ~6 words: amounts, temperature or time.")
     overlay_es: str
@@ -70,6 +73,8 @@ class VideoPlan(BaseModel):
     ingredients_es: list[str]
     hero_prompt: str = Field(description="The finished dish, overhead. Used for the hook and recap when there is no build.")
     bowl_prompt: str | None = Field(None, description="The empty serving bowl or plate the build starts from.")
+    hero_motion_prompt: str | None = Field(None, description=(
+        "Subtle motion for the finished dish in the hook and recap, e.g. steam rising and a hand drizzling the sauce."))
     flatlay_prompt: str = Field(description="All raw ingredients in small bowls, overhead flat-lay.")
     shots: list[Shot] = Field(description="6 to 10 steps, including quick prep of every topping.")
     build: list[BuildStage] = Field(description="Plating, one element per stage, ending with the finished dish; empty if not plated.")

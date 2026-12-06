@@ -53,17 +53,19 @@
    "kind": "cook",
    "image_prompt": "One raw boneless skinless chicken breast seasoned with salt and black pepper on a small plate, next to a black cast-iron skillet with a thin film of olive oil.",
    "image_into_prompt": "Close-up, framed tightly from above on the hot black cast-iron skillet centered on a vintage stovetop: the one seasoned raw chicken breast just laid in shimmering olive oil. Only one piece of chicken. No people in the frame.",
-   "motion_prompt": "The single raw chicken breast sizzles in the hot oil, bubbles around its edges; a hand with wooden tongs presses it down gently. No other food is added; only the hand and forearm are visible.",
+   "motion_prompt": "The single raw chicken breast sizzles loudly in the hot oil, bubbles around its edges; a hand with wooden tongs presses it down gently. No other food is added; only the hand and forearm are visible.",
    "seconds": 3.5,
    "overlay_en": "Sear 5–6 min per side",
-   "overlay_es": "Dora 5–6 min por lado"
+   "overlay_es": "Dora 5–6 min por lado",
+   "sound": true
   },
   {
    "kind": "still",
    "image_prompt": "A vintage wooden cutting board: on the left one whole golden seared chicken breast, on the right the same chicken cut into neat slices showing juicy white meat. No knife.",
    "seconds": 3,
    "overlay_en": "Rest 5 min, then slice",
-   "overlay_es": "Reposa 5 min y córtalo"
+   "overlay_es": "Reposa 5 min y córtalo",
+   "motion_prompt": "Gentle steam rises from the warm chicken; a hand with a fork lifts one slice slightly, showing the juicy inside, then sets it back. No new pieces appear."
   },
   {
    "kind": "still",
@@ -74,7 +76,7 @@
   },
   {
    "kind": "still",
-   "image_prompt": "A vintage wooden cutting board: on the left half an avocado with the pit, on the right a small pile of neat avocado cubes. No knife.",
+   "image_prompt": "A vintage wooden cutting board: on the left half an avocado with the pit, on the right a small pile of neat avocado cubes. No knife. No bowls or plates anywhere on the table.",
    "seconds": 2,
    "overlay_en": "1 oz avocado, cubed",
    "overlay_es": "30 g de aguacate en cubos"
@@ -150,5 +152,6 @@
    "#fit"
   ]
  },
- "music_mood": "upbeat"
+ "music_mood": "upbeat",
+ "hero_motion_prompt": "Gentle steam rises from the warm chicken; a hand drizzles a thin line of the pale orange sriracha yogurt sauce over the bowl. Nothing else changes."
 }

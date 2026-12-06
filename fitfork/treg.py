@@ -42,3 +42,16 @@ def await_task(status_tool: str, task_id: str, every: float = 20, limit: float =
             raise RuntimeError(f"task {task_id} {status}: {task}")
         time.sleep(every)
     raise TimeoutError(f"task {task_id} still running after {limit}s")
+
+
+def host(path) -> str:
+    """Publish a local image/audio/video at a public URL for 7 days (free), for tools that take image_urls."""
+    from pathlib import Path
+    path = Path(path)
+    ctype = {".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".png": "image/png", ".webp": "image/webp",
+             ".mp4": "video/mp4", ".mp3": "audio/mpeg"}[path.suffix.lower()]
+    resp = requests.post("https://treg.to/media", data=path.read_bytes(),
+                         headers={**_headers(), "Content-Type": ctype}, timeout=300)
+    if resp.status_code >= 400:
+        raise RuntimeError(f"treg host -> HTTP {resp.status_code}: {resp.text[:300]}")
+    return resp.json()["url"]
