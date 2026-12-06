@@ -14,7 +14,7 @@ STATUS_TOOL = "openrouter.video-gen.task.status"
 RESULT_TOOL = "openrouter.video-gen.result.retrieve"
 MUSIC_TOOL = "google-ai.music-gen.lyria-3-5"
 
-STYLE = ("Vertical 9:16 food video, photorealistic, shot on a clean white marble countertop in soft "
+STYLE = ("Vertical 9:16 food video, photorealistic, shot on a rustic warm wooden table in soft "
          "natural daylight, matte white ceramic dishes, hands with short natural nails, no faces, "
          "no text, no logos, appetizing close detail, gentle slow camera movement. ")
 
@@ -67,16 +67,21 @@ I2V_TOOL = "replicate.video-gen.seedance-1-lite"
 I2V_STATUS = "replicate.predictions.get"
 
 PHOTO_STYLE = ("Photorealistic overhead food photo, camera directly above, looking straight down. "
-               "White marble countertop, soft natural daylight from the left, matte white ceramic dishes, "
-               "light wooden utensils. Appetizing, vibrant, sharp focus. No people, no hands, "
+               "Rustic warm wooden table: weathered planks of honey-brown wood with visible grain, vintage and cozy. "
+               "Warm soft natural daylight from the left. Cream stoneware dishes, vintage wooden utensils, "
+               "a folded linen napkin at the edge. Appetizing, vibrant, sharp focus. No people, no hands, "
                "no text, no labels, no logos. ")
 
 
-def generate_image(prompt: str, out: Path, refs: list[Path] = (), aspect: str = "9:16") -> Path:
+def generate_image(prompt: str, out: Path, refs: list[Path] = (), aspect: str = "9:16",
+                   overhead: bool = True) -> Path:
     """One 1K image with Gemini Flash Lite Image (about $0.04). refs keep the set consistent."""
     if out.exists():
         return out
-    parts = [{"text": PHOTO_STYLE + prompt}]
+    style = PHOTO_STYLE if overhead else (
+        "Photorealistic food photo, cozy rustic kitchen with warm wood tones and soft natural daylight, appetizing, sharp focus. "
+        "No people, no faces, no text, no labels, no logos. ")
+    parts = [{"text": style + prompt}]
     for r in refs:
         mime = "image/png" if r.suffix == ".png" else "image/jpeg"
         parts.append({"inlineData": {"mimeType": mime, "data": base64.b64encode(r.read_bytes()).decode()}})
@@ -102,7 +107,7 @@ def animate_image(image: Path, prompt: str, out: Path, seconds: int = 4) -> Path
     mime = "image/png" if image.suffix == ".png" else "image/jpeg"
     uri = f"data:{mime};base64," + base64.b64encode(image.read_bytes()).decode()
     body = {"input": {"prompt": prompt + " Camera locked overhead, no zoom, no cuts. "
-                      "Realistic hands only, no faces, no text.",
+                      "Only hands and forearms enter the frame from the edge; no head, no face, no body. No text.",
                       "image": uri, "duration": seconds, "resolution": "720p", "aspect_ratio": "9:16"}}
     task = treg.call(I2V_TOOL, "POST", json=body).json()
     task = treg.await_task(I2V_STATUS, task["id"], every=5)

@@ -14,25 +14,29 @@ When the owner gives feedback, update the rules here and add a line to the feedb
 2. **Ingredient card, 5 s.** Flat-lay of the ingredients, the list (8 to 12 short lines), servings, total time,
    and a "Save this" / "Guárdala" button.
 3. **Steps, 2 to 5 s each.** Cooking steps, then quick prep of every topping, then a shot of the ready-made toppings.
-4. **Plating build.** Starts from the empty bowl or plate and adds one element per stage, in a sensible order
-   (base, greens, protein, sauces and cheese, vegetables, garnish, dressing last). Smooth cross-fades.
+4. **Plating build, in phases.** Starts from the empty bowl or plate, then: the base (e.g. rice and greens),
+   the main protein, all the toppings together, the dressing, then any extra (e.g. a garnish). Smooth cross-fades.
 5. **Recipe recap, 5 s.** Dish name, macros per serving (calories, protein, carbs, fat), servings and total time.
 6. **End card, 2.5 s.**
 Target 50 to 60 seconds.
 
 ## Shots
-- Camera always directly overhead, on the same white marble counter, daylight from the left,
-  matte white dishes, light wooden utensils. Every image is generated from the finished dish as a reference.
-- Images have no hands and no text. Animated clips show hands only, never faces.
+- Camera directly overhead on the same rustic, warm, vintage wooden table (weathered honey-brown planks),
+  warm daylight from the left, cream stoneware dishes, vintage wooden utensils, a linen napkin.
+  Every image is generated from the finished dish as a reference.
+- Images have no hands and no text. Animated clips show only hands and forearms, never a face or body:
+  frame side views (e.g. the oven) tightly so no person fits in the shot.
 - All text is added by our code, never drawn by the AI.
 - Sauces, marinades and dressings look smooth, glossy and fully blended.
-- Coating or mixing a protein: about 5 s, so the viewer sees it get fully coated.
-- Baking is two short clips: an action on the raw food on the pan (e.g. brushing on the leftover marinade),
-  then tongs lifting a cooked piece. Cooked food is evenly golden and caramelized, never burnt or black.
+- Marinating or coating: about 5 s. Start with the plain raw food and the sauce poured over it, not yet mixed,
+  so the viewer sees it go from uncoated to fully coated.
+- Any cooking (oven, grill, griddle, pan): show the food going into or onto it (e.g. hands in oven mitts sliding
+  the pan into the oven, chicken laid on the grill), then the cooked result (e.g. tongs lifting a piece).
+  This is the one shot that may leave the overhead view. Cooked food is evenly golden and caramelized, never burnt.
   Avoid actions that add new pieces to a pan: the AI duplicates or deforms them.
 - Never show cutting cooked meat: show one whole cooked piece next to the cubed pieces.
-- Show the prep of every topping: a 2 s clip of a knife on a board for each cut vegetable
-  (tomatoes halved, cucumber diced, olives sliced), and one shot of ready toppings (pickled onion, hummus, cheese...).
+- Show every topping: for each cut ingredient, a photo of the whole ingredient next to it already cut
+  (no knife action), about 2 s each; then one shot of the ready toppings (pickled onion, hummus, cheese...).
 - Shots that only show a result (rice in the pot, the cubed chicken) are photos with a slow zoom.
 - Each image shows only what the step needs: no extra bowls or plated dishes in the background.
 
@@ -57,3 +61,6 @@ Target 50 to 60 seconds.
 - 2026-12-06: Hook = dish name + protein only, no time; "Save this" button on the ingredient card;
   coating the chicken 5 s; better baking shots; plating one element at a time, smoothly;
   show the prep of every topping (tomatoes, cucumber, olives, pickled onion, cheese, hummus).
+- 2026-12-06: Toppings as whole + already cut, no cutting action; marinating must visibly coat the food;
+  cooking shows the food going into the oven/grill/pan; plating in phases (base, protein, toppings, dressing, extras);
+  rustic, warm, vintage wooden table as the background.

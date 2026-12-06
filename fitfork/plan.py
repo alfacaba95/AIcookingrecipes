@@ -14,15 +14,19 @@ MODEL = "claude-opus-5-5"
 
 
 class Shot(BaseModel):
-    kind: Literal["clip", "still", "pair"] = Field(description=(
-        "clip: one short animated action (whisking, tossing, shaking). "
-        "still: a single photo with a slow zoom (finished components, side-by-side results). "
-        "pair: a quick before/after cut, e.g. raw on the pan then baked."))
-    image_prompt: str = Field(description="Overhead photo of the first frame. Describe the food, vessel and props. English.")
-    image_after_prompt: str | None = Field(None, description="pair only: the 'after' photo, same pan and position.")
-    motion_prompt: str | None = Field(None, description="clip and pair: one simple continuous hand action, glossy appetizing result.")
-    motion_after_prompt: str | None = Field(None, description="pair only: the hand action on the 'after' photo.")
-    seconds: float = Field(description="Usually 2 to 3. Up to 5 for a satisfying action like coating. pair: 5 total.")
+    kind: Literal["clip", "still", "cook"] = Field(description=(
+        "clip: one short animated action (whisking, coating, stirring). "
+        "still: a single photo with a slow zoom (finished components, a whole ingredient next to it cut). "
+        "cook: any cooking (oven, grill, griddle, pan): the food going into it, then the cooked result."))
+    image_prompt: str = Field(description=("Overhead photo of the first frame. Describe the food, vessel and props. English. "
+                                           "cook: the raw food ready in its pan; a reference, not shown."))
+    image_into_prompt: str | None = Field(None, description=(
+        "cook only: the same pan and food at the moment it goes onto or into the heat, e.g. at the open oven door."))
+    image_after_prompt: str | None = Field(None, description="cook only: the cooked result, same pan and positions, overhead.")
+    motion_prompt: str | None = Field(None, description=(
+        "clip: one simple continuous hand action. cook: hands putting the food into or onto the heat."))
+    motion_after_prompt: str | None = Field(None, description="cook only: the hand action on the cooked result.")
+    seconds: float = Field(description="Usually 2 to 3. 5 for coating or mixing and for cook (split in two).")
     overlay_en: str = Field(description="Short on-screen text, max ~6 words: amounts, temperature or time.")
     overlay_es: str
 

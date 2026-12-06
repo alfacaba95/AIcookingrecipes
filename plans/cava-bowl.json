@@ -40,11 +40,11 @@
   "Aceitunas Kalamata, maíz"
  ],
  "hero_prompt": "A wide shallow matte white ceramic bowl in the center, seen from directly above, filled with: a base of brown rice and mixed salad greens; a generous section of glossy deep-red harissa honey chicken cubes; a scoop of smooth hummus; a scoop of white tzatziki; crumbled feta; diced cucumber; halved cherry tomatoes; bright pink pickled red onions; black kalamata olives; yellow corn kernels. A light drizzle of red-orange dressing on top. Neatly arranged in sections, like a fast-casual restaurant bowl.",
- "flatlay_prompt": "Ingredient flat-lay seen from directly above, neatly arranged in rows in small matte white bowls: raw boneless skinless chicken thighs on a plate, red harissa paste, golden honey, garlic cloves, two lemons, uncooked brown rice, olive oil in a small glass cruet, mixed salad greens, a cucumber, cherry tomatoes, pink pickled red onions, hummus, tzatziki, crumbled feta, kalamata olives, corn kernels.",
+ "flatlay_prompt": "Ingredient flat-lay seen from directly above, neatly arranged in rows in small cream stoneware bowls: raw boneless skinless chicken thighs on a plate, red harissa paste, golden honey, garlic cloves, two lemons, uncooked brown rice, olive oil in a small glass cruet, mixed salad greens, a cucumber, cherry tomatoes, pink pickled red onions, hummus, tzatziki, crumbled feta, kalamata olives, corn kernels.",
  "shots": [
   {
    "kind": "clip",
-   "image_prompt": "A large matte white mixing bowl in the center holding a thick, glossy, deep brick-red harissa honey marinade, smooth and fully blended, with tiny flecks of grated garlic and lemon zest. A light wooden whisk rests in the bowl. A halved lemon beside the bowl.",
+   "image_prompt": "A large cream stoneware mixing bowl in the center holding a thick, glossy, deep brick-red harissa honey marinade, smooth and fully blended, with tiny flecks of grated garlic and lemon zest. A vintage wooden whisk rests in the bowl. A halved lemon beside the bowl.",
    "motion_prompt": "A hand whisks the glossy red marinade in smooth circles; the sauce is thick, silky and shiny.",
    "seconds": 3,
    "overlay_en": "Harissa + honey + garlic + lemon",
@@ -52,71 +52,69 @@
   },
   {
    "kind": "clip",
-   "image_prompt": "The same large matte white mixing bowl now holding raw boneless skinless chicken thighs fully coated in the glossy deep-red harissa honey marinade. Light wooden tongs rest on the rim.",
-   "motion_prompt": "A hand uses the wooden tongs to toss and turn the chicken thighs in the glossy red marinade.",
+   "image_prompt": "A large cream stoneware mixing bowl with six plain, pale pink raw boneless skinless chicken thighs, uncoated, with the glossy deep-red harissa honey marinade just poured over the center in a thick ribbon, not yet mixed. Vintage wooden tongs beside the bowl.",
+   "motion_prompt": "A hand with wooden tongs turns and tosses the raw chicken thighs; the red marinade spreads over them until every piece is fully and evenly coated, glossy red.",
    "seconds": 5,
    "overlay_en": "Coat the chicken · chill 30 min",
    "overlay_es": "Cubre el pollo · refrigera 30 min"
   },
   {
-   "kind": "pair",
-   "image_prompt": "A rimmed light metal sheet pan lined with parchment paper, holding six raw boneless skinless chicken thighs coated in glossy red harissa marinade, evenly spaced in two columns. A small bowl of leftover marinade with a pastry brush beside the pan.",
-   "image_after_prompt": "The exact same sheet pan and parchment, six chicken thighs in the same positions, now baked: evenly golden and caramelized, sticky glossy red-orange glaze, juicy, appetizing, never burnt or black.",
-   "motion_prompt": "A hand uses the pastry brush to brush the leftover red marinade over the raw chicken thighs on the pan.",
-   "motion_after_prompt": "A hand with light wooden tongs lifts one juicy, glistening baked chicken thigh off the pan, steam rising.",
+   "kind": "cook",
+   "image_prompt": "A rimmed metal sheet pan lined with parchment paper holding six raw boneless skinless chicken thighs coated in glossy red harissa marinade, evenly spaced in two columns.",
+   "image_into_prompt": "Close-up, framed tightly on the open oven: the glowing oven interior and the open door fill the frame. The sheet pan with the same six glossy red marinated raw thighs rests on the front edge of the oven rack, about to slide in. No people in the frame.",
+   "image_after_prompt": "The same six chicken thighs in the same positions, now baked: evenly golden and caramelized, sticky glossy red-orange glaze, juicy, appetizing, never burnt or black.",
+   "motion_prompt": "Two hands in oven mitts enter from the bottom edge and slide the sheet pan of red marinated chicken into the glowing oven. Only the mitts and forearms are visible.",
+   "motion_after_prompt": "A hand with wooden tongs lifts one juicy, glistening baked chicken thigh off the pan, steam rising.",
    "seconds": 5,
    "overlay_en": "Bake 400°F (200°C) · 15 min",
    "overlay_es": "Hornea a 200 °C (400 °F) · 15 min"
   },
   {
    "kind": "still",
-   "image_prompt": "A light wooden cutting board. On the left, one whole baked harissa honey chicken thigh, caramelized and glossy deep red. On the right, a loose pile of the same chicken already cut into separate bite-size cubes, scattered apart, showing juicy white meat inside. No knife.",
+   "image_prompt": "A vintage wooden cutting board. On the left, one whole baked harissa honey chicken thigh, caramelized and glossy deep red. On the right, a loose pile of the same chicken already cut into separate bite-size cubes, scattered apart, showing juicy white meat inside. No knife.",
    "seconds": 3,
    "overlay_en": "Rest 10 min, then cube",
    "overlay_es": "Reposa 10 min y córtalo en cubos"
   },
   {
    "kind": "still",
-   "image_prompt": "A matte white saucepan full of fluffy cooked brown rice with a little chopped parsley on top, a light wooden fork resting on the rim.",
+   "image_prompt": "A cream stoneware saucepan full of fluffy cooked brown rice with a little chopped parsley on top, a vintage wooden fork resting on the rim.",
    "seconds": 2.5,
    "overlay_en": "1 cup brown rice · 30 min",
    "overlay_es": "1 taza de arroz integral · 30 min"
   },
   {
    "kind": "clip",
-   "image_prompt": "A small clear glass mason jar standing directly on the marble countertop, three-quarters full of smooth, glossy, emulsified red-orange harissa vinaigrette, creamy and fully blended, no separated oil. A small light wooden spoon rests inside the jar. A halved lemon and a small dish of honey beside the jar. No salad, no bowl.",
+   "image_prompt": "A small clear glass mason jar standing directly on the wooden table, three-quarters full of smooth, glossy, emulsified red-orange harissa vinaigrette, creamy and fully blended, no separated oil. A small vintage wooden spoon rests inside the jar. A halved lemon and a small dish of honey beside the jar. No salad, no bowl.",
    "motion_prompt": "A hand stirs the smooth glossy red-orange dressing in the jar with the small wooden spoon; it is creamy and fully blended.",
    "seconds": 3,
    "overlay_en": "Dressing: oil, lemon, harissa, honey",
    "overlay_es": "Aderezo: aceite, limón, harissa, miel"
   },
   {
-   "kind": "clip",
-   "image_prompt": "A light wooden cutting board with a pile of red cherry tomatoes, some already halved, a small chef's knife beside them.",
-   "motion_prompt": "A hand quickly slices cherry tomatoes in half with the knife on the board.",
+   "kind": "still",
+   "image_prompt": "A vintage wooden cutting board with cherry tomatoes: a small bunch of whole cherry tomatoes on the left, a pile of halved cherry tomatoes on the right. No knife.",
    "seconds": 2,
    "overlay_en": "1 cup cherry tomatoes, halved",
    "overlay_es": "1 taza de tomates cherry en mitades"
   },
   {
-   "kind": "clip",
-   "image_prompt": "A light wooden cutting board with a cucumber cut into spears and some neat small dice, a small chef's knife beside them.",
-   "motion_prompt": "A hand quickly dices the cucumber spears into small cubes with the knife.",
+   "kind": "still",
+   "image_prompt": "A vintage wooden cutting board with cucumber: one whole cucumber on the left, a pile of small diced cucumber on the right. No knife.",
    "seconds": 2,
    "overlay_en": "1 cup cucumber, diced",
    "overlay_es": "1 taza de pepino en cubos"
   },
   {
-   "kind": "clip",
-   "image_prompt": "A light wooden cutting board with black kalamata olives, some already sliced into rings, a small knife beside them.",
-   "motion_prompt": "A hand quickly slices kalamata olives into rings with the knife.",
+   "kind": "still",
+   "image_prompt": "A vintage wooden cutting board with kalamata olives: whole kalamata olives on the left, a pile of olives sliced into rings on the right. No knife.",
    "seconds": 2,
    "overlay_en": "Kalamata olives, sliced",
    "overlay_es": "Aceitunas Kalamata en rodajas"
   },
   {
    "kind": "still",
-   "image_prompt": "Five small matte white bowls of ready toppings in a neat row across the middle of the frame: bright pink pickled red onions, smooth hummus with a swirl, white tzatziki with dill, crumbled feta, yellow corn kernels. Nothing else on the counter: no salad, no large bowl.",
+   "image_prompt": "Five small cream stoneware bowls of ready toppings in a neat row across the middle of the frame: bright pink pickled red onions, smooth hummus with a swirl, white tzatziki with dill, crumbled feta, yellow corn kernels. Nothing else on the counter: no salad, no large bowl.",
    "seconds": 2.5,
    "overlay_en": "Pickled onion, hummus, tzatziki, feta, corn",
    "overlay_es": "Cebolla encurtida, hummus, tzatziki, feta, maíz"
@@ -124,62 +122,22 @@
  ],
  "build": [
   {
-   "add": "a bed of brown rice in the lower-left third of the bowl",
-   "overlay_en": "Brown rice",
-   "overlay_es": "Arroz integral"
+   "add": "the base: a bed of brown rice in the lower-left half and mixed salad greens in the upper-right half",
+   "overlay_en": "Rice + greens",
+   "overlay_es": "Arroz + hojas verdes"
   },
   {
-   "add": "mixed salad greens in the upper third of the bowl",
-   "overlay_en": "Greens",
-   "overlay_es": "Hojas verdes"
-  },
-  {
-   "add": "a pile of glossy deep-red harissa honey chicken cubes in the center of the bowl",
+   "add": "a generous pile of glossy deep-red harissa honey chicken cubes in the center",
    "overlay_en": "Harissa chicken",
    "overlay_es": "Pollo con harissa"
   },
   {
-   "add": "one scoop of smooth hummus on the right side of the bowl",
-   "overlay_en": "Hummus",
-   "overlay_es": "Hummus"
+   "add": "all the toppings in neat small heaps around the chicken: a scoop of hummus, a scoop of tzatziki, crumbled feta, diced cucumber, halved cherry tomatoes, pink pickled red onions, sliced kalamata olives and yellow corn",
+   "overlay_en": "Hummus, tzatziki, feta + veggies",
+   "overlay_es": "Hummus, tzatziki, feta + verduras"
   },
   {
-   "add": "one scoop of white tzatziki next to the hummus",
-   "overlay_en": "Tzatziki",
-   "overlay_es": "Tzatziki"
-  },
-  {
-   "add": "a small heap of crumbled feta next to the tzatziki",
-   "overlay_en": "Feta",
-   "overlay_es": "Feta"
-  },
-  {
-   "add": "a small heap of diced cucumber in the lower-right of the bowl",
-   "overlay_en": "Cucumber",
-   "overlay_es": "Pepino"
-  },
-  {
-   "add": "a small heap of halved cherry tomatoes at the bottom of the bowl",
-   "overlay_en": "Tomatoes",
-   "overlay_es": "Tomates cherry"
-  },
-  {
-   "add": "a small heap of bright pink pickled red onions at the lower left edge",
-   "overlay_en": "Pickled onion",
-   "overlay_es": "Cebolla encurtida"
-  },
-  {
-   "add": "a small heap of sliced kalamata olives at the left edge",
-   "overlay_en": "Olives",
-   "overlay_es": "Aceitunas"
-  },
-  {
-   "add": "a small heap of yellow corn kernels at the upper left edge",
-   "overlay_en": "Corn",
-   "overlay_es": "Maíz"
-  },
-  {
-   "add": "a light zigzag drizzle of red-orange harissa dressing over the chicken",
+   "add": "a light zigzag drizzle of red-orange harissa dressing over the bowl",
    "overlay_en": "Harissa dressing",
    "overlay_es": "Aderezo de harissa"
   }
@@ -219,5 +177,5 @@
   ]
  },
  "music_mood": "upbeat",
- "bowl_prompt": "An empty wide shallow matte white ceramic bowl in the center, light wooden fork and spoon to the upper right. Nothing in the bowl."
+ "bowl_prompt": "An empty wide shallow cream stoneware bowl in the center, vintage wooden fork and spoon to the upper right. Nothing in the bowl."
 }
