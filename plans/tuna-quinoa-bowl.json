@@ -1,0 +1,175 @@
+{
+ "title_en": "Lemon Paprika Tuna Quinoa Bowl (38 g Protein)",
+ "title_es": "Bowl de atún y quinoa al limón con pimentón (38 g de proteína)",
+ "hook_en": "Lemon Paprika Tuna Quinoa Bowl",
+ "hook_es": "Bowl de atún y quinoa al limón",
+ "time_en": "25 min",
+ "time_es": "25 min",
+ "servings_en": "Serves 2",
+ "servings_es": "2 porciones",
+ "macros": {
+  "calories": 430,
+  "protein_g": 38,
+  "carbs_g": 44,
+  "fat_g": 12
+ },
+ "ingredients_en": [
+  "½ cup (90 g) quinoa",
+  "2 cans (5 oz / 142 g) tuna in water",
+  "2 cups (40 g) mixed greens",
+  "10 cherry tomatoes",
+  "1 large carrot",
+  "½ cucumber",
+  "Small handful fresh mint",
+  "⅓ cup (80 g) Greek yogurt",
+  "1 lemon",
+  "1 tbsp olive oil",
+  "½ tsp smoked paprika",
+  "Salt + pepper"
+ ],
+ "ingredients_es": [
+  "½ taza (90 g) de quinoa",
+  "2 latas (142 g) de atún en agua",
+  "2 tazas (40 g) de hojas verdes",
+  "10 tomates cherry",
+  "1 zanahoria grande",
+  "½ pepino",
+  "Un puñito de menta fresca",
+  "⅓ taza (80 g) de yogur griego",
+  "1 limón amarillo",
+  "1 cda de aceite de oliva",
+  "½ cdta de pimentón ahumado",
+  "Sal y pimienta"
+ ],
+ "hero_prompt": "A wide shallow cream stoneware bowl, seen from directly above: mixed greens and fluffy quinoa, flaked tuna in the center, halved cherry tomatoes, grated carrot and diced cucumber in small heaps, a drizzle of smooth pale peach lemon-paprika yogurt dressing, fresh mint leaves, a dusting of smoked paprika, black pepper and a lemon wedge.",
+ "bowl_prompt": "An empty wide shallow cream stoneware bowl in the center, vintage wooden fork and spoon to the upper right. Nothing in the bowl.",
+ "flatlay_prompt": "Ingredient flat-lay seen from directly above, neatly arranged: a small cream stoneware bowl of dry white quinoa, two opened cans of tuna in water, mixed salad greens, cherry tomatoes, one large whole carrot, half a cucumber, a small bunch of fresh mint, a small bowl of thick Greek yogurt, one whole lemon, a small cruet of olive oil, a tiny bowl of red smoked paprika, salt and a pepper mill.",
+ "shots": [
+  {
+   "kind": "cook",
+   "image_prompt": "A small cream stoneware bowl of rinsed raw white quinoa next to a dented steel saucepan of water on the wooden table.",
+   "image_into_prompt": "Close-up, framed tightly from above on a steel saucepan centered on a vintage stovetop: white quinoa in gently simmering water, small bubbles. Nothing else in the pot. No people in the frame.",
+   "image_after_prompt": "The same saucepan, now full of fluffy cooked quinoa with tiny white spirals visible, a vintage wooden fork resting on the rim, a little steam.",
+   "motion_prompt": "The quinoa simmers in the water, small bubbles rising and popping; a hand with a wooden spoon gives it one slow stir. No other food is added; only the hand and forearm are visible.",
+   "seconds": 3,
+   "overlay_en": "Simmer 12 min, rest 5",
+   "overlay_es": "Cocina 12 min, reposa 5",
+   "sound": true
+  },
+  {
+   "kind": "clip",
+   "image_prompt": "A small cream stoneware bowl of thick white Greek yogurt with a pool of lemon juice, a little olive oil, a sprinkle of red smoked paprika and fresh lemon zest on top, not yet mixed, a small vintage whisk resting in it.",
+   "motion_prompt": "A hand whisks the yogurt, lemon, oil and paprika until it becomes a smooth, creamy, pale peach dressing, fully blended and glossy.",
+   "end_prompt": "the yogurt, lemon, oil and paprika are completely mixed into one smooth, creamy, evenly pale peach dressing with no white or red streaks or specks of separate paprika",
+   "seconds": 3,
+   "overlay_en": "Yogurt + lemon + paprika",
+   "overlay_es": "Yogur + limón + pimentón"
+  },
+  {
+   "kind": "still",
+   "image_prompt": "Two opened cans of tuna in water on the left, on the right a small cream stoneware bowl of drained flaked tuna, a vintage fork resting in it.",
+   "seconds": 2,
+   "overlay_en": "2 cans tuna, drained",
+   "overlay_es": "2 latas de atún escurrido"
+  },
+  {
+   "kind": "still",
+   "image_prompt": "A vintage wooden cutting board (no plate): on the left a few whole red cherry tomatoes, on the right a small pile of the same tomatoes cut in half. No knife.",
+   "seconds": 2,
+   "overlay_en": "10 cherry tomatoes, halved",
+   "overlay_es": "10 tomates cherry en mitades"
+  },
+  {
+   "kind": "still",
+   "image_prompt": "A vintage wooden cutting board: on the left one whole large orange carrot, on the right a small pile of finely grated carrot. No knife, no grater.",
+   "seconds": 2,
+   "overlay_en": "1 carrot, grated",
+   "overlay_es": "1 zanahoria rallada"
+  },
+  {
+   "kind": "still",
+   "image_prompt": "A vintage wooden cutting board: on the left half a cucumber, on the right a small pile of neat diced cucumber. No knife.",
+   "seconds": 2,
+   "overlay_en": "½ cucumber, diced",
+   "overlay_es": "½ pepino en cubitos"
+  },
+  {
+   "kind": "still",
+   "image_prompt": "A vintage wooden cutting board: on the left one whole lemon and a small sprig of fresh mint, on the right lemon wedges and a small pile of picked mint leaves. No knife.",
+   "seconds": 2,
+   "overlay_en": "Lemon wedges + mint",
+   "overlay_es": "Gajos de limón + menta"
+  }
+ ],
+ "build": [
+  {
+   "add": "the base: a bed of mixed greens filling the upper half of the bowl and a mound of fluffy quinoa in the lower half",
+   "overlay_en": "Greens + quinoa",
+   "overlay_es": "Hojas verdes + quinoa"
+  },
+  {
+   "add": "a generous heap of flaked tuna in the center of the bowl",
+   "overlay_en": "Tuna",
+   "overlay_es": "Atún"
+  },
+  {
+   "add": "the toppings in neat small heaps around the tuna: halved cherry tomatoes, grated carrot and diced cucumber",
+   "overlay_en": "Tomatoes, carrot, cucumber",
+   "overlay_es": "Tomate, zanahoria, pepino"
+  },
+  {
+   "add": "a zigzag drizzle of smooth pale peach lemon-paprika yogurt dressing over the bowl",
+   "overlay_en": "Lemon-paprika yogurt",
+   "overlay_es": "Aderezo de yogur y limón"
+  },
+  {
+   "add": "a few fresh mint leaves, a light dusting of smoked paprika, cracked black pepper and one lemon wedge on the rim",
+   "overlay_en": "Mint + paprika",
+   "overlay_es": "Menta + pimentón"
+  }
+ ],
+ "copy_en": {
+  "youtube_title": "38g Protein Tuna Quinoa Bowl in 25 Minutes 🍋 #shorts",
+  "youtube_description": "Lemon paprika tuna quinoa bowl: fluffy quinoa, tuna and crunchy veggies with our creamy lemon-paprika yogurt dressing. 38 g of protein per serving, ready in 25 minutes.\n\nINGREDIENTS (serves 2)\n• ½ cup (90 g) quinoa, rinsed\n• 2 cans (5 oz / 142 g each) tuna in water, drained\n• 2 cups (40 g) mixed greens\n• 10 cherry tomatoes, halved\n• 1 large carrot, grated\n• ½ cucumber, diced\n• Small handful fresh mint leaves\n• ⅓ cup (80 g) Greek yogurt\n• 1 lemon (zest, 2 tbsp juice, the rest in wedges)\n• 1 tbsp olive oil\n• ½ tsp smoked paprika + a pinch to finish\n• Salt + pepper\n\nHOW TO\n1. Simmer the quinoa in 1 cup (240 ml) water for 12 min, until absorbed. Cover off the heat for 5 min, then fluff.\n2. Whisk the yogurt, lemon zest, 2 tbsp lemon juice, olive oil, paprika, a pinch of salt and 1 tbsp water until smooth.\n3. Split the greens and quinoa between 2 bowls. Add the tuna, tomatoes, carrot and cucumber.\n4. Spoon over the dressing and finish with mint, a pinch of paprika and black pepper. Serve with lemon wedges.\n\nPer serving: 430 kcal · 38 g protein · 44 g carbs · 12 g fat\n\nA new healthy, high-protein recipe every day. Subscribe to Fit Fork!\n\n#highprotein #tunarecipes #quinoabowl #healthyrecipes #shorts",
+  "instagram_caption": "38 g of protein from a can of tuna 🍋 Quinoa, crunchy veggies and our creamy lemon-paprika yogurt dressing. Ready in 25 minutes.\n\nSave it for your lunches this week 📌\n\nINGREDIENTS (serves 2)\n• ½ cup (90 g) quinoa, rinsed\n• 2 cans (5 oz / 142 g each) tuna in water, drained\n• 2 cups (40 g) mixed greens\n• 10 cherry tomatoes, halved\n• 1 large carrot, grated\n• ½ cucumber, diced\n• Small handful fresh mint leaves\n• ⅓ cup (80 g) Greek yogurt\n• 1 lemon (zest, 2 tbsp juice, the rest in wedges)\n• 1 tbsp olive oil\n• ½ tsp smoked paprika + a pinch to finish\n• Salt + pepper\n\nHOW TO\n1. Simmer the quinoa in 1 cup (240 ml) water for 12 min, until absorbed. Cover off the heat for 5 min, then fluff.\n2. Whisk the yogurt, lemon zest, 2 tbsp lemon juice, olive oil, paprika, a pinch of salt and 1 tbsp water until smooth.\n3. Split the greens and quinoa between 2 bowls. Add the tuna, tomatoes, carrot and cucumber.\n4. Spoon over the dressing and finish with mint, a pinch of paprika and black pepper. Serve with lemon wedges.\n\nPer serving: 430 kcal · 38 g protein · 44 g carbs · 12 g fat\n\n#highprotein #tunarecipes #quinoabowl #healthyrecipes #mealprep #easylunch #proteinbowl #fitfood",
+  "tiktok_caption": "38 g protein tuna quinoa bowl in 25 minutes 🍋 Save it for lunch #highprotein #tunarecipes #quinoabowl #mealprep",
+  "facebook_caption": "This tuna quinoa bowl has 38 g of protein per serving and takes 25 minutes 🍋 Greens, tomatoes, carrot, cucumber and our creamy lemon-paprika yogurt dressing.\n\nINGREDIENTS (serves 2)\n• ½ cup (90 g) quinoa, rinsed\n• 2 cans (5 oz / 142 g each) tuna in water, drained\n• 2 cups (40 g) mixed greens\n• 10 cherry tomatoes, halved\n• 1 large carrot, grated\n• ½ cucumber, diced\n• Small handful fresh mint leaves\n• ⅓ cup (80 g) Greek yogurt\n• 1 lemon (zest, 2 tbsp juice, the rest in wedges)\n• 1 tbsp olive oil\n• ½ tsp smoked paprika + a pinch to finish\n• Salt + pepper\n\nHOW TO\n1. Simmer the quinoa in 1 cup (240 ml) water for 12 min, until absorbed. Cover off the heat for 5 min, then fluff.\n2. Whisk the yogurt, lemon zest, 2 tbsp lemon juice, olive oil, paprika, a pinch of salt and 1 tbsp water until smooth.\n3. Split the greens and quinoa between 2 bowls. Add the tuna, tomatoes, carrot and cucumber.\n4. Spoon over the dressing and finish with mint, a pinch of paprika and black pepper. Serve with lemon wedges.\n\nPer serving: 430 kcal · 38 g protein · 44 g carbs · 12 g fat\n\nFollow Fit Fork for a new recipe every day.",
+  "hashtags": [
+   "#highprotein",
+   "#tunarecipes",
+   "#quinoabowl",
+   "#healthyrecipes",
+   "#mealprep",
+   "#easylunch",
+   "#proteinbowl",
+   "#fitfood"
+  ]
+ },
+ "copy_es": {
+  "youtube_title": "Bowl de atún y quinoa con 38 g de proteína en 25 minutos 🍋 #shorts",
+  "youtube_description": "Bowl de atún y quinoa al limón con pimentón: quinoa esponjosa, atún y verduras crujientes con nuestro aderezo cremoso de yogur, limón y pimentón. 38 g de proteína por porción, listo en 25 minutos.\n\nINGREDIENTES (2 porciones)\n• ½ taza (90 g) de quinoa, enjuagada\n• 2 latas (142 g c/u) de atún en agua, escurrido\n• 2 tazas (40 g) de hojas verdes\n• 10 tomates cherry en mitades\n• 1 zanahoria grande rallada\n• ½ pepino en cubitos\n• Un puñito de hojas de menta fresca\n• ⅓ taza (80 g) de yogur griego\n• 1 limón amarillo (ralladura, 2 cdas de jugo y el resto en gajos)\n• 1 cda de aceite de oliva\n• ½ cdta de pimentón ahumado + una pizca al final\n• Sal y pimienta\n\nPREPARACIÓN\n1. Cocina la quinoa en 1 taza (240 ml) de agua a fuego bajo 12 min, hasta que se absorba. Tápala fuera del fuego 5 min y suéltala con un tenedor.\n2. Bate el yogur, la ralladura de limón, 2 cdas de jugo, el aceite, el pimentón, una pizca de sal y 1 cda de agua hasta que quede liso.\n3. Reparte las hojas verdes y la quinoa en 2 bowls. Agrega el atún, los tomates, la zanahoria y el pepino.\n4. Báñalo con el aderezo y termina con menta, una pizca de pimentón y pimienta negra. Sírvelo con gajos de limón.\n\nPor porción: 430 kcal · 38 g de proteína · 44 g de carbohidratos · 12 g de grasa\n\nUna receta saludable y alta en proteína cada día. ¡Suscríbete a Tenedor Fit!\n\n#altoenproteina #recetasfit #atun #quinoa #shorts",
+  "instagram_caption": "38 g de proteína con una lata de atún 🍋 Quinoa, verduras crujientes y nuestro aderezo cremoso de yogur, limón y pimentón. Listo en 25 minutos.\n\nGuárdala para tus almuerzos de la semana 📌\n\nINGREDIENTES (2 porciones)\n• ½ taza (90 g) de quinoa, enjuagada\n• 2 latas (142 g c/u) de atún en agua, escurrido\n• 2 tazas (40 g) de hojas verdes\n• 10 tomates cherry en mitades\n• 1 zanahoria grande rallada\n• ½ pepino en cubitos\n• Un puñito de hojas de menta fresca\n• ⅓ taza (80 g) de yogur griego\n• 1 limón amarillo (ralladura, 2 cdas de jugo y el resto en gajos)\n• 1 cda de aceite de oliva\n• ½ cdta de pimentón ahumado + una pizca al final\n• Sal y pimienta\n\nPREPARACIÓN\n1. Cocina la quinoa en 1 taza (240 ml) de agua a fuego bajo 12 min, hasta que se absorba. Tápala fuera del fuego 5 min y suéltala con un tenedor.\n2. Bate el yogur, la ralladura de limón, 2 cdas de jugo, el aceite, el pimentón, una pizca de sal y 1 cda de agua hasta que quede liso.\n3. Reparte las hojas verdes y la quinoa en 2 bowls. Agrega el atún, los tomates, la zanahoria y el pepino.\n4. Báñalo con el aderezo y termina con menta, una pizca de pimentón y pimienta negra. Sírvelo con gajos de limón.\n\nPor porción: 430 kcal · 38 g de proteína · 44 g de carbohidratos · 12 g de grasa\n\n#altoenproteina #recetasfit #atun #quinoa #comidasaludable #mealprep #almuerzosaludable #bowl",
+  "tiktok_caption": "Bowl de atún y quinoa con 38 g de proteína en 25 minutos 🍋 Guárdala #altoenproteina #recetasfit #atun #quinoa",
+  "facebook_caption": "Este bowl de atún y quinoa tiene 38 g de proteína por porción y se hace en 25 minutos 🍋 Hojas verdes, tomate, zanahoria, pepino y nuestro aderezo cremoso de yogur, limón y pimentón.\n\nINGREDIENTES (2 porciones)\n• ½ taza (90 g) de quinoa, enjuagada\n• 2 latas (142 g c/u) de atún en agua, escurrido\n• 2 tazas (40 g) de hojas verdes\n• 10 tomates cherry en mitades\n• 1 zanahoria grande rallada\n• ½ pepino en cubitos\n• Un puñito de hojas de menta fresca\n• ⅓ taza (80 g) de yogur griego\n• 1 limón amarillo (ralladura, 2 cdas de jugo y el resto en gajos)\n• 1 cda de aceite de oliva\n• ½ cdta de pimentón ahumado + una pizca al final\n• Sal y pimienta\n\nPREPARACIÓN\n1. Cocina la quinoa en 1 taza (240 ml) de agua a fuego bajo 12 min, hasta que se absorba. Tápala fuera del fuego 5 min y suéltala con un tenedor.\n2. Bate el yogur, la ralladura de limón, 2 cdas de jugo, el aceite, el pimentón, una pizca de sal y 1 cda de agua hasta que quede liso.\n3. Reparte las hojas verdes y la quinoa en 2 bowls. Agrega el atún, los tomates, la zanahoria y el pepino.\n4. Báñalo con el aderezo y termina con menta, una pizca de pimentón y pimienta negra. Sírvelo con gajos de limón.\n\nPor porción: 430 kcal · 38 g de proteína · 44 g de carbohidratos · 12 g de grasa\n\nSigue a Tenedor Fit para una receta nueva cada día.",
+  "hashtags": [
+   "#altoenproteina",
+   "#recetasfit",
+   "#atun",
+   "#quinoa",
+   "#comidasaludable",
+   "#mealprep",
+   "#almuerzosaludable",
+   "#bowl"
+  ]
+ },
+ "hero_motion_prompt": "A hand drizzles a thin line of the pale peach lemon-paprika yogurt dressing over the bowl; a mint leaf flutters slightly. Nothing else changes.",
+ "meal": "lunch",
+ "adaptations": [
+  "Our own name",
+  "Protein raised from about 22 g to 38 g per serving (one can of tuna each, plus Greek yogurt)",
+  "Our lemon-paprika Greek yogurt dressing replaces the ¼-cup olive oil vinaigrette (1 tbsp oil in total)",
+  "Built as a layered bowl, with cucumber added for crunch",
+  "Our own instructions with US and metric units",
+  "Macros recalculated per serving"
+ ]
+}
