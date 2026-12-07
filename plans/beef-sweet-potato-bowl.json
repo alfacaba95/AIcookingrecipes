@@ -47,7 +47,7 @@
  "shots": [
   {
    "kind": "still",
-   "image_prompt": "A vintage wooden cutting board: on the left one whole orange sweet potato, on the right a pile of neat raw sweet potato cubes. No knife.",
+   "image_prompt": "A vintage wooden cutting board: on the left one whole orange sweet potato, on the right a pile of neat raw sweet potato cubes. No knife. No plates or bowls anywhere on the table.",
    "seconds": 2,
    "overlay_en": "1 sweet potato, cubed",
    "overlay_es": "1 camote en cubos"
@@ -66,7 +66,7 @@
    "kind": "cook",
    "image_prompt": "Raw lean ground beef in a black cast-iron skillet with a thin film of olive oil, on the wooden table.",
    "image_into_prompt": "Close-up, framed tightly from above on the hot black cast-iron skillet centered on a vintage stovetop: lean ground beef browning and crumbling in the pan, sizzling. Only the beef in the pan. No people in the frame.",
-   "image_after_prompt": "The same skillet, now full of browned crumbled ground beef coated in a glossy deep red gochujang glaze. Nothing else changes.",
+   "image_after_prompt": "The same skillet, now full of browned crumbled ground beef coated in a glossy deep red gochujang glaze. No plates or bowls anywhere on the table; nothing else changes.",
    "motion_prompt": "The ground beef sizzles loudly; a hand with a wooden spatula breaks it up and stirs it as it browns. No other food is added; only the hand and forearm are visible.",
    "seconds": 3.5,
    "overlay_en": "Brown 5 min + gochujang & soy",
