@@ -48,7 +48,8 @@
    "motion_prompt": "A hand whisks the glossy red marinade in smooth circles; the sauce is thick, silky and shiny.",
    "seconds": 3,
    "overlay_en": "Harissa + honey + garlic + lemon",
-   "overlay_es": "Harissa + miel + ajo + limón"
+   "overlay_es": "Harissa + miel + ajo + limón",
+   "end_prompt": "the marinade is one smooth, glossy, evenly deep brick-red sauce, fully blended"
   },
   {
    "kind": "clip",
@@ -56,7 +57,8 @@
    "motion_prompt": "A hand with wooden tongs turns and tosses the raw chicken thighs; the red marinade spreads over them until every piece is fully and evenly coated, glossy red.",
    "seconds": 5,
    "overlay_en": "Coat the chicken · chill 30 min",
-   "overlay_es": "Cubre el pollo · refrigera 30 min"
+   "overlay_es": "Cubre el pollo · refrigera 30 min",
+   "end_prompt": "every chicken thigh is fully and evenly coated in glossy deep-red marinade, no pale spots"
   },
   {
    "kind": "cook",
@@ -88,7 +90,8 @@
    "motion_prompt": "A hand stirs the smooth glossy red-orange dressing in the jar with the small wooden spoon; it is creamy and fully blended.",
    "seconds": 3,
    "overlay_en": "Dressing: oil, lemon, harissa, honey",
-   "overlay_es": "Aderezo: aceite, limón, harissa, miel"
+   "overlay_es": "Aderezo: aceite, limón, harissa, miel",
+   "end_prompt": "the dressing is one smooth, glossy, evenly red-orange emulsified vinaigrette, no separated oil"
   },
   {
    "kind": "still",

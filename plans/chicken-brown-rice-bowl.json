@@ -47,7 +47,8 @@
    "motion_prompt": "A hand stirs the yogurt and sriracha with the spoon until it becomes a smooth, creamy, pale orange sauce, fully blended and glossy.",
    "seconds": 3,
    "overlay_en": "Greek yogurt + sriracha",
-   "overlay_es": "Yogur griego + sriracha"
+   "overlay_es": "Yogur griego + sriracha",
+   "end_prompt": "the yogurt and sriracha are completely mixed into one smooth, creamy, evenly pale orange sauce with no white or red streaks left"
   },
   {
    "kind": "cook",

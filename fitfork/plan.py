@@ -30,6 +30,10 @@ class Shot(BaseModel):
     motion_prompt: str | None = Field(None, description=(
         "clip: one simple continuous hand action. cook: hands putting the food into or onto the heat. "
         "still: optional subtle motion; never add new pieces of food."))
+    end_prompt: str | None = Field(None, description=(
+        "For any mixing, stirring, whisking or coating: how it must look at the end, e.g. 'one smooth, evenly "
+        "pale orange sauce, no streaks left' or 'every piece fully coated in glossy red marinade'. "
+        "The clip is forced to end exactly like this."))
     sound: bool = Field(False, description="Keep the clip's natural sound under the music (true for every cook shot).")
     seconds: float = Field(description="Usually 2 to 3. 5 for coating or mixing, 3 for cook.")
     overlay_en: str = Field(description="Short on-screen text, max ~6 words: amounts, temperature or time.")

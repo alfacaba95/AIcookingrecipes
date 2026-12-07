@@ -27,7 +27,8 @@ Target 50 to 60 seconds.
 - Images have no hands and no text. Animated clips show only hands and forearms, never a face or body:
   frame side views (e.g. the oven) tightly so no person fits in the shot.
 - All text is added by our code, never drawn by the AI.
-- Sauces, marinades and dressings look smooth, glossy and fully blended.
+- Every mix (sauce, dressing, marinade, batter, coating) must visibly end FULLY mixed: one even colour,
+  no streaks, every piece coated. The plan gives the end state (end_prompt) and the clip is forced to end on it.
 - Marinating or coating: about 5 s. Start with the plain raw food and the sauce poured over it, not yet mixed,
   so the viewer sees it go from uncoated to fully coated.
 - Any cooking (oven, grill, griddle, pan): ONE clip of the food going into or onto it (e.g. hands in oven mitts
@@ -85,3 +86,4 @@ Target 50 to 60 seconds.
 - 2026-12-06 (chicken bowl test): clips must not add new pieces; pans centered; no finished bowl in step photos.
 - 2026-12-06: Only one pan/oven clip per cooking step, then the cooked protein. Clips moved to Veo 3.1 Fast for quality.
 - 2026-12-06: Videos still looked fake: real-photo style, better image model, more Veo motion, sizzle sound, film finish.
+- 2026-12-07: Sauce mixes must always end fully blended (yogurt + sriracha was still streaky). Clips now get a forced end frame.

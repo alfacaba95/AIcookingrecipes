@@ -60,6 +60,11 @@ def make_media(plan: VideoPlan, d: Path) -> dict:
     with ThreadPoolExecutor(6) as pool:
         futures = {}
         for i, s in enumerate(plan.shots):
+            if s.end_prompt:  # the end state of a mix, so the clip always finishes fully blended
+                futures[f"shot{i}_end"] = pool.submit(
+                    generate_image,
+                    "Edit of the reference photo: the exact same bowl, utensil, napkin, table and position, but now "
+                    + s.end_prompt + ". Nothing else changes.", img / f"shot{i}_end.jpg", [media[f"shot{i}"]])
             if s.kind != "cook":
                 continue
             futures[f"shot{i}_into"] = pool.submit(
@@ -78,7 +83,7 @@ def make_media(plan: VideoPlan, d: Path) -> dict:
             if s.kind == "clip" or (s.kind == "still" and s.motion_prompt):
                 futures[f"clip{i}"] = pool.submit(animate_image, media[f"shot{i}"], s.motion_prompt,
                                                   d / "clips" / f"clip{i}.mp4", clip_seconds(s.seconds),
-                                                  sound=s.sound)
+                                                  sound=s.sound, last_frame=media.get(f"shot{i}_end"))
             elif s.kind == "cook":  # one clip of the food going onto the heat
                 futures[f"clip{i}"] = pool.submit(animate_image, media[f"shot{i}_into"], s.motion_prompt,
                                                   d / "clips" / f"clip{i}.mp4", clip_seconds(s.seconds),

@@ -102,9 +102,10 @@ I2V_DEFAULT = "veo"  # better motion and food realism; about $0.10/s. Seedance i
 
 
 def animate_image(image: Path, prompt: str, out: Path, seconds: int = 4, model: str = I2V_DEFAULT,
-                  sound: bool = False) -> Path:
+                  sound: bool = False, last_frame: Path | None = None) -> Path:
     """Image-to-video: the first frame is the image, so the food matches the stills.
-    sound=True keeps Veo's own audio (e.g. a sizzle); about $0.15/s instead of $0.10/s."""
+    sound=True keeps Veo's own audio (e.g. a sizzle); about $0.15/s instead of $0.10/s.
+    last_frame forces how the clip ends (e.g. a sauce fully mixed); Veo only."""
     if out.exists() and out.stat().st_size > 50_000:
         return out
     tool, extra, allowed = I2V_MODELS[model]
@@ -112,6 +113,8 @@ def animate_image(image: Path, prompt: str, out: Path, seconds: int = 4, model: 
     uri = treg.host(image)
     if model == "veo":
         extra = {**extra, "generate_audio": sound}
+        if last_frame:
+            extra["last_frame"] = treg.host(last_frame)
     body = {"input": {"prompt": prompt + " Camera locked, no zoom, no cuts. "
                       "Only hands and forearms enter the frame from the edge; no head, no face, no body. No text. "
                       + ("Natural kitchen sound only, no music, no voices." if sound else ""),
