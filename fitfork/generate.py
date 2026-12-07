@@ -102,7 +102,7 @@ I2V_MODELS = {
     "veo": ("replicate.video-gen.veo-3.1-fast", {"resolution": "1080p"}, (4, 6, 8)),
     "seedance": ("replicate.video-gen.seedance-1-lite", {"resolution": "720p"}, tuple(range(4, 13))),
 }
-I2V_DEFAULT = "veo"  # better motion and food realism; about $0.10/s. Seedance is about $0.036/s.
+I2V_DEFAULT = "veo"  # better motion and food realism; about $0.10/s at 720p or 1080p. Seedance 720p is $0.036/s.
 
 
 def animate_image(image: Path, prompt: str, out: Path, seconds: int = 4, model: str = I2V_DEFAULT,

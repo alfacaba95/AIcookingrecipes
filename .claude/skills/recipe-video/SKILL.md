@@ -26,5 +26,6 @@ For every comment, do all three:
 3. **This video:** update its plan in `plans/`, delete only the affected images or clips, re-run, check, re-send.
 
 ## Cost
-About $0.04 per image and $0.10 per second of animated clip (Veo 3.1 Fast, 720p; Seedance is $0.036/s). Prefer photos with a slow zoom over clips
-when nothing moves. Music is reused from `brand/music-<mood>-01.mp3`.
+About $1.50 to $2 per recipe (both languages): images $0.03 each (about 18), Veo $0.10/s ($0.15/s with sound) only
+for cooking, Seedance $0.036/s for mixes and the hero, everything else a photo with zoom. Music is reused per meal
+from `brand/music-<meal>.mp3`.

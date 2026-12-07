@@ -78,19 +78,22 @@ def make_media(plan: VideoPlan, d: Path) -> dict:
                     img / f"shot{i}_after.jpg", [media[f"shot{i}"]])
         media.update({k: f.result() for k, f in futures.items()})
     with ThreadPoolExecutor(6) as pool:
+        # Cost: Veo (about $0.10/s, $0.15 with sound) only for cooking; Seedance ($0.036/s) for mixes and the hero;
+        # every other shot is a photo with a slow zoom.
         futures = {}
         for i, s in enumerate(plan.shots):
-            if s.kind == "clip" or (s.kind == "still" and s.motion_prompt):
-                futures[f"clip{i}"] = pool.submit(animate_image, media[f"shot{i}"], s.motion_prompt,
-                                                  d / "clips" / f"clip{i}.mp4", clip_seconds(s.seconds),
-                                                  sound=s.sound, last_frame=media.get(f"shot{i}_end"))
+            clip = d / "clips" / f"clip{i}.mp4"
+            if s.kind == "clip":  # a mix; ends on the forced end frame (added in build_video)
+                futures[f"clip{i}"] = pool.submit(animate_image, media[f"shot{i}"], s.motion_prompt, clip,
+                                                  clip_seconds(s.seconds), model="seedance")
+            elif s.kind == "still" and clip.exists():  # an older, already paid animation
+                media[f"clip{i}"] = clip
             elif s.kind == "cook":  # one clip of the food going onto the heat
-                futures[f"clip{i}"] = pool.submit(animate_image, media[f"shot{i}_into"], s.motion_prompt,
-                                                  d / "clips" / f"clip{i}.mp4", clip_seconds(s.seconds),
-                                                  sound=s.sound)
+                futures[f"clip{i}"] = pool.submit(animate_image, media[f"shot{i}_into"], s.motion_prompt, clip,
+                                                  clip_seconds(s.seconds), sound=s.sound)
         if plan.hero_motion_prompt:
             futures["hero_clip"] = pool.submit(animate_image, media["hero"], plan.hero_motion_prompt,
-                                               d / "clips" / "hero.mp4", 6)
+                                               d / "clips" / "hero.mp4", 6, model="seedance")
         media.update({k: f.result() for k, f in futures.items()})
     return media
 
@@ -121,6 +124,8 @@ def build_video(plan: VideoPlan, media: dict, lang: str, d: Path, music: Path) -
         out = tmp / f"10_shot{i:02d}.mp4"
         if s.kind == "clip" or f"clip{i}" in media and s.kind == "still":
             parts.append(A.clip_part(media[f"clip{i}"], cap, s.seconds, out))
+            if f"shot{i}_end" in media:  # always finish on the fully mixed result
+                parts.append(A.still_part(media[f"shot{i}_end"], cap, 0.8, tmp / f"10_shot{i:02d}z.mp4", zoom=0.01))
         elif s.kind == "still":
             parts.append(A.still_part(media[f"shot{i}"], cap, s.seconds, out))
         else:  # cook: one clip onto the heat, then (optionally) the cooked result as a photo

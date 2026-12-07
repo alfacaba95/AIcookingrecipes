@@ -49,8 +49,9 @@ Target 50 to 60 seconds.
 ## Realism
 - Photos look like real phone photos of home cooking: slightly imperfect, natural drips, real browning,
   true colors, not over-saturated, no studio styling. 2K images (Nano Banana Pro).
-- Animate the key moments with Veo at 1080p: the finished dish in the hook and recap (steam, a drizzle),
-  every cooking step, the cooked protein (steam, a fork lifting a slice). Photos with zoom only for simple items.
+- Cost: Veo (1080p) only for the cooking clips; Seedance (cheaper) for mixes and the finished dish in the hook and
+  recap; every other shot is a photo with a slow zoom (no animated stills). Mix clips end on the forced end frame.
+  Add sound only to sizzling (pan, grill); about $1.50 to $2 per video.
 - Cooking clips keep their natural sound (the sizzle) under the music.
 - The whole video gets one gentle colour grade and light film grain, so all shots look like one camera.
 
@@ -116,3 +117,4 @@ Recalculate the macros per serving after the changes (count the cooking oil). An
 - 2026-12-07: Fit Fork adaptation: always 2 servings, our own name, 30 g+ protein, our method and sauce; adapted recipes need no credit.
 - 2026-12-07: The thumbnail must always be the hook (dish name + protein on the finished dish); the chicken bowl
   got a plating frame. The thumbnail also shows "Save this". End card now asks to like, save, share and follow, to grow toward monetization.
+- 2026-12-07: Cut cost: Veo only for cooking, Seedance for mixes and the hero, photos for everything else.
