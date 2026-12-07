@@ -84,7 +84,7 @@ class VideoPlan(BaseModel):
     build: list[BuildStage] = Field(description="Plating, one element per stage, ending with the finished dish; empty if not plated.")
     copy_en: PlatformCopy
     copy_es: PlatformCopy
-    music_mood: Literal["upbeat", "chill", "cozy", "energetic"]
+    meal: Literal["breakfast", "lunch", "dinner", "snack"] = Field(description="Picks the music track for the video.")
 
 
 RULES = Path(__file__).with_name("video_rules.md")

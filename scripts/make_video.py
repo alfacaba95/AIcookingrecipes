@@ -95,9 +95,9 @@ def make_media(plan: VideoPlan, d: Path) -> dict:
     return media
 
 
-def music_for(mood: str) -> Path:
-    """Reuse the brand's track for this mood; make one only the first time."""
-    return generate_music(mood, ROOT / "brand" / f"music-{mood}-01.mp3")
+def music_for(meal: str) -> Path:
+    """One brand track per meal (breakfast, lunch, dinner), made once and reused."""
+    return generate_music(meal, ROOT / "brand" / f"music-{meal}.mp3")
 
 
 def build_video(plan: VideoPlan, media: dict, lang: str, d: Path, music: Path) -> Path:
@@ -156,7 +156,7 @@ def main() -> None:
     plan = VideoPlan.model_validate(json.loads(plan_path.read_text()))
     d = ROOT / "output" / plan_path.stem
     media = make_media(plan, d)
-    music = music_for(plan.music_mood)
+    music = music_for(plan.meal)
     for lang in ("en", "es"):
         print("wrote", build_video(plan, media, lang, d, music))
 

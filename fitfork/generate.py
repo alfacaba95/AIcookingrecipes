@@ -38,19 +38,23 @@ def generate_clips(prompts: list[str], out_dir: Path, workers: int = 5) -> list[
         return list(pool.map(generate_clip, prompts, paths))
 
 
-MOODS = {
-    "upbeat": "Upbeat, feel-good, 112 BPM, bright acoustic guitar, light hand percussion and claps, warm bass, playful plucked melody.",
-    "chill": "Chill lo-fi, 85 BPM, warm electric piano, soft drums, mellow bass.",
-    "cozy": "Cozy and warm, 95 BPM, acoustic guitar and ukulele, gentle shaker, soft piano.",
-    "energetic": "Energetic pop-funk, 120 BPM, punchy drums, slap bass, bright synth stabs.",
+MEALS = {
+    "breakfast": ("Bright and fresh morning feel, 100 BPM, light acoustic guitar picking, glockenspiel, soft shaker "
+                  "and gentle hand claps, sunny and optimistic, like a calm sunrise kitchen."),
+    "lunch": ("Upbeat, feel-good, 112 BPM, bright acoustic guitar, light hand percussion and claps, warm bass, "
+              "playful plucked melody."),
+    "snack": ("Playful and light, 118 BPM, bouncy ukulele, pizzicato strings, finger snaps and a little whistle melody, "
+              "fun and snappy."),
+    "dinner": ("Cozy and warm evening feel, 90 BPM, smooth jazzy electric guitar, soft brushed drums, warm upright bass, "
+               "mellow Rhodes piano, relaxed and inviting."),
 }
 
 
-def generate_music(mood: str, out: Path, extra: str = "") -> Path:
+def generate_music(meal: str, out: Path, extra: str = "") -> Path:
     """An instrumental track with Lyria 3.5 (about $0.08)."""
     if out.exists():
         return out
-    prompt = (f"Instrumental only, no vocals. Background music for a cooking video. {MOODS[mood]} "
+    prompt = (f"Instrumental only, no vocals. Background music for a cooking video. {MEALS[meal]} "
               f"{extra} Steady energy throughout, clean ending.")
     data = treg.call(MUSIC_TOOL, "POST", params={"model": "lyria-3.5"},
                      json={"contents": [{"parts": [{"text": prompt}]}]}, timeout=600).json()

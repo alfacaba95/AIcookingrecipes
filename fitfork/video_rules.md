@@ -52,6 +52,11 @@ Target 50 to 60 seconds.
 - Cooking clips keep their natural sound (the sizzle) under the music.
 - The whole video gets one gentle colour grade and light film grain, so all shots look like one camera.
 
+## Music
+- One track per meal: breakfast (bright morning acoustic), lunch (upbeat acoustic), dinner (cozy jazzy evening),
+  snack (playful ukulele).
+  The plan sets `meal`; the track is the same for every video of that meal, so each meal has its own sound.
+
 ## On-screen text
 - Short: amounts, temperatures (°F and °C), times. Max about 6 words.
 - Spanish is neutral Latin American, with ingredient names understood across Mexico, the US and South America.
@@ -87,3 +92,4 @@ Target 50 to 60 seconds.
 - 2026-12-06: Only one pan/oven clip per cooking step, then the cooked protein. Clips moved to Veo 3.1 Fast for quality.
 - 2026-12-06: Videos still looked fake: real-photo style, better image model, more Veo motion, sizzle sound, film finish.
 - 2026-12-07: Sauce mixes must always end fully blended (yogurt + sriracha was still streaky). Clips now get a forced end frame.
+- 2026-12-07: Music by meal: one track each for breakfast, lunch, dinner and snacks.
