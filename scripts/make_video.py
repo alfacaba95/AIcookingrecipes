@@ -74,7 +74,7 @@ def make_media(plan: VideoPlan, d: Path) -> dict:
             if s.image_after_prompt:
                 futures[f"shot{i}_after"] = pool.submit(
                     generate_image,
-                    "Edit of the reference photo: the exact same pan, parchment and positions. " + s.image_after_prompt,
+                    "Edit of the reference photo: the exact same pan or tray, in the same position; add nothing that is not described (no parchment or foil unless described). " + s.image_after_prompt,
                     img / f"shot{i}_after.jpg", [media[f"shot{i}"]])
         media.update({k: f.result() for k, f in futures.items()})
     with ThreadPoolExecutor(6) as pool:

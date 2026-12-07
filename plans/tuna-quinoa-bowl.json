@@ -49,7 +49,7 @@
    "kind": "cook",
    "image_prompt": "A small cream stoneware bowl of rinsed raw white quinoa next to a dented steel saucepan of water on the wooden table.",
    "image_into_prompt": "Close-up, framed tightly from above on a steel saucepan centered on a vintage stovetop: white quinoa in gently simmering water, small bubbles. Nothing else in the pot. No people in the frame.",
-   "image_after_prompt": "The same saucepan, now full of fluffy cooked quinoa with tiny white spirals visible, a vintage wooden fork resting on the rim, a little steam.",
+   "image_after_prompt": "The same saucepan, now full of fluffy cooked quinoa with tiny white spirals visible, a vintage wooden fork resting on the rim, a little steam. The small bowl of raw quinoa is gone: only the saucepan, the napkin and the utensils on the table.",
    "motion_prompt": "The quinoa simmers in the water, small bubbles rising and popping; a hand with a wooden spoon gives it one slow stir. No other food is added; only the hand and forearm are visible.",
    "seconds": 3,
    "overlay_en": "Simmer 12 min, rest 5",
