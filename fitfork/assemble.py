@@ -16,8 +16,10 @@ W, H, FPS = 1080, 1920, 30
 GREEN, CREAM, ORANGE = (30, 122, 76), (255, 246, 233), (255, 138, 61)
 
 BRANDS = {
-    "en": {"name": "Fit Fork", "follow": "Follow for a new recipe every day"},
-    "es": {"name": "Tenedor Fit", "follow": "Síguenos: una receta nueva cada día"},
+    "en": {"name": "Fit Fork", "follow": "A new high-protein recipe every day",
+           "cta": ["Like", "Save", "Share", "Follow"]},
+    "es": {"name": "Tenedor Fit", "follow": "Una receta alta en proteína cada día",
+           "cta": ["Like", "Guarda", "Comparte", "Síguenos"]},
 }
 
 
@@ -60,26 +62,63 @@ def render_overlay(text: str, out: Path, hook: bool = False) -> Path:
     return out
 
 
+def _cta_icon(d: ImageDraw.ImageDraw, kind: int, cx: float, cy: float, r: float, color) -> None:
+    """Simple line icons: heart (like), bookmark (save), arrow (share), plus (follow)."""
+    w = 9
+    if kind == 0:
+        d.ellipse([cx - r, cy - r * 0.75, cx, cy + r * 0.2], fill=color)
+        d.ellipse([cx, cy - r * 0.75, cx + r, cy + r * 0.2], fill=color)
+        d.polygon([(cx - r * 0.97, cy - r * 0.1), (cx + r * 0.97, cy - r * 0.1), (cx, cy + r * 0.95)], fill=color)
+    elif kind == 1:
+        d.polygon([(cx - r * 0.6, cy - r), (cx + r * 0.6, cy - r), (cx + r * 0.6, cy + r),
+                   (cx, cy + r * 0.45), (cx - r * 0.6, cy + r)], fill=color)
+    elif kind == 2:
+        d.polygon([(cx + r, cy - r * 0.1), (cx + r * 0.05, cy - r * 0.9), (cx + r * 0.05, cy + r * 0.7)], fill=color)
+        d.line([(cx - r * 0.9, cy + r * 0.85), (cx - r * 0.9, cy + r * 0.25), (cx - r * 0.5, cy - r * 0.1),
+                (cx + r * 0.2, cy - r * 0.1)], fill=color, width=w * 2, joint="curve")
+    else:
+        d.rounded_rectangle([cx - w * 1.2, cy - r, cx + w * 1.2, cy + r], radius=w, fill=color)
+        d.rounded_rectangle([cx - r, cy - w * 1.2, cx + r, cy + w * 1.2], radius=w, fill=color)
+
+
 def render_end_card(lang: str, out: Path) -> Path:
+    """Logo, brand name, then the call to action: like, save, share, follow."""
     brand = BRANDS[lang]
     img = Image.new("RGB", (W, H), GREEN)
-    icon = Image.open(ICON).convert("RGB").resize((520, 520))
+    icon = Image.open(ICON).convert("RGB").resize((420, 420))
     mask = Image.new("L", icon.size, 0)
-    ImageDraw.Draw(mask).ellipse([0, 0, 519, 519], fill=255)
-    ring = Image.new("RGB", (560, 560), CREAM)
+    ImageDraw.Draw(mask).ellipse([0, 0, 419, 419], fill=255)
+    ring = Image.new("RGB", (456, 456), CREAM)
     rmask = Image.new("L", ring.size, 0)
-    ImageDraw.Draw(rmask).ellipse([0, 0, 559, 559], fill=255)
-    img.paste(ring, ((W - 560) // 2, 520), rmask)
-    img.paste(icon, ((W - 520) // 2, 540), mask)
+    ImageDraw.Draw(rmask).ellipse([0, 0, 455, 455], fill=255)
+    img.paste(ring, ((W - 456) // 2, 330), rmask)
+    img.paste(icon, ((W - 420) // 2, 348), mask)
     d = ImageDraw.Draw(img)
     name_font = _font("InterDisplay-Black.otf", 120)
-    sub_font = _font("Inter-SemiBold.otf", 54)
+    sub_font = _font("Inter-SemiBold.otf", 50)
     nw = d.textlength(brand["name"], font=name_font)
-    d.text(((W - nw) / 2, 1160), brand["name"], font=name_font, fill=CREAM)
+    d.text(((W - nw) / 2, 840), brand["name"], font=name_font, fill=CREAM)
     for i, l in enumerate(_wrap(d, brand["follow"], sub_font, 900)):
         lw = d.textlength(l, font=sub_font)
-        d.text(((W - lw) / 2, 1330 + i * 70), l, font=sub_font, fill=ORANGE)
+        d.text(((W - lw) / 2, 1000 + i * 64), l, font=sub_font, fill=CREAM)
+    # Four call-to-action buttons in a row, the last one (follow) highlighted.
+    label_font = _font("Inter-Bold.otf", 40)
+    n, gap, top = len(brand["cta"]), 24, 1180
+    bw = (W - 2 * 70 - gap * (n - 1)) / n
+    for i, label in enumerate(brand["cta"]):
+        x0 = 70 + i * (bw + gap)
+        bg, fg = (ORANGE, CREAM) if i == n - 1 else (CREAM, GREEN)
+        d.rounded_rectangle([x0, top, x0 + bw, top + 230], radius=36, fill=bg)
+        _cta_icon(d, i, x0 + bw / 2, top + 82, 44, fg)
+        lw = d.textlength(label, font=label_font)
+        d.text((x0 + (bw - lw) / 2, top + 150), label, font=label_font, fill=fg)
     img.save(out)
+    return out
+
+
+def render_cover(image: Path, hook_png: Path, out: Path) -> Path:
+    """Thumbnail for every platform: the finished dish with the dish name and protein badge (the hook)."""
+    _compose(image, hook_png).save(out, quality=92)
     return out
 
 

@@ -14,6 +14,8 @@ so it is how feedback reaches every future video.
    `output/<slug>/clips/`. Regenerate any image that breaks the rules (extra objects, burnt food, deformed pieces)
    by deleting the file and re-running: existing files are reused, so only what was deleted is paid for again.
 3. Send both videos for review. Never post without the owner's approval.
+4. Post through Postiz with `output/<slug>/cover_<lang>.jpg` as the thumbnail on every platform
+   (upload it with uploadFromUrlTool, then `{path, thumbnail}` in the attachment; YouTube also takes it in settings).
 
 ## Applying the owner's feedback
 For every comment, do all three:

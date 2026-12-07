@@ -23,7 +23,7 @@ SET_REF = ("Match the reference photo's rustic wooden table, warm daylight, dish
            "but do not copy its food or its bowl: show only the items described next, nothing else on the table "
            "except the linen napkin and utensils. New scene: ")
 PROTEIN = {"en": "{} g protein", "es": "{} g de proteína"}
-HOOK_S, CARD_S, STAGE_S, RECAP_S, END_S, COOKED_S = 3.0, 5.0, 1.3, 5.0, 2.5, 2.0
+HOOK_S, CARD_S, STAGE_S, RECAP_S, END_S, COOKED_S = 3.0, 5.0, 1.3, 5.0, 3.5, 2.0
 
 
 def clip_seconds(shown: float) -> int:
@@ -107,6 +107,7 @@ def build_video(plan: VideoPlan, media: dict, lang: str, d: Path, music: Path) -
     protein = PROTEIN[lang].format(plan.macros.protein_g)
     hero_clip = media.get("hero_clip")
     hook_png = A.render_hook(g("hook"), protein, tmp / "hook.png")
+    A.render_cover(media["hero"], hook_png, d / f"cover_{lang}.jpg")  # the thumbnail on every platform
     parts = [
         A.clip_part(hero_clip, hook_png, HOOK_S, tmp / "00_hook.mp4", speed=False) if hero_clip
         else A.still_part(media["hero"], hook_png, HOOK_S, tmp / "00_hook.mp4"),

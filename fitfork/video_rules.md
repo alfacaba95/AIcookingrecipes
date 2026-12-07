@@ -17,7 +17,9 @@ When the owner gives feedback, update the rules here and add a line to the feedb
 4. **Plating build, in phases.** Starts from the empty bowl or plate, then: the base (e.g. rice and greens),
    the main protein, all the toppings together, the dressing, then any extra (e.g. a garnish). Smooth cross-fades.
 5. **Recipe recap, 5 s.** Dish name, macros per serving (calories, protein, carbs, fat), servings and total time.
-6. **End card, 2.5 s.**
+6. **End card, 3.5 s.** Logo, brand name and four call-to-action buttons: Like, Save, Share, Follow
+   (ES: Like, Guarda, Comparte, Síguenos), Follow highlighted. Follows, saves and shares are what grow the
+   accounts toward monetization.
 Target 50 to 60 seconds.
 
 ## Shots
@@ -83,9 +85,15 @@ Recalculate the macros per serving after the changes (count the cooking oil). An
 - If a step is unsafe or the amounts look wrong, fix it and keep the dish faithful.
 
 ## Captions
+- End with a call to action: save it, share it with someone who would cook it, follow for a new recipe every day.
 - Include the full recipe (ingredients, steps, macros per serving): the video says it is in the caption.
 - No credit for an adapted recipe. Credit only a recipe kept nearly as the source ("Inspired by" + site name).
 - 5 to 10 relevant hashtags per language.
+
+## Posting
+- The thumbnail (cover) on every platform is always the hook: the finished dish with the dish name and protein
+  badge (`output/<slug>/cover_<lang>.jpg`). Never let a platform pick a frame.
+- AI label on Instagram and YouTube. Facebook has no AI label for videos posted through Postiz: set it by hand.
 
 ## Feedback log
 - 2026-12-06: Same structure in every video; food must look identical across shots; ingredient card at the start;
@@ -106,3 +114,5 @@ Recalculate the macros per serving after the changes (count the cooking oil). An
 - 2026-12-07: Sauce mixes must always end fully blended (yogurt + sriracha was still streaky). Clips now get a forced end frame.
 - 2026-12-07: Music by meal: one track each for breakfast, lunch, dinner and snacks.
 - 2026-12-07: Fit Fork adaptation: always 2 servings, our own name, 30 g+ protein, our method and sauce; adapted recipes need no credit.
+- 2026-12-07: The thumbnail must always be the hook (dish name + protein on the finished dish); the chicken bowl
+  got a plating frame. End card now asks to like, save, share and follow, to grow toward monetization.
