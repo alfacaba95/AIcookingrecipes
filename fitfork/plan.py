@@ -66,6 +66,8 @@ class VideoPlan(BaseModel):
     """Fixed Tasty-style structure: hook, ingredient card, steps, bowl build, recipe recap, end card."""
     title_en: str
     title_es: str
+    adaptations: list[str] = Field(default_factory=list, description=(
+        "The Fit Fork adaptation changes made to the source recipe (at least 3), e.g. 'scaled to 2 servings'."))
     hook_en: str = Field(description="The dish name, short, e.g. 'Harissa Chicken Bowl'. A protein badge goes under it.")
     hook_es: str
     time_en: str = Field(description="Total time, e.g. '25 min' or '1 h 40 min'.")

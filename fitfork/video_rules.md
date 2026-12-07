@@ -66,13 +66,25 @@ Target 50 to 60 seconds.
 - Simple: about 12 ingredients or fewer and 30 minutes or less. The Harissa bowl (31 ingredients, 1 h 40 min)
   was rated 8/10 for complexity: too much. Aim for 5/10 or lower.
 
+## Fit Fork adaptation (every recipe)
+Every recipe is adapted so it is our own. Make at least 3 of these changes and list them in `adaptations`:
+1. Always serves 2: scale every amount; macros are per serving.
+2. Our own name, never the source's name.
+3. At least 30 g of protein per serving; add a protein boost if needed (Greek yogurt, egg, beans, more lean meat).
+4. Simplify to about 12 ingredients or fewer.
+5. Our own method when it helps: cook the protein ourselves, one pan, air fryer, sheet pan.
+6. Our signature sauce or twist (e.g. a Greek-yogurt-based sauce, a spice blend).
+7. Our own instructions, with US and metric units.
+Recalculate the macros per serving after the changes (count the cooking oil). An adapted recipe needs no credit.
+
 ## Recipe
 - Rewrite the steps in our own words. Keep amounts accurate. Do not copy the source's text.
 - Use the source's nutrition when it has it; otherwise estimate carefully.
 - If a step is unsafe or the amounts look wrong, fix it and keep the dish faithful.
 
 ## Captions
-- Credit the original recipe with "Inspired by", the site's name and link.
+- Include the full recipe (ingredients, steps, macros per serving): the video says it is in the caption.
+- No credit for an adapted recipe. Credit only a recipe kept nearly as the source ("Inspired by" + site name).
 - 5 to 10 relevant hashtags per language.
 
 ## Feedback log
@@ -93,3 +105,4 @@ Target 50 to 60 seconds.
 - 2026-12-06: Videos still looked fake: real-photo style, better image model, more Veo motion, sizzle sound, film finish.
 - 2026-12-07: Sauce mixes must always end fully blended (yogurt + sriracha was still streaky). Clips now get a forced end frame.
 - 2026-12-07: Music by meal: one track each for breakfast, lunch, dinner and snacks.
+- 2026-12-07: Fit Fork adaptation: always 2 servings, our own name, 30 g+ protein, our method and sauce; adapted recipes need no credit.

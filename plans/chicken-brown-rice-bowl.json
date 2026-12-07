@@ -1,40 +1,40 @@
 {
- "title_en": "Chicken Brown Rice Bowl (48 g Protein)",
- "title_es": "Bowl de pollo con arroz integral (48 g de proteína)",
- "hook_en": "Chicken Brown Rice Bowl",
- "hook_es": "Bowl de pollo con arroz integral",
+ "title_en": "Sriracha Yogurt Chicken Bowl (48 g Protein)",
+ "title_es": "Bowl de pollo con yogur y sriracha (48 g de proteína)",
+ "hook_en": "Sriracha Yogurt Chicken Bowl",
+ "hook_es": "Bowl de pollo con yogur y sriracha",
  "time_en": "25 min",
  "time_es": "25 min",
- "servings_en": "Serves 1",
- "servings_es": "1 porción",
+ "servings_en": "Serves 2",
+ "servings_es": "2 porciones",
  "macros": {
-  "calories": 455,
+  "calories": 495,
   "protein_g": 48,
   "carbs_g": 33,
-  "fat_g": 15
+  "fat_g": 20
  },
  "ingredients_en": [
-  "4 oz chicken breast",
-  "1 tsp olive oil",
-  "½ cup cooked brown rice",
-  "1 ½ cups baby arugula",
-  "1 oz avocado",
-  "6 grape tomatoes",
-  "½ oz Gruyère cheese",
-  "2 tbsp Greek yogurt",
-  "1 ½ tsp sriracha",
+  "8 oz (225 g) chicken breast",
+  "2 tsp olive oil",
+  "1 cup cooked brown rice",
+  "3 cups baby arugula",
+  "½ avocado",
+  "12 grape tomatoes",
+  "1 oz (30 g) Gruyère",
+  "¼ cup Greek yogurt",
+  "1 tbsp sriracha",
   "Salt + pepper"
  ],
  "ingredients_es": [
-  "115 g de pechuga de pollo",
-  "1 cdta de aceite de oliva",
-  "½ taza de arroz integral cocido",
-  "1 ½ tazas de arúgula baby",
-  "30 g de aguacate",
-  "6 tomates uva",
-  "15 g de queso gruyère",
-  "2 cdas de yogur griego",
-  "1 ½ cdtas de sriracha",
+  "225 g de pechuga de pollo",
+  "2 cdtas de aceite de oliva",
+  "1 taza de arroz integral cocido",
+  "3 tazas de arúgula baby",
+  "½ aguacate",
+  "12 tomates uva",
+  "30 g de queso gruyère",
+  "¼ taza de yogur griego",
+  "1 cda de sriracha",
   "Sal y pimienta"
  ],
  "hero_prompt": "A wide shallow cream stoneware bowl, seen from directly above: baby arugula and brown rice, sliced golden seared chicken breast, avocado cubes, halved grape tomatoes, thin shavings of Gruyère, a drizzle of pale orange sriracha yogurt sauce and cracked black pepper.",
@@ -46,8 +46,8 @@
    "image_prompt": "A small cream stoneware bowl of thick white Greek yogurt with a swirl of red sriracha on top, not yet mixed, a small vintage spoon resting in it.",
    "motion_prompt": "A hand stirs the yogurt and sriracha with the spoon until it becomes a smooth, creamy, pale orange sauce, fully blended and glossy.",
    "seconds": 3,
-   "overlay_en": "Greek yogurt + sriracha",
-   "overlay_es": "Yogur griego + sriracha",
+   "overlay_en": "¼ cup Greek yogurt + 1 tbsp sriracha",
+   "overlay_es": "¼ taza de yogur griego + 1 cda de sriracha",
    "end_prompt": "the yogurt and sriracha are completely mixed into one smooth, creamy, evenly pale orange sauce with no white or red streaks left"
   },
   {
@@ -72,29 +72,29 @@
    "kind": "still",
    "image_prompt": "A cream stoneware saucepan full of fluffy cooked brown rice, a vintage wooden fork resting on the rim.",
    "seconds": 2.5,
-   "overlay_en": "½ cup cooked brown rice",
-   "overlay_es": "½ taza de arroz integral cocido"
+   "overlay_en": "1 cup cooked brown rice",
+   "overlay_es": "1 taza de arroz integral cocido"
   },
   {
    "kind": "still",
    "image_prompt": "A vintage wooden cutting board: on the left half an avocado with the pit, on the right a small pile of neat avocado cubes. No knife. No bowls or plates anywhere on the table.",
    "seconds": 2,
-   "overlay_en": "1 oz avocado, cubed",
-   "overlay_es": "30 g de aguacate en cubos"
+   "overlay_en": "½ avocado, cubed",
+   "overlay_es": "½ aguacate en cubos"
   },
   {
    "kind": "still",
    "image_prompt": "A vintage wooden cutting board (no plate): on the left a few whole red grape tomatoes, on the right a small pile of the same tomatoes cut in half. No knife.",
    "seconds": 2,
-   "overlay_en": "6 grape tomatoes, halved",
-   "overlay_es": "6 tomates uva en mitades"
+   "overlay_en": "12 grape tomatoes, halved",
+   "overlay_es": "12 tomates uva en mitades"
   },
   {
    "kind": "still",
    "image_prompt": "A vintage wooden cutting board: on the left a small wedge of Gruyère cheese, on the right a small pile of thin curled Gruyère shavings. No knife, no grater.",
    "seconds": 2,
-   "overlay_en": "½ oz Gruyère, shaved",
-   "overlay_es": "15 g de gruyère en láminas"
+   "overlay_en": "1 oz (30 g) Gruyère, shaved",
+   "overlay_es": "30 g de gruyère en láminas"
   }
  ],
  "build": [
@@ -121,10 +121,10 @@
  ],
  "copy_en": {
   "youtube_title": "48g Protein Chicken Bowl in 25 Minutes 💪 #shorts",
-  "youtube_description": "A high-protein chicken brown rice bowl with avocado, Gruyère and a creamy sriracha yogurt sauce. Ready in 25 minutes, 48 g of protein.\n\nINGREDIENTS (1 bowl)\n• 4 oz chicken breast\n• 1 tsp olive oil\n• ½ cup cooked brown rice\n• 1 ½ cups baby arugula\n• 1 oz avocado, cubed\n• 6 grape tomatoes, halved\n• ½ oz Gruyère, shaved\n• 2 tbsp Greek yogurt + 1 ½ tsp sriracha + 1 tsp water\n• Salt + pepper\n\nHOW TO\n1. Stir the yogurt, sriracha and water until smooth.\n2. Season the chicken and sear in the oil over medium-high, 5–6 min per side, until 165°F (74°C) inside. Rest 5 min, then slice.\n3. Fill a bowl with arugula and brown rice. Top with the chicken, avocado, tomatoes and Gruyère.\n4. Drizzle the sauce and finish with black pepper.\n\nPer bowl: 455 kcal · 48 g protein · 33 g carbs · 15 g fat\n\nInspired by Skinnytaste: https://www.skinnytaste.com/chicken-brown-rice-bowl/\n\nA new healthy, high-protein recipe every day. Subscribe to Fit Fork!\n\n#highprotein #chickenbowl #healthyrecipes #mealprep #shorts",
-  "instagram_caption": "48 g of protein in one bowl 💪 Seared chicken, brown rice, avocado and Gruyère with a creamy sriracha yogurt sauce. Ready in 25 minutes.\n\nSave it for your lunches this week 📌\n\nINGREDIENTS (1 bowl)\n• 4 oz chicken breast\n• 1 tsp olive oil\n• ½ cup cooked brown rice\n• 1 ½ cups baby arugula\n• 1 oz avocado, cubed\n• 6 grape tomatoes, halved\n• ½ oz Gruyère, shaved\n• 2 tbsp Greek yogurt + 1 ½ tsp sriracha + 1 tsp water\n• Salt + pepper\n\nHOW TO\n1. Stir the yogurt, sriracha and water until smooth.\n2. Season the chicken and sear in the oil over medium-high, 5–6 min per side, until 165°F (74°C) inside. Rest 5 min, then slice.\n3. Fill a bowl with arugula and brown rice. Top with the chicken, avocado, tomatoes and Gruyère.\n4. Drizzle the sauce and finish with black pepper.\n\nPer bowl: 455 kcal · 48 g protein · 33 g carbs · 15 g fat\n\nInspired by Skinnytaste (skinnytaste.com)\n\n#highprotein #chickenbowl #healthyrecipes #mealprep #easyrecipes #proteinbowl #lunchideas #fitfood",
-  "tiktok_caption": "48 g protein chicken bowl in 25 minutes 💪 Save it for lunch #highprotein #chickenbowl #mealprep #healthyrecipes",
-  "facebook_caption": "This chicken bowl has 48 g of protein and takes 25 minutes 💪 Brown rice, arugula, avocado, Gruyère and a creamy sriracha yogurt sauce.\n\nINGREDIENTS (1 bowl)\n• 4 oz chicken breast\n• 1 tsp olive oil\n• ½ cup cooked brown rice\n• 1 ½ cups baby arugula\n• 1 oz avocado, cubed\n• 6 grape tomatoes, halved\n• ½ oz Gruyère, shaved\n• 2 tbsp Greek yogurt + 1 ½ tsp sriracha + 1 tsp water\n• Salt + pepper\n\nHOW TO\n1. Stir the yogurt, sriracha and water until smooth.\n2. Season the chicken and sear in the oil over medium-high, 5–6 min per side, until 165°F (74°C) inside. Rest 5 min, then slice.\n3. Fill a bowl with arugula and brown rice. Top with the chicken, avocado, tomatoes and Gruyère.\n4. Drizzle the sauce and finish with black pepper.\n\nPer bowl: 455 kcal · 48 g protein · 33 g carbs · 15 g fat\n\nInspired by Skinnytaste: https://www.skinnytaste.com/chicken-brown-rice-bowl/\n\nFollow Fit Fork for a new recipe every day.",
+  "youtube_description": "Sriracha yogurt chicken bowl: seared chicken, brown rice, avocado and Gruyère with a creamy sriracha yogurt sauce. 48 g of protein per serving, ready in 25 minutes.\n\nINGREDIENTS (serves 2)\n• 8 oz (225 g) chicken breast\n• 2 tsp olive oil\n• 1 cup cooked brown rice\n• 3 cups baby arugula\n• ½ avocado, cubed\n• 12 grape tomatoes, halved\n• 1 oz (30 g) Gruyère, shaved\n• ¼ cup Greek yogurt + 1 tbsp sriracha + 2 tsp water\n• Salt + pepper\n\nHOW TO\n1. Stir the yogurt, sriracha and water into a smooth sauce.\n2. Season the chicken and sear it in the oil over medium-high heat, 5–6 min per side, until 165°F (74°C) inside. Rest 5 min, then slice.\n3. Split the arugula and brown rice between 2 bowls. Top with the chicken, avocado, tomatoes and Gruyère.\n4. Drizzle with the sauce and finish with black pepper.\n\nPer serving: 495 kcal · 48 g protein · 33 g carbs · 20 g fat\n\nA new healthy, high-protein recipe every day. Subscribe to Fit Fork!\n\n#highprotein #chickenbowl #healthyrecipes #mealprep #shorts",
+  "instagram_caption": "48 g of protein per bowl 💪 Seared chicken, brown rice, avocado and Gruyère with our creamy sriracha yogurt sauce. Ready in 25 minutes.\n\nSave it for your lunches this week 📌\n\nINGREDIENTS (serves 2)\n• 8 oz (225 g) chicken breast\n• 2 tsp olive oil\n• 1 cup cooked brown rice\n• 3 cups baby arugula\n• ½ avocado, cubed\n• 12 grape tomatoes, halved\n• 1 oz (30 g) Gruyère, shaved\n• ¼ cup Greek yogurt + 1 tbsp sriracha + 2 tsp water\n• Salt + pepper\n\nHOW TO\n1. Stir the yogurt, sriracha and water into a smooth sauce.\n2. Season the chicken and sear it in the oil over medium-high heat, 5–6 min per side, until 165°F (74°C) inside. Rest 5 min, then slice.\n3. Split the arugula and brown rice between 2 bowls. Top with the chicken, avocado, tomatoes and Gruyère.\n4. Drizzle with the sauce and finish with black pepper.\n\nPer serving: 495 kcal · 48 g protein · 33 g carbs · 20 g fat\n\n#highprotein #chickenbowl #healthyrecipes #mealprep #easyrecipes #proteinbowl #lunchideas #fitfood",
+  "tiktok_caption": "48 g protein chicken bowl in 25 minutes 💪 Save it for lunch #highprotein #chickenbowl #healthyrecipes #mealprep",
+  "facebook_caption": "This chicken bowl has 48 g of protein per serving and takes 25 minutes 💪 Brown rice, arugula, avocado, Gruyère and our creamy sriracha yogurt sauce.\n\nINGREDIENTS (serves 2)\n• 8 oz (225 g) chicken breast\n• 2 tsp olive oil\n• 1 cup cooked brown rice\n• 3 cups baby arugula\n• ½ avocado, cubed\n• 12 grape tomatoes, halved\n• 1 oz (30 g) Gruyère, shaved\n• ¼ cup Greek yogurt + 1 tbsp sriracha + 2 tsp water\n• Salt + pepper\n\nHOW TO\n1. Stir the yogurt, sriracha and water into a smooth sauce.\n2. Season the chicken and sear it in the oil over medium-high heat, 5–6 min per side, until 165°F (74°C) inside. Rest 5 min, then slice.\n3. Split the arugula and brown rice between 2 bowls. Top with the chicken, avocado, tomatoes and Gruyère.\n4. Drizzle with the sauce and finish with black pepper.\n\nPer serving: 495 kcal · 48 g protein · 33 g carbs · 20 g fat\n\nFollow Fit Fork for a new recipe every day.",
   "hashtags": [
    "#highprotein",
    "#chickenbowl",
@@ -138,10 +138,10 @@
  },
  "copy_es": {
   "youtube_title": "Bowl de pollo con 48 g de proteína en 25 minutos 💪 #shorts",
-  "youtube_description": "Bowl de pollo con arroz integral, aguacate, gruyère y una salsa cremosa de yogur con sriracha. Listo en 25 minutos, con 48 g de proteína.\n\nINGREDIENTES (1 bowl)\n• 115 g de pechuga de pollo\n• 1 cdta de aceite de oliva\n• ½ taza de arroz integral cocido\n• 1 ½ tazas de arúgula baby\n• 30 g de aguacate en cubos\n• 6 tomates uva en mitades\n• 15 g de queso gruyère en láminas\n• 2 cdas de yogur griego + 1 ½ cdtas de sriracha + 1 cdta de agua\n• Sal y pimienta\n\nPREPARACIÓN\n1. Mezcla el yogur, la sriracha y el agua hasta que quede una salsa lisa.\n2. Sazona el pollo y dóralo en el aceite a fuego medio-alto, 5–6 min por lado, hasta 74 °C (165 °F) por dentro. Déjalo reposar 5 min y córtalo.\n3. Pon la arúgula y el arroz integral en un bowl. Agrega el pollo, el aguacate, los tomates y el gruyère.\n4. Báñalo con la salsa y termina con pimienta negra.\n\nPor bowl: 455 kcal · 48 g de proteína · 33 g de carbohidratos · 15 g de grasa\n\nInspirado en Skinnytaste: https://www.skinnytaste.com/chicken-brown-rice-bowl/\n\nUna receta saludable y alta en proteína cada día. ¡Suscríbete a Tenedor Fit!\n\n#altoenproteina #recetasfit #comidasaludable #mealprep #shorts",
-  "instagram_caption": "48 g de proteína en un solo bowl 💪 Pollo dorado, arroz integral, aguacate y gruyère con salsa cremosa de yogur y sriracha. Listo en 25 minutos.\n\nGuárdala para tus almuerzos de la semana 📌\n\nINGREDIENTES (1 bowl)\n• 115 g de pechuga de pollo\n• 1 cdta de aceite de oliva\n• ½ taza de arroz integral cocido\n• 1 ½ tazas de arúgula baby\n• 30 g de aguacate en cubos\n• 6 tomates uva en mitades\n• 15 g de queso gruyère en láminas\n• 2 cdas de yogur griego + 1 ½ cdtas de sriracha + 1 cdta de agua\n• Sal y pimienta\n\nPREPARACIÓN\n1. Mezcla el yogur, la sriracha y el agua hasta que quede una salsa lisa.\n2. Sazona el pollo y dóralo en el aceite a fuego medio-alto, 5–6 min por lado, hasta 74 °C (165 °F) por dentro. Déjalo reposar 5 min y córtalo.\n3. Pon la arúgula y el arroz integral en un bowl. Agrega el pollo, el aguacate, los tomates y el gruyère.\n4. Báñalo con la salsa y termina con pimienta negra.\n\nPor bowl: 455 kcal · 48 g de proteína · 33 g de carbohidratos · 15 g de grasa\n\nInspirado en Skinnytaste (skinnytaste.com)\n\n#altoenproteina #recetasfit #comidasaludable #mealprep #recetasfaciles #bowl #almuerzosaludable #pollo",
-  "tiktok_caption": "Bowl de pollo con 48 g de proteína en 25 minutos 💪 Guárdala #altoenproteina #recetasfit #mealprep #comidasaludable",
-  "facebook_caption": "Este bowl de pollo tiene 48 g de proteína y se hace en 25 minutos 💪 Arroz integral, arúgula, aguacate, gruyère y una salsa cremosa de yogur con sriracha.\n\nINGREDIENTES (1 bowl)\n• 115 g de pechuga de pollo\n• 1 cdta de aceite de oliva\n• ½ taza de arroz integral cocido\n• 1 ½ tazas de arúgula baby\n• 30 g de aguacate en cubos\n• 6 tomates uva en mitades\n• 15 g de queso gruyère en láminas\n• 2 cdas de yogur griego + 1 ½ cdtas de sriracha + 1 cdta de agua\n• Sal y pimienta\n\nPREPARACIÓN\n1. Mezcla el yogur, la sriracha y el agua hasta que quede una salsa lisa.\n2. Sazona el pollo y dóralo en el aceite a fuego medio-alto, 5–6 min por lado, hasta 74 °C (165 °F) por dentro. Déjalo reposar 5 min y córtalo.\n3. Pon la arúgula y el arroz integral en un bowl. Agrega el pollo, el aguacate, los tomates y el gruyère.\n4. Báñalo con la salsa y termina con pimienta negra.\n\nPor bowl: 455 kcal · 48 g de proteína · 33 g de carbohidratos · 15 g de grasa\n\nInspirado en Skinnytaste: https://www.skinnytaste.com/chicken-brown-rice-bowl/\n\nSigue a Tenedor Fit para una receta nueva cada día.",
+  "youtube_description": "Bowl de pollo con yogur y sriracha: pollo dorado, arroz integral, aguacate y gruyère con una salsa cremosa de yogur y sriracha. 48 g de proteína por porción, listo en 25 minutos.\n\nINGREDIENTES (2 porciones)\n• 225 g de pechuga de pollo\n• 2 cdtas de aceite de oliva\n• 1 taza de arroz integral cocido\n• 3 tazas de arúgula baby\n• ½ aguacate en cubos\n• 12 tomates uva en mitades\n• 30 g de queso gruyère en láminas\n• ¼ taza de yogur griego + 1 cda de sriracha + 2 cdtas de agua\n• Sal y pimienta\n\nPREPARACIÓN\n1. Mezcla el yogur, la sriracha y el agua hasta tener una salsa lisa.\n2. Sazona el pollo y dóralo en el aceite a fuego medio-alto, 5–6 min por lado, hasta 74 °C (165 °F) por dentro. Déjalo reposar 5 min y córtalo.\n3. Reparte la arúgula y el arroz integral en 2 bowls. Agrega el pollo, el aguacate, los tomates y el gruyère.\n4. Báñalo con la salsa y termina con pimienta negra.\n\nPor porción: 495 kcal · 48 g de proteína · 33 g de carbohidratos · 20 g de grasa\n\nUna receta saludable y alta en proteína cada día. ¡Suscríbete a Tenedor Fit!\n\n#altoenproteina #recetasfit #comidasaludable #mealprep #shorts",
+  "instagram_caption": "48 g de proteína por bowl 💪 Pollo dorado, arroz integral, aguacate y gruyère con nuestra salsa cremosa de yogur y sriracha. Listo en 25 minutos.\n\nGuárdala para tus almuerzos de la semana 📌\n\nINGREDIENTES (2 porciones)\n• 225 g de pechuga de pollo\n• 2 cdtas de aceite de oliva\n• 1 taza de arroz integral cocido\n• 3 tazas de arúgula baby\n• ½ aguacate en cubos\n• 12 tomates uva en mitades\n• 30 g de queso gruyère en láminas\n• ¼ taza de yogur griego + 1 cda de sriracha + 2 cdtas de agua\n• Sal y pimienta\n\nPREPARACIÓN\n1. Mezcla el yogur, la sriracha y el agua hasta tener una salsa lisa.\n2. Sazona el pollo y dóralo en el aceite a fuego medio-alto, 5–6 min por lado, hasta 74 °C (165 °F) por dentro. Déjalo reposar 5 min y córtalo.\n3. Reparte la arúgula y el arroz integral en 2 bowls. Agrega el pollo, el aguacate, los tomates y el gruyère.\n4. Báñalo con la salsa y termina con pimienta negra.\n\nPor porción: 495 kcal · 48 g de proteína · 33 g de carbohidratos · 20 g de grasa\n\n#altoenproteina #recetasfit #comidasaludable #mealprep #recetasfaciles #bowl #almuerzosaludable #pollo",
+  "tiktok_caption": "Bowl de pollo con 48 g de proteína en 25 minutos 💪 Guárdala #altoenproteina #recetasfit #comidasaludable #mealprep",
+  "facebook_caption": "Este bowl de pollo tiene 48 g de proteína por porción y se hace en 25 minutos 💪 Arroz integral, arúgula, aguacate, gruyère y nuestra salsa cremosa de yogur y sriracha.\n\nINGREDIENTES (2 porciones)\n• 225 g de pechuga de pollo\n• 2 cdtas de aceite de oliva\n• 1 taza de arroz integral cocido\n• 3 tazas de arúgula baby\n• ½ aguacate en cubos\n• 12 tomates uva en mitades\n• 30 g de queso gruyère en láminas\n• ¼ taza de yogur griego + 1 cda de sriracha + 2 cdtas de agua\n• Sal y pimienta\n\nPREPARACIÓN\n1. Mezcla el yogur, la sriracha y el agua hasta tener una salsa lisa.\n2. Sazona el pollo y dóralo en el aceite a fuego medio-alto, 5–6 min por lado, hasta 74 °C (165 °F) por dentro. Déjalo reposar 5 min y córtalo.\n3. Reparte la arúgula y el arroz integral en 2 bowls. Agrega el pollo, el aguacate, los tomates y el gruyère.\n4. Báñalo con la salsa y termina con pimienta negra.\n\nPor porción: 495 kcal · 48 g de proteína · 33 g de carbohidratos · 20 g de grasa\n\nSigue a Tenedor Fit para una receta nueva cada día.",
   "hashtags": [
    "#altoenproteina",
    "#recetasfit",
@@ -154,5 +154,12 @@
   ]
  },
  "hero_motion_prompt": "Gentle steam rises from the warm chicken; a hand drizzles a thin line of the pale orange sriracha yogurt sauce over the bowl. Nothing else changes.",
- "meal": "lunch"
+ "meal": "lunch",
+ "adaptations": [
+  "Scaled to 2 servings",
+  "Our own name",
+  "The chicken is pan-seared here (the source uses pre-cooked chicken)",
+  "Our own instructions with US and metric units",
+  "Macros recalculated, including the cooking oil"
+ ]
 }
