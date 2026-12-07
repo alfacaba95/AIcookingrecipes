@@ -107,7 +107,7 @@ def build_video(plan: VideoPlan, media: dict, lang: str, d: Path, music: Path) -
     protein = PROTEIN[lang].format(plan.macros.protein_g)
     hero_clip = media.get("hero_clip")
     hook_png = A.render_hook(g("hook"), protein, tmp / "hook.png")
-    A.render_cover(media["hero"], hook_png, d / f"cover_{lang}.jpg")  # the thumbnail on every platform
+    A.render_cover(media["hero"], hook_png, d / f"cover_{lang}.jpg", lang)  # the thumbnail on every platform
     parts = [
         A.clip_part(hero_clip, hook_png, HOOK_S, tmp / "00_hook.mp4", speed=False) if hero_clip
         else A.still_part(media["hero"], hook_png, HOOK_S, tmp / "00_hook.mp4"),

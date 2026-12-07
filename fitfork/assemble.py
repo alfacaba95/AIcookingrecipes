@@ -116,9 +116,14 @@ def render_end_card(lang: str, out: Path) -> Path:
     return out
 
 
-def render_cover(image: Path, hook_png: Path, out: Path) -> Path:
-    """Thumbnail for every platform: the finished dish with the dish name and protein badge (the hook)."""
-    _compose(image, hook_png).save(out, quality=92)
+def render_cover(image: Path, hook_png: Path, out: Path, lang: str = "en") -> Path:
+    """Thumbnail for every platform: the hook (finished dish, dish name, protein badge) plus a "Save this" button,
+    kept inside the 3:4 area that Instagram's profile grid shows."""
+    im = _compose(image, hook_png).convert("RGBA")
+    layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    _save_button(ImageDraw.Draw(layer), 1470, LABELS[lang]["save"])
+    im.alpha_composite(layer)
+    im.convert("RGB").save(out, quality=92)
     return out
 
 
