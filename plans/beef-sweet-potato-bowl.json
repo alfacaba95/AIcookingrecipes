@@ -1,0 +1,174 @@
+{
+ "title_en": "Sweet & Spicy Beef Sweet Potato Bowl (43 g Protein)",
+ "title_es": "Bowl de carne y camote dulce picante (43 g de proteína)",
+ "hook_en": "Sweet & Spicy Beef Sweet Potato Bowl",
+ "hook_es": "Bowl de carne y camote dulce picante",
+ "time_en": "25 min",
+ "time_es": "25 min",
+ "servings_en": "Serves 2",
+ "servings_es": "2 porciones",
+ "macros": {
+  "calories": 590,
+  "protein_g": 43,
+  "carbs_g": 52,
+  "fat_g": 23
+ },
+ "ingredients_en": [
+  "10 oz (300 g) 93% lean ground beef",
+  "1 medium (300 g) sweet potato",
+  "2 tsp olive oil",
+  "2 tbsp gochujang",
+  "1 tbsp low-sodium soy sauce",
+  "½ cup (140 g) Greek yogurt",
+  "2 cups (60 g) baby spinach",
+  "½ avocado",
+  "1 tbsp honey",
+  "¼ tsp chili flakes",
+  "1 tsp sesame seeds",
+  "Salt + pepper"
+ ],
+ "ingredients_es": [
+  "300 g de carne molida magra (93%)",
+  "1 camote mediano (300 g)",
+  "2 cdtas de aceite de oliva",
+  "2 cdas de gochujang",
+  "1 cda de salsa de soya baja en sodio",
+  "½ taza (140 g) de yogur griego",
+  "2 tazas (60 g) de espinaca baby",
+  "½ aguacate",
+  "1 cda de miel",
+  "¼ cdta de hojuelas de chile",
+  "1 cdta de ajonjolí",
+  "Sal y pimienta"
+ ],
+ "hero_prompt": "A wide shallow cream stoneware bowl, seen from directly above: baby spinach and golden caramelized sweet potato cubes, a generous mound of glossy deep red gochujang-glazed ground beef in the center, avocado cubes, a swirl of smooth pale orange gochujang yogurt, a thin drizzle of amber hot honey with red chili flakes, and toasted sesame seeds.",
+ "bowl_prompt": "An empty wide shallow cream stoneware bowl in the center, vintage wooden fork and spoon to the upper right. Nothing in the bowl.",
+ "flatlay_prompt": "Ingredient flat-lay seen from directly above, neatly arranged: a pack-free mound of raw lean ground beef on a small plate, one whole orange sweet potato, a small cruet of olive oil, a small bowl of red gochujang paste, a small bowl of soy sauce, a small bowl of thick Greek yogurt, baby spinach, half an avocado, a small jar of honey, a tiny bowl of red chili flakes, a tiny bowl of sesame seeds, salt and a pepper mill.",
+ "shots": [
+  {
+   "kind": "still",
+   "image_prompt": "A vintage wooden cutting board: on the left one whole orange sweet potato, on the right a pile of neat raw sweet potato cubes. No knife.",
+   "seconds": 2,
+   "overlay_en": "1 sweet potato, cubed",
+   "overlay_es": "1 camote en cubos"
+  },
+  {
+   "kind": "cook",
+   "image_prompt": "Raw orange sweet potato cubes glossy with olive oil and specks of black pepper in a single layer in a black air fryer basket, on the wooden table.",
+   "image_into_prompt": "Close-up, framed tightly on a black air fryer on a rustic wooden counter, its basket pulled out and filled with a single layer of raw oiled orange sweet potato cubes. Only the air fryer and the basket in the frame. No people in the frame.",
+   "image_after_prompt": "The same air fryer basket, now full of golden, caramelized, crisp-edged sweet potato cubes with a little steam. Nothing else changes.",
+   "motion_prompt": "A hand slides the basket of raw sweet potato cubes into the air fryer and it clicks shut. No food is added; only the hand and forearm are visible.",
+   "seconds": 3,
+   "overlay_en": "Air fry 400°F (200°C), 15 min",
+   "overlay_es": "Freidora de aire 200 °C, 15 min"
+  },
+  {
+   "kind": "cook",
+   "image_prompt": "Raw lean ground beef in a black cast-iron skillet with a thin film of olive oil, on the wooden table.",
+   "image_into_prompt": "Close-up, framed tightly from above on the hot black cast-iron skillet centered on a vintage stovetop: lean ground beef browning and crumbling in the pan, sizzling. Only the beef in the pan. No people in the frame.",
+   "image_after_prompt": "The same skillet, now full of browned crumbled ground beef coated in a glossy deep red gochujang glaze. Nothing else changes.",
+   "motion_prompt": "The ground beef sizzles loudly; a hand with a wooden spatula breaks it up and stirs it as it browns. No other food is added; only the hand and forearm are visible.",
+   "seconds": 3.5,
+   "overlay_en": "Brown 5 min + gochujang & soy",
+   "overlay_es": "Dora 5 min + gochujang y soya",
+   "sound": true
+  },
+  {
+   "kind": "clip",
+   "image_prompt": "A small cream stoneware bowl of thick white Greek yogurt with a spoonful of red gochujang paste on top, not yet mixed, a small vintage spoon resting in it.",
+   "motion_prompt": "A hand stirs the yogurt and gochujang with the spoon until it becomes a smooth, creamy, pale orange sauce, fully blended and glossy.",
+   "end_prompt": "the yogurt and gochujang are completely mixed into one smooth, creamy, evenly pale orange sauce with no white or red streaks left",
+   "seconds": 3,
+   "overlay_en": "Yogurt + ½ tbsp gochujang",
+   "overlay_es": "Yogur + ½ cda de gochujang"
+  },
+  {
+   "kind": "still",
+   "image_prompt": "A small cream stoneware bowl of warm amber honey with red chili flakes suspended in it, a vintage spoon resting in it.",
+   "motion_prompt": "A hand lifts the spoon and a thin ribbon of glossy amber hot honey with red chili flakes drips slowly back into the bowl. Nothing else changes.",
+   "seconds": 2.5,
+   "overlay_en": "Hot honey: honey + chili flakes",
+   "overlay_es": "Miel picante: miel + chile"
+  },
+  {
+   "kind": "still",
+   "image_prompt": "A vintage wooden cutting board: on the left half an avocado with the pit, on the right a small pile of neat avocado cubes. No knife. No bowls or plates anywhere on the table.",
+   "seconds": 2,
+   "overlay_en": "½ avocado, cubed",
+   "overlay_es": "½ aguacate en cubos"
+  }
+ ],
+ "build": [
+  {
+   "add": "the base: a bed of baby spinach filling the upper half of the bowl and golden caramelized sweet potato cubes in the lower half",
+   "overlay_en": "Spinach + sweet potato",
+   "overlay_es": "Espinaca + camote"
+  },
+  {
+   "add": "a generous mound of glossy deep red gochujang-glazed ground beef in the center of the bowl",
+   "overlay_en": "Gochujang beef",
+   "overlay_es": "Carne con gochujang"
+  },
+  {
+   "add": "a neat small heap of avocado cubes beside the beef",
+   "overlay_en": "Avocado",
+   "overlay_es": "Aguacate"
+  },
+  {
+   "add": "a swirl of smooth pale orange gochujang yogurt over the beef and sweet potato",
+   "overlay_en": "Gochujang yogurt",
+   "overlay_es": "Yogur con gochujang"
+  },
+  {
+   "add": "a thin drizzle of glossy amber hot honey with red chili flakes and a sprinkle of toasted sesame seeds",
+   "overlay_en": "Hot honey + sesame",
+   "overlay_es": "Miel picante + ajonjolí"
+  }
+ ],
+ "copy_en": {
+  "youtube_title": "43g Protein Sweet & Spicy Beef Bowl in 25 Minutes 🔥 #shorts",
+  "youtube_description": "Sweet & spicy beef sweet potato bowl: air-fried sweet potato, gochujang-glazed lean beef, our creamy gochujang yogurt and a drizzle of hot honey. 43 g of protein per serving, ready in 25 minutes.\n\nINGREDIENTS (serves 2)\n• 10 oz (300 g) 93% lean ground beef\n• 1 medium (300 g) sweet potato, cut in ¾-inch (2 cm) cubes\n• 2 tsp olive oil\n• 2 tbsp gochujang (Korean chili paste)\n• 1 tbsp low-sodium soy sauce\n• ½ cup (140 g) Greek yogurt\n• 2 cups (60 g) baby spinach\n• ½ avocado, cubed\n• 1 tbsp honey\n• ¼ tsp chili flakes\n• 1 tsp sesame seeds\n• Salt + pepper\n\nHOW TO\n1. Toss the sweet potato with 1 tsp oil, salt and pepper. Air fry at 400°F (200°C) for 15–18 min, shaking halfway, until golden.\n2. Brown the beef in 1 tsp oil over medium-high heat for 5 min, breaking it up. Stir in 1½ tbsp gochujang and the soy sauce; cook 2 min until glossy.\n3. Stir the yogurt with the remaining ½ tbsp gochujang until smooth. Warm the honey with the chili flakes for 20 seconds.\n4. Split the spinach and sweet potato between 2 bowls. Add the beef and avocado, then the gochujang yogurt, a drizzle of hot honey and the sesame seeds.\n\nPer serving: 590 kcal · 43 g protein · 52 g carbs · 23 g fat\n\nA new healthy, high-protein recipe every day. Subscribe to Fit Fork!\n\n#highprotein #beefbowl #sweetpotato #gochujang #shorts",
+  "instagram_caption": "43 g of protein, sweet, spicy and done in 25 minutes 🔥 Air-fried sweet potato, gochujang beef, our creamy gochujang yogurt and a drizzle of hot honey.\n\nSave it for dinner this week 📌\n\nINGREDIENTS (serves 2)\n• 10 oz (300 g) 93% lean ground beef\n• 1 medium (300 g) sweet potato, cut in ¾-inch (2 cm) cubes\n• 2 tsp olive oil\n• 2 tbsp gochujang (Korean chili paste)\n• 1 tbsp low-sodium soy sauce\n• ½ cup (140 g) Greek yogurt\n• 2 cups (60 g) baby spinach\n• ½ avocado, cubed\n• 1 tbsp honey\n• ¼ tsp chili flakes\n• 1 tsp sesame seeds\n• Salt + pepper\n\nHOW TO\n1. Toss the sweet potato with 1 tsp oil, salt and pepper. Air fry at 400°F (200°C) for 15–18 min, shaking halfway, until golden.\n2. Brown the beef in 1 tsp oil over medium-high heat for 5 min, breaking it up. Stir in 1½ tbsp gochujang and the soy sauce; cook 2 min until glossy.\n3. Stir the yogurt with the remaining ½ tbsp gochujang until smooth. Warm the honey with the chili flakes for 20 seconds.\n4. Split the spinach and sweet potato between 2 bowls. Add the beef and avocado, then the gochujang yogurt, a drizzle of hot honey and the sesame seeds.\n\nPer serving: 590 kcal · 43 g protein · 52 g carbs · 23 g fat\n\n#highprotein #beefbowl #sweetpotato #gochujang #healthydinner #mealprep #airfryerrecipes #proteinbowl",
+  "tiktok_caption": "43 g protein sweet & spicy beef bowl in 25 minutes 🔥 Save it for dinner #highprotein #beefbowl #gochujang #mealprep",
+  "facebook_caption": "This sweet & spicy beef bowl has 43 g of protein per serving and takes 25 minutes 🔥 Air-fried sweet potato, gochujang beef, avocado, our creamy gochujang yogurt and hot honey.\n\nINGREDIENTS (serves 2)\n• 10 oz (300 g) 93% lean ground beef\n• 1 medium (300 g) sweet potato, cut in ¾-inch (2 cm) cubes\n• 2 tsp olive oil\n• 2 tbsp gochujang (Korean chili paste)\n• 1 tbsp low-sodium soy sauce\n• ½ cup (140 g) Greek yogurt\n• 2 cups (60 g) baby spinach\n• ½ avocado, cubed\n• 1 tbsp honey\n• ¼ tsp chili flakes\n• 1 tsp sesame seeds\n• Salt + pepper\n\nHOW TO\n1. Toss the sweet potato with 1 tsp oil, salt and pepper. Air fry at 400°F (200°C) for 15–18 min, shaking halfway, until golden.\n2. Brown the beef in 1 tsp oil over medium-high heat for 5 min, breaking it up. Stir in 1½ tbsp gochujang and the soy sauce; cook 2 min until glossy.\n3. Stir the yogurt with the remaining ½ tbsp gochujang until smooth. Warm the honey with the chili flakes for 20 seconds.\n4. Split the spinach and sweet potato between 2 bowls. Add the beef and avocado, then the gochujang yogurt, a drizzle of hot honey and the sesame seeds.\n\nPer serving: 590 kcal · 43 g protein · 52 g carbs · 23 g fat\n\nFollow Fit Fork for a new recipe every day.",
+  "hashtags": [
+   "#highprotein",
+   "#beefbowl",
+   "#sweetpotato",
+   "#gochujang",
+   "#healthydinner",
+   "#mealprep",
+   "#airfryerrecipes",
+   "#proteinbowl"
+  ]
+ },
+ "copy_es": {
+  "youtube_title": "Bowl de carne y camote con 43 g de proteína en 25 minutos 🔥 #shorts",
+  "youtube_description": "Bowl de carne y camote dulce picante: camote en freidora de aire, carne magra glaseada con gochujang, nuestro yogur cremoso con gochujang y un hilo de miel picante. 43 g de proteína por porción, listo en 25 minutos.\n\nINGREDIENTES (2 porciones)\n• 300 g de carne molida magra (93%)\n• 1 camote mediano (300 g) en cubos de 2 cm\n• 2 cdtas de aceite de oliva\n• 2 cdas de gochujang (pasta coreana de chile)\n• 1 cda de salsa de soya baja en sodio\n• ½ taza (140 g) de yogur griego\n• 2 tazas (60 g) de espinaca baby\n• ½ aguacate en cubos\n• 1 cda de miel\n• ¼ cdta de hojuelas de chile\n• 1 cdta de ajonjolí\n• Sal y pimienta\n\nPREPARACIÓN\n1. Mezcla el camote con 1 cdta de aceite, sal y pimienta. Cocínalo en la freidora de aire a 200 °C (400 °F) 15–18 min, agitando a la mitad, hasta que esté dorado.\n2. Dora la carne en 1 cdta de aceite a fuego medio-alto 5 min, desmenuzándola. Agrega 1½ cdas de gochujang y la soya; cocina 2 min hasta que brille.\n3. Mezcla el yogur con la ½ cda de gochujang restante hasta que quede liso. Calienta la miel con las hojuelas de chile 20 segundos.\n4. Reparte la espinaca y el camote en 2 bowls. Agrega la carne y el aguacate, luego el yogur con gochujang, un hilo de miel picante y el ajonjolí.\n\nPor porción: 590 kcal · 43 g de proteína · 52 g de carbohidratos · 23 g de grasa\n\nUna receta saludable y alta en proteína cada día. ¡Suscríbete a Tenedor Fit!\n\n#altoenproteina #recetasfit #carnemolida #camote #shorts",
+  "instagram_caption": "43 g de proteína, dulce, picante y listo en 25 minutos 🔥 Camote en freidora de aire, carne con gochujang, nuestro yogur cremoso con gochujang y un hilo de miel picante.\n\nGuárdala para la cena de esta semana 📌\n\nINGREDIENTES (2 porciones)\n• 300 g de carne molida magra (93%)\n• 1 camote mediano (300 g) en cubos de 2 cm\n• 2 cdtas de aceite de oliva\n• 2 cdas de gochujang (pasta coreana de chile)\n• 1 cda de salsa de soya baja en sodio\n• ½ taza (140 g) de yogur griego\n• 2 tazas (60 g) de espinaca baby\n• ½ aguacate en cubos\n• 1 cda de miel\n• ¼ cdta de hojuelas de chile\n• 1 cdta de ajonjolí\n• Sal y pimienta\n\nPREPARACIÓN\n1. Mezcla el camote con 1 cdta de aceite, sal y pimienta. Cocínalo en la freidora de aire a 200 °C (400 °F) 15–18 min, agitando a la mitad, hasta que esté dorado.\n2. Dora la carne en 1 cdta de aceite a fuego medio-alto 5 min, desmenuzándola. Agrega 1½ cdas de gochujang y la soya; cocina 2 min hasta que brille.\n3. Mezcla el yogur con la ½ cda de gochujang restante hasta que quede liso. Calienta la miel con las hojuelas de chile 20 segundos.\n4. Reparte la espinaca y el camote en 2 bowls. Agrega la carne y el aguacate, luego el yogur con gochujang, un hilo de miel picante y el ajonjolí.\n\nPor porción: 590 kcal · 43 g de proteína · 52 g de carbohidratos · 23 g de grasa\n\n#altoenproteina #recetasfit #carnemolida #camote #cenasaludable #mealprep #freidoradeaire #bowl",
+  "tiktok_caption": "Bowl de carne y camote con 43 g de proteína en 25 minutos 🔥 Guárdala #altoenproteina #recetasfit #carnemolida #camote",
+  "facebook_caption": "Este bowl de carne y camote tiene 43 g de proteína por porción y se hace en 25 minutos 🔥 Camote en freidora de aire, carne con gochujang, aguacate, nuestro yogur cremoso con gochujang y miel picante.\n\nINGREDIENTES (2 porciones)\n• 300 g de carne molida magra (93%)\n• 1 camote mediano (300 g) en cubos de 2 cm\n• 2 cdtas de aceite de oliva\n• 2 cdas de gochujang (pasta coreana de chile)\n• 1 cda de salsa de soya baja en sodio\n• ½ taza (140 g) de yogur griego\n• 2 tazas (60 g) de espinaca baby\n• ½ aguacate en cubos\n• 1 cda de miel\n• ¼ cdta de hojuelas de chile\n• 1 cdta de ajonjolí\n• Sal y pimienta\n\nPREPARACIÓN\n1. Mezcla el camote con 1 cdta de aceite, sal y pimienta. Cocínalo en la freidora de aire a 200 °C (400 °F) 15–18 min, agitando a la mitad, hasta que esté dorado.\n2. Dora la carne en 1 cdta de aceite a fuego medio-alto 5 min, desmenuzándola. Agrega 1½ cdas de gochujang y la soya; cocina 2 min hasta que brille.\n3. Mezcla el yogur con la ½ cda de gochujang restante hasta que quede liso. Calienta la miel con las hojuelas de chile 20 segundos.\n4. Reparte la espinaca y el camote en 2 bowls. Agrega la carne y el aguacate, luego el yogur con gochujang, un hilo de miel picante y el ajonjolí.\n\nPor porción: 590 kcal · 43 g de proteína · 52 g de carbohidratos · 23 g de grasa\n\nSigue a Tenedor Fit para una receta nueva cada día.",
+  "hashtags": [
+   "#altoenproteina",
+   "#recetasfit",
+   "#carnemolida",
+   "#camote",
+   "#cenasaludable",
+   "#mealprep",
+   "#freidoradeaire",
+   "#bowl"
+  ]
+ },
+ "hero_motion_prompt": "A hand drizzles a thin ribbon of glossy amber hot honey over the bowl; gentle steam rises from the warm beef. Nothing else changes.",
+ "meal": "dinner",
+ "adaptations": [
+  "Our own name",
+  "Air-fried sweet potato instead of oven-roasted (25 min total)",
+  "Lean 93% beef, 300 g instead of 500 g; protein kept above 40 g with Greek yogurt",
+  "Our gochujang Greek yogurt sauce replaces the cottage cheese",
+  "Hot honey cut from ⅓ cup to 1 tbsp",
+  "Baby spinach base added",
+  "Our own instructions with US and metric units",
+  "Macros recalculated per serving, including the oil"
+ ]
+}
