@@ -88,7 +88,7 @@ def generate_image(prompt: str, out: Path, refs: list[Path] = (), aspect: str = 
         "colors, realistic texture, no studio styling. No people, no faces, no text, no labels, no logos. ")
     body = {"model": "gemini-3-pro-image-preview", "prompt": style + prompt, "size": aspect, "resolution": "2K"}
     if refs:
-        body["image_urls"] = [treg.host(r) for r in refs]
+        body["image_urls"] = [treg.host(r, max_side=1536) for r in refs]
     task = treg.call(IMAGE_TOOL, "POST", json=body).json()
     task = treg.await_task(IMAGE_STATUS, task["id"], every=5)
     import requests
@@ -114,11 +114,11 @@ def animate_image(image: Path, prompt: str, out: Path, seconds: int = 4, model: 
         return out
     tool, extra, allowed = I2V_MODELS[model]
     seconds = min(allowed, key=lambda d: (d < seconds, abs(d - seconds)))
-    uri = treg.host(image)
+    uri = treg.host(image, max_side=1920)
     if model == "veo":
         extra = {**extra, "generate_audio": sound}
         if last_frame:
-            extra["last_frame"] = treg.host(last_frame)
+            extra["last_frame"] = treg.host(last_frame, max_side=1920)
     body = {"input": {"prompt": prompt + " Camera locked, no zoom, no cuts. "
                       "Only hands and forearms enter the frame from the edge; no head, no face, no body. No text. "
                       + ("Natural kitchen sound only, no music, no voices." if sound else ""),
