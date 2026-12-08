@@ -106,7 +106,7 @@ I2V_DEFAULT = "veo"  # better motion and food realism; about $0.10/s at 720p or 
 
 
 def animate_image(image: Path, prompt: str, out: Path, seconds: int = 4, model: str = I2V_DEFAULT,
-                  sound: bool = False, last_frame: Path | None = None) -> Path:
+                  sound: bool = False, last_frame: Path | None = None, hands: bool = True) -> Path:
     """Image-to-video: the first frame is the image, so the food matches the stills.
     sound=True keeps Veo's own audio (e.g. a sizzle); about $0.15/s instead of $0.10/s.
     last_frame forces how the clip ends (e.g. a sauce fully mixed); Veo only."""
@@ -120,7 +120,8 @@ def animate_image(image: Path, prompt: str, out: Path, seconds: int = 4, model: 
         if last_frame:
             extra["last_frame"] = treg.host(last_frame, max_side=1920)
     body = {"input": {"prompt": prompt + " Camera locked, no zoom, no cuts. "
-                      "Only hands and forearms enter the frame from the edge; no head, no face, no body. No text. "
+                      + ("Only hands and forearms enter the frame from the edge; no head, no face, no body. No text. " if hands
+                         else "No people, no hands, no arms, no utensils moving: only the food itself. No text. ")
                       + ("Natural kitchen sound only, no music, no voices." if sound else ""),
                       "image": uri, "duration": seconds, "aspect_ratio": "9:16", **extra}}
     task = treg.call(tool, "POST", json=body).json()

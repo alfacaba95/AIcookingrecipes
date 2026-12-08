@@ -94,7 +94,8 @@ def make_media(plan: VideoPlan, d: Path) -> dict:
                                                   clip_seconds(s.seconds), sound=s.sound)
         if plan.hero_motion_prompt:
             futures["hero_clip"] = pool.submit(animate_image, media["hero"], plan.hero_motion_prompt,
-                                               d / "clips" / "hero.mp4", 6, model="seedance")
+                                               d / "clips" / "hero.mp4", 6, model="seedance",
+                                               hands="hand" in plan.hero_motion_prompt.lower() and "no hand" not in plan.hero_motion_prompt.lower())
         media.update({k: f.result() for k, f in futures.items()})
     return media
 
