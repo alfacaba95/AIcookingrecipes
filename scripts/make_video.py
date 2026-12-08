@@ -22,6 +22,7 @@ from fitfork.plan import VideoPlan  # noqa: E402
 SET_REF = ("Match the reference photo's rustic wooden table, warm daylight, dishware and overhead camera exactly, "
            "but do not copy its food or its bowl: show only the items described next, nothing else on the table "
            "except the linen napkin and utensils. New scene: ")
+NO_EXTRA = " No other plates, bowls, cups, bread or food anywhere on the table."
 PROTEIN = {"en": "{} g protein", "es": "{} g de proteína"}
 HOOK_S, CARD_S, STAGE_S, RECAP_S, END_S, COOKED_S = 3.0, 5.0, 1.3, 5.0, 3.5, 2.0
 
@@ -37,7 +38,7 @@ def make_media(plan: VideoPlan, d: Path) -> dict:
     if plan.build:
         # The bowl is filled one element at a time, each image an edit of the one before,
         # so nothing jumps between stages. The last stage is the finished dish.
-        base = prev = generate_image(plan.bowl_prompt or "An empty wide shallow cream stoneware bowl.",
+        base = prev = generate_image((plan.bowl_prompt or "An empty wide shallow cream stoneware bowl.") + NO_EXTRA,
                                      img / "build00.jpg")
         for i, b in enumerate(plan.build, start=1):
             raw = generate_image(
@@ -53,7 +54,7 @@ def make_media(plan: VideoPlan, d: Path) -> dict:
     media["hero"] = hero
     jobs = {"flatlay": (SET_REF + plan.flatlay_prompt, [hero])}
     for i, s in enumerate(plan.shots):
-        jobs[f"shot{i}"] = (SET_REF + s.image_prompt, [hero])
+        jobs[f"shot{i}"] = (SET_REF + s.image_prompt + NO_EXTRA, [hero])
     with ThreadPoolExecutor(6) as pool:
         futures = {k: pool.submit(generate_image, p, img / f"{k}.jpg", r) for k, (p, r) in jobs.items()}
         media.update({k: f.result() for k, f in futures.items()})
@@ -74,7 +75,7 @@ def make_media(plan: VideoPlan, d: Path) -> dict:
             if s.image_after_prompt:
                 futures[f"shot{i}_after"] = pool.submit(
                     generate_image,
-                    "Edit of the reference photo: the exact same pan or tray, in the same position; add nothing that is not described (no parchment or foil unless described). " + s.image_after_prompt,
+                    "Edit of the reference photo: the exact same pan or tray, in the same position; add nothing that is not described (no parchment or foil unless described). " + s.image_after_prompt + NO_EXTRA,
                     img / f"shot{i}_after.jpg", [media[f"shot{i}"]])
         media.update({k: f.result() for k, f in futures.items()})
     with ThreadPoolExecutor(6) as pool:

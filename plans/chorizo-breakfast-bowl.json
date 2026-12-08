@@ -77,7 +77,7 @@
    "kind": "cook",
    "image_prompt": "Two brown eggs next to an empty black nonstick skillet with a thin film of olive oil, on the wooden table.",
    "image_into_prompt": "Close-up, framed tightly from above on the black nonstick skillet centered on a vintage stovetop: two eggs frying in a thin film of oil, the whites still clear and bubbling at the edges, two whole round yolks. Exactly two eggs. No people in the frame.",
-   "image_after_prompt": "The same skillet with exactly two sunny-side-up fried eggs, whites fully set with lightly crisp golden edges, yolks round, glossy and runny. No plates or bowls anywhere on the table; nothing else changes.",
+   "image_after_prompt": "The same skillet with exactly two sunny-side-up fried eggs, whites fully set with lightly crisp golden edges, yolks round, glossy and runny. The raw eggs are gone; nothing else changes.",
    "motion_prompt": "The two eggs fry gently: the whites turn from clear to opaque white and the edges bubble and crisp. The yolks stay whole. No eggs are added or removed; no hands in the frame.",
    "seconds": 3,
    "overlay_en": "Fry eggs, covered, 3 min",
@@ -129,7 +129,7 @@
    "overlay_es": "Huevo estrellado"
   },
   {
-   "add": "a zigzag drizzle of smooth pale orange chipotle yogurt over the bowl and a few cilantro leaves",
+   "add": "a thin zigzag drizzle of smooth pale orange chipotle yogurt over the potatoes and chorizo, around the egg, and a few cilantro leaves. The fried egg and its whole glossy yolk stay fully visible and uncovered",
    "overlay_en": "Chipotle yogurt",
    "overlay_es": "Yogur de chipotle"
   }
