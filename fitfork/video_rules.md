@@ -16,6 +16,8 @@ When the owner gives feedback, update the rules here and add a line to the feedb
 3. **Steps, 2 to 5 s each.** Cooking steps, then quick prep of every topping, then a shot of the ready-made toppings.
 4. **Plating build, in phases.** Starts from the empty bowl or plate, then: the base (e.g. rice and greens),
    the main protein, all the toppings together, the dressing, then any extra (e.g. a garnish). Smooth cross-fades.
+   Wraps, burritos, tacos and sandwiches build on the open tortilla or bread on a round plate, then a last
+   `finish` stage shows it rolled or closed and cut in half, the filling visible: that is the hero.
 5. **Recipe recap, 5 s.** Dish name, macros per serving (calories, protein, carbs, fat), servings and total time.
 6. **End card, 3.5 s.** Logo, brand name and four call-to-action buttons: Like, Save, Share, Follow
    (ES: Like, Guarda, Comparte, Síguenos), Follow highlighted. Follows, saves and shares are what grow the

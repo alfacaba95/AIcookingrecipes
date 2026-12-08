@@ -42,6 +42,9 @@ class Shot(BaseModel):
 
 class BuildStage(BaseModel):
     add: str = Field(description="One element added to the bowl and where, e.g. 'brown rice in the lower-left section'.")
+    finish: bool = Field(False, description=(
+        "True only for a last stage that transforms the dish instead of adding to it, e.g. the filled tortilla rolled "
+        "into a burrito and cut in half. 'add' then describes the new finished look on the same plate."))
     overlay_en: str
     overlay_es: str
 

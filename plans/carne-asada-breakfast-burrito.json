@@ -1,0 +1,198 @@
+{
+ "title_en": "Chili-Lime Steak & Egg Burrito (41 g Protein)",
+ "title_es": "Burrito de bistec al limón y huevo (41 g de proteína)",
+ "hook_en": "Chili-Lime Steak & Egg Burrito",
+ "hook_es": "Burrito de bistec al limón y huevo",
+ "time_en": "30 min",
+ "time_es": "30 min",
+ "servings_en": "Serves 2",
+ "servings_es": "2 porciones",
+ "macros": {
+  "calories": 620,
+  "protein_g": 41,
+  "carbs_g": 54,
+  "fat_g": 27
+ },
+ "ingredients_en": [
+  "8 oz (225 g) flank steak",
+  "3 large eggs",
+  "2 large (10-inch) whole-wheat tortillas",
+  "6 oz (170 g) baby potatoes",
+  "2 tsp olive oil",
+  "1 lime",
+  "1 tsp chili powder + ½ tsp cumin",
+  "¼ cup (60 g) Greek yogurt",
+  "2 tbsp salsa verde",
+  "½ avocado",
+  "Small handful cilantro",
+  "Salt + pepper"
+ ],
+ "ingredients_es": [
+  "225 g de falda de res (flank steak)",
+  "3 huevos grandes",
+  "2 tortillas grandes de harina integral",
+  "170 g de papitas cambray",
+  "2 cdtas de aceite de oliva",
+  "1 limón",
+  "1 cdta de chile en polvo + ½ de comino",
+  "¼ taza (60 g) de yogur griego",
+  "2 cdas de salsa verde",
+  "½ aguacate",
+  "Un puñito de cilantro",
+  "Sal y pimienta"
+ ],
+ "hero_prompt": "A round cream stoneware plate, seen from directly above: a large whole-wheat breakfast burrito cut in half, the two halves leaning on each other with the cut sides facing the camera, showing soft scrambled egg, crispy potato cubes, thin slices of seared steak, avocado and cilantro, with pale green salsa verde yogurt sauce.",
+ "bowl_prompt": "A round cream stoneware plate in the center with one large warm whole-wheat flour tortilla laid flat and open on it, a few light toasted spots. Vintage wooden fork and knife to the upper right. Nothing on the tortilla.",
+ "flatlay_prompt": "Ingredient flat-lay seen from directly above, neatly arranged: a raw flank steak on a small plate, three brown eggs, two whole-wheat flour tortillas, baby potatoes, a small cruet of olive oil, one lime, two small dishes of chili powder and ground cumin, a small bowl of thick Greek yogurt, a small bowl of green salsa verde, half an avocado, a small bunch of cilantro, salt and a pepper mill.",
+ "hero_motion_prompt": "Gentle steam rises from the warm cut burrito halves; nothing else moves. No hands, no fork, nothing touches the food, nothing else changes.",
+ "meal": "breakfast",
+ "shots": [
+  {
+   "kind": "clip",
+   "image_prompt": "A raw flank steak on a small cream stoneware plate, sprinkled with red chili powder and ground cumin and a little lime juice pooled on top, not yet rubbed in; half a squeezed lime beside the plate.",
+   "motion_prompt": "A hand rubs the lime juice and spices all over the steak until it is evenly coated.",
+   "end_prompt": "the steak is evenly coated all over in a red-brown chili and cumin rub, no bare spots and no loose piles of powder",
+   "seconds": 4,
+   "overlay_en": "Lime, chili powder, cumin",
+   "overlay_es": "Limón, chile en polvo, comino"
+  },
+  {
+   "kind": "still",
+   "image_prompt": "on a vintage wooden cutting board: on the left a few whole baby potatoes, on the right a pile of small raw cubed baby potatoes. No knife.",
+   "seconds": 2,
+   "overlay_en": "6 oz baby potatoes, cubed",
+   "overlay_es": "170 g de papitas en cubitos"
+  },
+  {
+   "kind": "cook",
+   "image_prompt": "Small raw cubed baby potatoes glossy with olive oil and specks of black pepper in a single layer in a black air fryer basket, on the wooden table.",
+   "image_into_prompt": "Close-up, framed tightly on a black air fryer on a rustic wooden counter, its basket pulled out and filled with a single layer of raw oiled cubed baby potatoes. Only the air fryer and the basket in the frame. No people in the frame.",
+   "image_after_prompt": "The same air fryer basket, now full of golden, crispy cubed baby potatoes with a little steam. Nothing else changes.",
+   "motion_prompt": "A hand slides the basket of raw potatoes into the air fryer and it clicks shut. No food is added; only the hand and forearm are visible.",
+   "seconds": 3,
+   "overlay_en": "Air fry 400°F (200°C), 15 min",
+   "overlay_es": "Freidora de aire 200 °C, 15 min"
+  },
+  {
+   "kind": "cook",
+   "image_prompt": "The spice-rubbed raw flank steak next to an empty black cast-iron skillet with a thin film of olive oil, on the wooden table.",
+   "image_into_prompt": "Close-up, framed tightly from above on a black cast-iron skillet centered on a vintage stovetop: one whole spice-rubbed flank steak searing in the pan, edges browning, a little smoke. Exactly one steak, whole. No people in the frame.",
+   "image_after_prompt": "The same skillet with the same single whole flank steak, now seared deep golden brown with a caramelized chili crust. Nothing else changes.",
+   "motion_prompt": "The steak sizzles loudly in the hot pan; a hand with metal tongs presses it down and then flips it once, showing the seared brown side. The steak stays whole and is the only food; only the hand and forearm are visible.",
+   "seconds": 3.5,
+   "overlay_en": "Sear 3–4 min per side",
+   "overlay_es": "Sella 3–4 min por lado",
+   "sound": true
+  },
+  {
+   "kind": "still",
+   "image_prompt": "on a vintage wooden cutting board: on the left one whole seared flank steak with a dark chili crust, on the right a neat fan of thin slices of the same steak, pink in the center. No knife.",
+   "seconds": 2,
+   "overlay_en": "Rest 5 min, slice thin",
+   "overlay_es": "Reposa 5 min, corta en tiras"
+  },
+  {
+   "kind": "cook",
+   "image_prompt": "Three cracked eggs whisked in a small cream bowl next to the black cast-iron skillet with a thin film of oil, on the wooden table.",
+   "image_into_prompt": "Close-up, framed tightly from above on the black cast-iron skillet centered on a vintage stovetop: beaten eggs just poured in, starting to set at the edges. Only the eggs in the pan. No people in the frame.",
+   "image_after_prompt": "The same skillet now holding soft, fluffy, golden-yellow scrambled eggs in large curds. Nothing else changes.",
+   "motion_prompt": "A hand with a wooden spatula slowly pushes the eggs across the pan, forming soft fluffy curds. No food is added; only the hand and forearm are visible.",
+   "seconds": 3,
+   "overlay_en": "Soft scramble, 2 min",
+   "overlay_es": "Huevos revueltos, 2 min"
+  },
+  {
+   "kind": "clip",
+   "image_prompt": "A small cream stoneware bowl of thick white Greek yogurt with a spoonful of green salsa verde on top, not yet mixed, a small vintage spoon resting in it.",
+   "motion_prompt": "A hand stirs the yogurt and salsa verde with the spoon until it becomes a smooth, creamy, pale green sauce, fully blended.",
+   "end_prompt": "the yogurt and salsa verde are completely mixed into one smooth, creamy, evenly pale green sauce with no white or dark green streaks left",
+   "seconds": 3,
+   "overlay_en": "Yogurt + salsa verde",
+   "overlay_es": "Yogur + salsa verde"
+  },
+  {
+   "kind": "still",
+   "image_prompt": "on a vintage wooden cutting board: on the left half an avocado with the pit and a small bunch of cilantro, on the right neat avocado slices and a little pile of cilantro leaves. No knife.",
+   "seconds": 2,
+   "overlay_en": "Avocado + cilantro",
+   "overlay_es": "Aguacate + cilantro"
+  }
+ ],
+ "build": [
+  {
+   "add": "a line of soft fluffy scrambled eggs down the middle of the tortilla",
+   "overlay_en": "Scrambled eggs",
+   "overlay_es": "Huevo revuelto"
+  },
+  {
+   "add": "golden crispy cubed potatoes along the line of eggs; the eggs stay visible",
+   "overlay_en": "Crispy potatoes",
+   "overlay_es": "Papitas crujientes"
+  },
+  {
+   "add": "thin slices of seared steak laid over the eggs and potatoes, which stay partly visible",
+   "overlay_en": "Chili-lime steak",
+   "overlay_es": "Bistec al limón"
+  },
+  {
+   "add": "avocado slices and a few cilantro leaves next to the steak; the steak, eggs and potatoes stay visible",
+   "overlay_en": "Avocado + cilantro",
+   "overlay_es": "Aguacate + cilantro"
+  },
+  {
+   "add": "a thin zigzag drizzle of smooth pale green salsa verde yogurt over the filling",
+   "overlay_en": "Salsa verde yogurt",
+   "overlay_es": "Yogur de salsa verde"
+  },
+  {
+   "add": "the tortilla is now rolled up tight into a burrito and cut in half; the two halves sit side by side in the middle of the plate with the cut sides facing the camera, showing the scrambled egg, potatoes, steak, avocado, cilantro and pale green sauce inside. Nothing else on the plate",
+   "finish": true,
+   "overlay_en": "Roll + cut in half",
+   "overlay_es": "Enrolla y corta"
+  }
+ ],
+ "copy_en": {
+  "youtube_title": "41g Protein Chili-Lime Steak & Egg Breakfast Burrito 🌯 #shorts",
+  "youtube_description": "Chili-lime steak & egg breakfast burrito: seared flank steak, soft scrambled eggs, air-fried potatoes and avocado with our salsa verde yogurt. 41 g of protein per burrito, ready in 30 minutes.\n\nINGREDIENTS (serves 2)\n• 8 oz (225 g) flank steak\n• 3 large eggs\n• 2 large (10-inch) whole-wheat tortillas\n• 6 oz (170 g) baby potatoes, cubed small\n• 2 tsp olive oil\n• 1 lime (juice)\n• 1 tsp chili powder + ½ tsp ground cumin\n• ¼ cup (60 g) Greek yogurt\n• 2 tbsp salsa verde\n• ½ avocado, sliced\n• Small handful cilantro\n• Salt + pepper\n\nHOW TO\n1. Rub the steak with half the lime juice, the chili powder, cumin, salt and pepper.\n2. Toss the potatoes with 1 tsp oil, salt and pepper. Air fry at 400°F (200°C) for 15 min, shaking halfway.\n3. Sear the steak in a hot skillet with 1 tsp oil, 3–4 min per side for medium. Rest 5 min, then slice thin against the grain.\n4. Lower the heat and scramble the eggs in the same pan with a pinch of salt, 2 min, until just set.\n5. Stir the yogurt with the salsa verde and the rest of the lime juice.\n6. Fill each warm tortilla with eggs, potatoes, steak, avocado and cilantro, drizzle with the sauce, roll it up tight and cut in half.\n\nPer serving: 620 kcal · 41 g protein · 54 g carbs · 27 g fat\n\nSave it for your next weekend breakfast 📌 Share it with someone who'd love it, and follow Fit Fork for a new high-protein recipe every day.\n\n#highprotein #breakfastburrito #steakandeggs #healthybreakfast #shorts",
+  "instagram_caption": "Steak and eggs, rolled up 🌯 41 g of protein in one breakfast burrito: chili-lime steak, soft eggs, crispy potatoes, avocado and our salsa verde yogurt.\n\nINGREDIENTS (serves 2)\n• 8 oz (225 g) flank steak\n• 3 large eggs\n• 2 large (10-inch) whole-wheat tortillas\n• 6 oz (170 g) baby potatoes, cubed small\n• 2 tsp olive oil\n• 1 lime (juice)\n• 1 tsp chili powder + ½ tsp ground cumin\n• ¼ cup (60 g) Greek yogurt\n• 2 tbsp salsa verde\n• ½ avocado, sliced\n• Small handful cilantro\n• Salt + pepper\n\nHOW TO\n1. Rub the steak with half the lime juice, the chili powder, cumin, salt and pepper.\n2. Toss the potatoes with 1 tsp oil, salt and pepper. Air fry at 400°F (200°C) for 15 min, shaking halfway.\n3. Sear the steak in a hot skillet with 1 tsp oil, 3–4 min per side for medium. Rest 5 min, then slice thin against the grain.\n4. Lower the heat and scramble the eggs in the same pan with a pinch of salt, 2 min, until just set.\n5. Stir the yogurt with the salsa verde and the rest of the lime juice.\n6. Fill each warm tortilla with eggs, potatoes, steak, avocado and cilantro, drizzle with the sauce, roll it up tight and cut in half.\n\nPer serving: 620 kcal · 41 g protein · 54 g carbs · 27 g fat\n\nSave it for your next weekend breakfast 📌 Share it with someone who'd love it, and follow Fit Fork for a new high-protein recipe every day.\n\n#highprotein #breakfastburrito #steakandeggs #healthybreakfast #mealprep #airfryerrecipes #proteinbreakfast #fitfood",
+  "tiktok_caption": "41 g protein chili-lime steak & egg breakfast burrito 🌯 Save it #highprotein #breakfastburrito #steakandeggs #healthybreakfast",
+  "facebook_caption": "This chili-lime steak & egg breakfast burrito has 41 g of protein and takes 30 minutes 🌯 Seared flank steak, soft scrambled eggs, crispy air-fried potatoes, avocado and our salsa verde yogurt.\n\nINGREDIENTS (serves 2)\n• 8 oz (225 g) flank steak\n• 3 large eggs\n• 2 large (10-inch) whole-wheat tortillas\n• 6 oz (170 g) baby potatoes, cubed small\n• 2 tsp olive oil\n• 1 lime (juice)\n• 1 tsp chili powder + ½ tsp ground cumin\n• ¼ cup (60 g) Greek yogurt\n• 2 tbsp salsa verde\n• ½ avocado, sliced\n• Small handful cilantro\n• Salt + pepper\n\nHOW TO\n1. Rub the steak with half the lime juice, the chili powder, cumin, salt and pepper.\n2. Toss the potatoes with 1 tsp oil, salt and pepper. Air fry at 400°F (200°C) for 15 min, shaking halfway.\n3. Sear the steak in a hot skillet with 1 tsp oil, 3–4 min per side for medium. Rest 5 min, then slice thin against the grain.\n4. Lower the heat and scramble the eggs in the same pan with a pinch of salt, 2 min, until just set.\n5. Stir the yogurt with the salsa verde and the rest of the lime juice.\n6. Fill each warm tortilla with eggs, potatoes, steak, avocado and cilantro, drizzle with the sauce, roll it up tight and cut in half.\n\nPer serving: 620 kcal · 41 g protein · 54 g carbs · 27 g fat\n\nSave it for your next weekend breakfast 📌 Share it with someone who'd love it, and follow Fit Fork for a new high-protein recipe every day.",
+  "hashtags": [
+   "#highprotein",
+   "#breakfastburrito",
+   "#steakandeggs",
+   "#healthybreakfast",
+   "#mealprep",
+   "#airfryerrecipes",
+   "#proteinbreakfast",
+   "#fitfood"
+  ]
+ },
+ "copy_es": {
+  "youtube_title": "Burrito de desayuno con bistec y huevo: 41 g de proteína 🌯 #shorts",
+  "youtube_description": "Burrito de desayuno con bistec al chile y limón, huevo revuelto, papitas en freidora de aire y aguacate, con nuestro yogur de salsa verde. 41 g de proteína por burrito, listo en 30 minutos.\n\nINGREDIENTES (2 porciones)\n• 225 g de falda de res (flank steak)\n• 3 huevos grandes\n• 2 tortillas grandes (25 cm) de harina integral\n• 170 g de papitas cambray en cubitos\n• 2 cdtas de aceite de oliva\n• 1 limón (el jugo)\n• 1 cdta de chile en polvo + ½ cdta de comino molido\n• ¼ taza (60 g) de yogur griego\n• 2 cdas de salsa verde\n• ½ aguacate en rebanadas\n• Un puñito de cilantro\n• Sal y pimienta\n\nPREPARACIÓN\n1. Unta la carne con la mitad del jugo de limón, el chile en polvo, el comino, sal y pimienta.\n2. Mezcla las papitas con 1 cdta de aceite, sal y pimienta. Cocínalas en la freidora de aire a 200 °C (400 °F) 15 min, agitando a la mitad.\n3. Sella la carne en un sartén bien caliente con 1 cdta de aceite, 3–4 min por lado para término medio. Déjala reposar 5 min y córtala en tiras finas contra la fibra.\n4. Baja el fuego y revuelve los huevos en el mismo sartén con una pizca de sal, 2 min, hasta que apenas cuajen.\n5. Mezcla el yogur con la salsa verde y el resto del jugo de limón.\n6. Rellena cada tortilla caliente con huevo, papitas, carne, aguacate y cilantro, báñala con la salsa, enróllala bien y córtala a la mitad.\n\nPor porción: 620 kcal · 41 g de proteína · 54 g de carbohidratos · 27 g de grasa\n\nGuárdala para tu próximo desayuno de fin de semana 📌 Compártela con alguien a quien le encantaría y sigue a Tenedor Fit para una receta alta en proteína cada día.\n\n#altoenproteina #recetasfit #desayunosaludable #burrito #shorts",
+  "instagram_caption": "Bistec con huevo, pero en burrito 🌯 41 g de proteína en un desayuno: carne al chile y limón, huevo suave, papitas crujientes, aguacate y nuestro yogur de salsa verde.\n\nINGREDIENTES (2 porciones)\n• 225 g de falda de res (flank steak)\n• 3 huevos grandes\n• 2 tortillas grandes (25 cm) de harina integral\n• 170 g de papitas cambray en cubitos\n• 2 cdtas de aceite de oliva\n• 1 limón (el jugo)\n• 1 cdta de chile en polvo + ½ cdta de comino molido\n• ¼ taza (60 g) de yogur griego\n• 2 cdas de salsa verde\n• ½ aguacate en rebanadas\n• Un puñito de cilantro\n• Sal y pimienta\n\nPREPARACIÓN\n1. Unta la carne con la mitad del jugo de limón, el chile en polvo, el comino, sal y pimienta.\n2. Mezcla las papitas con 1 cdta de aceite, sal y pimienta. Cocínalas en la freidora de aire a 200 °C (400 °F) 15 min, agitando a la mitad.\n3. Sella la carne en un sartén bien caliente con 1 cdta de aceite, 3–4 min por lado para término medio. Déjala reposar 5 min y córtala en tiras finas contra la fibra.\n4. Baja el fuego y revuelve los huevos en el mismo sartén con una pizca de sal, 2 min, hasta que apenas cuajen.\n5. Mezcla el yogur con la salsa verde y el resto del jugo de limón.\n6. Rellena cada tortilla caliente con huevo, papitas, carne, aguacate y cilantro, báñala con la salsa, enróllala bien y córtala a la mitad.\n\nPor porción: 620 kcal · 41 g de proteína · 54 g de carbohidratos · 27 g de grasa\n\nGuárdala para tu próximo desayuno de fin de semana 📌 Compártela con alguien a quien le encantaría y sigue a Tenedor Fit para una receta alta en proteína cada día.\n\n#altoenproteina #recetasfit #desayunosaludable #burrito #carneasada #huevos #freidoradeaire #mealprep",
+  "tiktok_caption": "Burrito de desayuno con bistec y huevo, 41 g de proteína 🌯 Guárdala #altoenproteina #recetasfit #desayunosaludable #burrito",
+  "facebook_caption": "Este burrito de desayuno con bistec al limón y huevo tiene 41 g de proteína y se hace en 30 minutos 🌯 Carne sellada, huevo revuelto, papitas crujientes en freidora de aire, aguacate y nuestro yogur de salsa verde.\n\nINGREDIENTES (2 porciones)\n• 225 g de falda de res (flank steak)\n• 3 huevos grandes\n• 2 tortillas grandes (25 cm) de harina integral\n• 170 g de papitas cambray en cubitos\n• 2 cdtas de aceite de oliva\n• 1 limón (el jugo)\n• 1 cdta de chile en polvo + ½ cdta de comino molido\n• ¼ taza (60 g) de yogur griego\n• 2 cdas de salsa verde\n• ½ aguacate en rebanadas\n• Un puñito de cilantro\n• Sal y pimienta\n\nPREPARACIÓN\n1. Unta la carne con la mitad del jugo de limón, el chile en polvo, el comino, sal y pimienta.\n2. Mezcla las papitas con 1 cdta de aceite, sal y pimienta. Cocínalas en la freidora de aire a 200 °C (400 °F) 15 min, agitando a la mitad.\n3. Sella la carne en un sartén bien caliente con 1 cdta de aceite, 3–4 min por lado para término medio. Déjala reposar 5 min y córtala en tiras finas contra la fibra.\n4. Baja el fuego y revuelve los huevos en el mismo sartén con una pizca de sal, 2 min, hasta que apenas cuajen.\n5. Mezcla el yogur con la salsa verde y el resto del jugo de limón.\n6. Rellena cada tortilla caliente con huevo, papitas, carne, aguacate y cilantro, báñala con la salsa, enróllala bien y córtala a la mitad.\n\nPor porción: 620 kcal · 41 g de proteína · 54 g de carbohidratos · 27 g de grasa\n\nGuárdala para tu próximo desayuno de fin de semana 📌 Compártela con alguien a quien le encantaría y sigue a Tenedor Fit para una receta alta en proteína cada día.",
+  "hashtags": [
+   "#altoenproteina",
+   "#recetasfit",
+   "#desayunosaludable",
+   "#burrito",
+   "#carneasada",
+   "#huevos",
+   "#freidoradeaire",
+   "#mealprep"
+  ]
+ },
+ "adaptations": [
+  "Our own name",
+  "Lean flank steak with our chili-lime rub, seared in one pan with the eggs",
+  "Air-fried potatoes",
+  "Whole-wheat tortillas",
+  "Our salsa verde Greek yogurt sauce instead of cheese",
+  "12 ingredients, 30 minutes",
+  "Scaled to 2 servings with US and metric units",
+  "Macros recalculated per serving"
+ ]
+}

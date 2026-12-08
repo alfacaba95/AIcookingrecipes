@@ -41,10 +41,14 @@ def make_media(plan: VideoPlan, d: Path) -> dict:
         base = prev = generate_image((plan.bowl_prompt or "An empty wide shallow cream stoneware bowl.") + NO_EXTRA,
                                      img / "build00.jpg")
         for i, b in enumerate(plan.build, start=1):
-            raw = generate_image(
+            prompt = (  # a finish stage turns the filling into the dish, e.g. rolls the burrito
+                "Edit of the reference photo. Keep the plate, its position, the angle, the lighting, the countertop "
+                f"and the utensils exactly the same. Now the dish on the plate looks like this: {b.add}. "
+                "Same ingredients as before, nothing new." if b.finish else
                 "Edit of the reference photo. Keep everything exactly the same: the bowl, its position, the angle, "
                 "the lighting, the countertop, the utensils, and every food already in the bowl, unchanged and in place. "
-                f"Add only this: {b.add}. Nothing else changes.", img / f"build{i:02d}_raw.jpg", [prev])
+                f"Add only this: {b.add}. Nothing else changes.")
+            raw = generate_image(prompt, img / f"build{i:02d}_raw.jpg", [prev])
             out = img / f"build{i:02d}.jpg"
             prev = media[f"build{i}"] = out if out.exists() else keep_background(base, raw, out)
         media["build0"] = img / "build00.jpg"
