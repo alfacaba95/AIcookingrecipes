@@ -96,6 +96,8 @@ Recalculate the macros per serving after the changes (count the cooking oil). An
 ## Posting
 - The thumbnail (cover) on every platform is always the hook: the finished dish with the dish name and protein
   badge, plus a "Save this" / "Guárdala" button (`output/<slug>/cover_<lang>.jpg`). Never let a platform pick a frame.
+- YouTube: until the channels are phone-verified, send no cover at all (not in the attachment either), or Postiz
+  marks the post ERROR even though the video uploaded. Set the cover by hand in YouTube Studio.
 - AI label on Instagram and YouTube. Facebook has no AI label for videos posted through Postiz: set it by hand.
 
 ## Feedback log

@@ -41,7 +41,10 @@ def main() -> None:
             if f"{SHORT[plat]}-{lang}" in a.skip:
                 continue
             out.append({"integrationId": CHANNELS[lang][plat], "isPremium": False, "date": now, "shortLink": False,
-                        "type": "now", "settings": settings, "postsAndComments": [{"attachments": [media], "content": h(text)}]})
+                        "type": "now", "settings": settings,
+                        # YouTube errors on any custom thumbnail until the channel is phone-verified: only send one with an id
+                        "postsAndComments": [{"attachments": [media if plat != "youtube" or cover_id else {"path": video}],
+                                              "content": h(text)}]})
     print(json.dumps(out, ensure_ascii=False))
 
 
