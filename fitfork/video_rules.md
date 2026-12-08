@@ -49,6 +49,8 @@ Target 50 to 60 seconds.
 ## Realism
 - Photos look like real phone photos of home cooking: slightly imperfect, natural drips, real browning,
   true colors, not over-saturated, no studio styling. 2K images (Nano Banana Pro).
+- The finished-dish clip (hook and recap) only shows gentle life: steam, a slow drizzle of the sauce. Never break
+  an egg yolk, cut into the food or take a bite: it looks messy.
 - Cost: Veo (1080p) only for the cooking clips; Seedance (cheaper) for mixes and the finished dish in the hook and
   recap; every other shot is a photo with a slow zoom (no animated stills). Mix clips end on the forced end frame.
   Add sound only to sizzling (pan, grill); about $1.50 to $2 per video.
@@ -118,3 +120,4 @@ Recalculate the macros per serving after the changes (count the cooking oil). An
 - 2026-12-07: The thumbnail must always be the hook (dish name + protein on the finished dish); the chicken bowl
   got a plating frame. The thumbnail also shows "Save this". End card now asks to like, save, share and follow, to grow toward monetization.
 - 2026-12-07: Cut cost: Veo only for cooking, Seedance for mixes and the hero, photos for everything else.
+- 2026-12-08: Breaking the egg yolk in the hook looked ugly: the finished-dish clip never breaks, cuts or bites the food.
