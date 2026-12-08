@@ -1,0 +1,183 @@
+{
+ "title_en": "Chorizo & Egg Breakfast Bowl (34 g Protein)",
+ "title_es": "Bowl de desayuno con chorizo y huevo (34 g de proteína)",
+ "hook_en": "Chorizo & Egg Breakfast Bowl",
+ "hook_es": "Bowl de desayuno con chorizo y huevo",
+ "time_en": "25 min",
+ "time_es": "25 min",
+ "servings_en": "Serves 2",
+ "servings_es": "2 porciones",
+ "macros": {
+  "calories": 515,
+  "protein_g": 34,
+  "carbs_g": 37,
+  "fat_g": 26
+ },
+ "ingredients_en": [
+  "8 oz (225 g) turkey chorizo",
+  "2 large eggs",
+  "10 oz (300 g) baby potatoes",
+  "2 tsp olive oil",
+  "2 Roma tomatoes",
+  "¼ red onion",
+  "Small handful cilantro",
+  "1 lime",
+  "½ avocado",
+  "¼ cup (60 g) Greek yogurt",
+  "1 tsp chipotle adobo sauce",
+  "Salt + pepper"
+ ],
+ "ingredients_es": [
+  "225 g de chorizo de pavo",
+  "2 huevos grandes",
+  "300 g de papitas cambray",
+  "2 cdtas de aceite de oliva",
+  "2 jitomates (tomates) roma",
+  "¼ de cebolla morada",
+  "Un puñito de cilantro",
+  "1 limón",
+  "½ aguacate",
+  "¼ taza (60 g) de yogur griego",
+  "1 cdta de salsa de chipotle adobado",
+  "Sal y pimienta"
+ ],
+ "hero_prompt": "A wide shallow cream stoneware bowl, seen from directly above: golden crispy cubed baby potatoes, a heap of browned crumbled chorizo, fresh pico de gallo (diced tomato, red onion, cilantro), fanned avocado slices, one sunny-side-up fried egg with a glossy runny yolk on top, a zigzag drizzle of smooth pale orange chipotle yogurt and a few cilantro leaves.",
+ "bowl_prompt": "An empty wide shallow cream stoneware bowl in the center, vintage wooden fork and spoon to the upper right. Nothing in the bowl.",
+ "flatlay_prompt": "Ingredient flat-lay seen from directly above, neatly arranged: raw turkey chorizo on a small plate, two brown eggs, baby potatoes, a small cruet of olive oil, two Roma tomatoes, a quarter red onion, a small bunch of cilantro, one lime, half an avocado, a small bowl of thick Greek yogurt, a small bowl of dark red chipotle adobo sauce, salt and a pepper mill.",
+ "shots": [
+  {
+   "kind": "still",
+   "image_prompt": "A vintage wooden cutting board: on the left a few whole baby potatoes, on the right a pile of neat raw cubed baby potatoes. No knife. No plates or bowls anywhere on the table.",
+   "seconds": 2,
+   "overlay_en": "10 oz baby potatoes, cubed",
+   "overlay_es": "300 g de papitas en cubos"
+  },
+  {
+   "kind": "cook",
+   "image_prompt": "Raw cubed baby potatoes glossy with olive oil and specks of black pepper in a single layer in a black air fryer basket, on the wooden table.",
+   "image_into_prompt": "Close-up, framed tightly on a black air fryer on a rustic wooden counter, its basket pulled out and filled with a single layer of raw oiled cubed baby potatoes. Only the air fryer and the basket in the frame. No people in the frame.",
+   "image_after_prompt": "The same air fryer basket, now full of golden, crispy, crackly-edged cubed baby potatoes with a little steam. Nothing else changes.",
+   "motion_prompt": "A hand slides the basket of raw potatoes into the air fryer and it clicks shut. No food is added; only the hand and forearm are visible.",
+   "seconds": 3,
+   "overlay_en": "Air fry 400°F (200°C), 15 min",
+   "overlay_es": "Freidora de aire 200 °C, 15 min"
+  },
+  {
+   "kind": "cook",
+   "image_prompt": "Raw crumbled turkey chorizo, deep red, in a black nonstick skillet, on the wooden table.",
+   "image_into_prompt": "Close-up, framed tightly from above on a black nonstick skillet centered on a vintage stovetop: deep red crumbled chorizo browning and sizzling in the pan. Only the chorizo in the pan. No people in the frame.",
+   "image_after_prompt": "The same skillet, now full of browned, slightly crispy crumbled chorizo. No plates or bowls anywhere on the table; nothing else changes.",
+   "motion_prompt": "The chorizo sizzles loudly and releases red oil; a hand with a wooden spatula breaks it up and stirs it as it browns. No other food is added; only the hand and forearm are visible.",
+   "seconds": 3.5,
+   "overlay_en": "Chorizo, 6–8 min",
+   "overlay_es": "Chorizo, 6–8 min",
+   "sound": true
+  },
+  {
+   "kind": "cook",
+   "image_prompt": "Two brown eggs next to an empty black nonstick skillet with a thin film of olive oil, on the wooden table.",
+   "image_into_prompt": "Close-up, framed tightly from above on the black nonstick skillet centered on a vintage stovetop: two eggs frying in a thin film of oil, the whites still clear and bubbling at the edges, two whole round yolks. Exactly two eggs. No people in the frame.",
+   "image_after_prompt": "The same skillet with exactly two sunny-side-up fried eggs, whites fully set with lightly crisp golden edges, yolks round, glossy and runny. No plates or bowls anywhere on the table; nothing else changes.",
+   "motion_prompt": "The two eggs fry gently: the whites turn from clear to opaque white and the edges bubble and crisp. The yolks stay whole. No eggs are added or removed; no hands in the frame.",
+   "seconds": 3,
+   "overlay_en": "Fry eggs, covered, 3 min",
+   "overlay_es": "Huevos tapados, 3 min"
+  },
+  {
+   "kind": "clip",
+   "image_prompt": "A small cream stoneware bowl of thick white Greek yogurt with a spoonful of dark red chipotle adobo sauce on top, not yet mixed, a small vintage spoon resting in it.",
+   "motion_prompt": "A hand stirs the yogurt and chipotle sauce with the spoon until it becomes a smooth, creamy, pale orange sauce, fully blended.",
+   "end_prompt": "the yogurt and chipotle sauce are completely mixed into one smooth, creamy, evenly pale orange sauce with no white or red streaks left",
+   "seconds": 3,
+   "overlay_en": "Yogurt + chipotle adobo",
+   "overlay_es": "Yogur + chipotle adobado"
+  },
+  {
+   "kind": "still",
+   "image_prompt": "A vintage wooden cutting board: on the left a whole Roma tomato, a quarter red onion, a small bunch of cilantro and half a lime; on the right a small cream stoneware bowl of fresh pico de gallo (diced tomato, red onion and chopped cilantro). No knife.",
+   "seconds": 2.5,
+   "overlay_en": "Quick pico de gallo",
+   "overlay_es": "Pico de gallo rápido"
+  },
+  {
+   "kind": "still",
+   "image_prompt": "A vintage wooden cutting board: on the left half an avocado with the pit, on the right neat fanned avocado slices. No knife. No bowls or plates anywhere on the table.",
+   "seconds": 2,
+   "overlay_en": "½ avocado, sliced",
+   "overlay_es": "½ aguacate en rebanadas"
+  }
+ ],
+ "build": [
+  {
+   "add": "the base: golden crispy cubed baby potatoes covering the bottom half of the bowl",
+   "overlay_en": "Crispy potatoes",
+   "overlay_es": "Papitas crujientes"
+  },
+  {
+   "add": "a heap of browned crumbled chorizo in the upper half of the bowl",
+   "overlay_en": "Chorizo",
+   "overlay_es": "Chorizo"
+  },
+  {
+   "add": "the toppings: a heap of fresh pico de gallo and fanned avocado slices beside the chorizo",
+   "overlay_en": "Pico + avocado",
+   "overlay_es": "Pico + aguacate"
+  },
+  {
+   "add": "one sunny-side-up fried egg with a glossy runny yolk placed on top in the center",
+   "overlay_en": "Fried egg",
+   "overlay_es": "Huevo estrellado"
+  },
+  {
+   "add": "a zigzag drizzle of smooth pale orange chipotle yogurt over the bowl and a few cilantro leaves",
+   "overlay_en": "Chipotle yogurt",
+   "overlay_es": "Yogur de chipotle"
+  }
+ ],
+ "copy_en": {
+  "youtube_title": "34g Protein Chorizo & Egg Breakfast Bowl in 25 Minutes 🍳 #shorts",
+  "youtube_description": "Chorizo & egg breakfast bowl: air-fried crispy potatoes, turkey chorizo, fresh pico, avocado and a runny egg with our chipotle yogurt. 34 g of protein per serving, ready in 25 minutes.\n\nINGREDIENTS (serves 2)\n• 8 oz (225 g) turkey chorizo, casings removed\n• 2 large eggs\n• 10 oz (300 g) baby potatoes, cubed\n• 2 tsp olive oil\n• 2 Roma tomatoes, diced\n• ¼ red onion, finely diced\n• Small handful cilantro, chopped\n• 1 lime (juice)\n• ½ avocado, sliced\n• ¼ cup (60 g) Greek yogurt\n• 1 tsp adobo sauce from canned chipotles\n• Salt + pepper\n\nHOW TO\n1. Toss the potatoes with 1 tsp oil, salt and pepper. Air fry at 400°F (200°C) for 15 min, shaking halfway, until crisp.\n2. Cook the chorizo in a nonstick skillet over medium heat for 6–8 min, breaking it up, until browned and cooked through. Set aside.\n3. Add 1 tsp oil to the same pan and fry the eggs, covered, for 3 min, until the whites are set and the yolks still runny.\n4. Mix the tomatoes, onion, cilantro, lime juice and a pinch of salt for a quick pico. Stir the yogurt with the adobo sauce until smooth.\n5. Split the potatoes between 2 bowls. Add the chorizo, pico and avocado, top each with an egg and drizzle with the chipotle yogurt.\n\nPer serving: 515 kcal · 34 g protein · 37 g carbs · 26 g fat\n\nSave it for the weekend 📌 Share it with someone who needs a better breakfast, and follow Fit Fork for a new high-protein recipe every day.\n\n#highprotein #breakfastbowl #chorizo #healthybreakfast #shorts",
+  "instagram_caption": "34 g of protein before 9 am 🍳 Crispy potatoes, turkey chorizo, pico, avocado, a runny egg and our chipotle yogurt. Ready in 25 minutes.\n\nINGREDIENTS (serves 2)\n• 8 oz (225 g) turkey chorizo, casings removed\n• 2 large eggs\n• 10 oz (300 g) baby potatoes, cubed\n• 2 tsp olive oil\n• 2 Roma tomatoes, diced\n• ¼ red onion, finely diced\n• Small handful cilantro, chopped\n• 1 lime (juice)\n• ½ avocado, sliced\n• ¼ cup (60 g) Greek yogurt\n• 1 tsp adobo sauce from canned chipotles\n• Salt + pepper\n\nHOW TO\n1. Toss the potatoes with 1 tsp oil, salt and pepper. Air fry at 400°F (200°C) for 15 min, shaking halfway, until crisp.\n2. Cook the chorizo in a nonstick skillet over medium heat for 6–8 min, breaking it up, until browned and cooked through. Set aside.\n3. Add 1 tsp oil to the same pan and fry the eggs, covered, for 3 min, until the whites are set and the yolks still runny.\n4. Mix the tomatoes, onion, cilantro, lime juice and a pinch of salt for a quick pico. Stir the yogurt with the adobo sauce until smooth.\n5. Split the potatoes between 2 bowls. Add the chorizo, pico and avocado, top each with an egg and drizzle with the chipotle yogurt.\n\nPer serving: 515 kcal · 34 g protein · 37 g carbs · 26 g fat\n\nSave it for the weekend 📌 Share it with someone who needs a better breakfast, and follow Fit Fork for a new high-protein recipe every day.\n\n#highprotein #breakfastbowl #chorizo #healthybreakfast #mealprep #airfryerrecipes #proteinbreakfast #fitfood",
+  "tiktok_caption": "34 g protein chorizo & egg breakfast bowl in 25 minutes 🍳 Save it #highprotein #breakfastbowl #chorizo #healthybreakfast",
+  "facebook_caption": "This chorizo & egg breakfast bowl has 34 g of protein per serving and takes 25 minutes 🍳 Crispy air-fried potatoes, turkey chorizo, pico de gallo, avocado, a runny egg and our chipotle yogurt.\n\nINGREDIENTS (serves 2)\n• 8 oz (225 g) turkey chorizo, casings removed\n• 2 large eggs\n• 10 oz (300 g) baby potatoes, cubed\n• 2 tsp olive oil\n• 2 Roma tomatoes, diced\n• ¼ red onion, finely diced\n• Small handful cilantro, chopped\n• 1 lime (juice)\n• ½ avocado, sliced\n• ¼ cup (60 g) Greek yogurt\n• 1 tsp adobo sauce from canned chipotles\n• Salt + pepper\n\nHOW TO\n1. Toss the potatoes with 1 tsp oil, salt and pepper. Air fry at 400°F (200°C) for 15 min, shaking halfway, until crisp.\n2. Cook the chorizo in a nonstick skillet over medium heat for 6–8 min, breaking it up, until browned and cooked through. Set aside.\n3. Add 1 tsp oil to the same pan and fry the eggs, covered, for 3 min, until the whites are set and the yolks still runny.\n4. Mix the tomatoes, onion, cilantro, lime juice and a pinch of salt for a quick pico. Stir the yogurt with the adobo sauce until smooth.\n5. Split the potatoes between 2 bowls. Add the chorizo, pico and avocado, top each with an egg and drizzle with the chipotle yogurt.\n\nPer serving: 515 kcal · 34 g protein · 37 g carbs · 26 g fat\n\nSave it for the weekend 📌 Share it with someone who needs a better breakfast, and follow Fit Fork for a new high-protein recipe every day.",
+  "hashtags": [
+   "#highprotein",
+   "#breakfastbowl",
+   "#chorizo",
+   "#healthybreakfast",
+   "#mealprep",
+   "#airfryerrecipes",
+   "#proteinbreakfast",
+   "#fitfood"
+  ]
+ },
+ "copy_es": {
+  "youtube_title": "Bowl de desayuno con chorizo y huevo: 34 g de proteína en 25 min 🍳 #shorts",
+  "youtube_description": "Bowl de desayuno con chorizo y huevo: papitas crujientes en freidora de aire, chorizo de pavo, pico de gallo, aguacate y un huevo con la yema líquida, con nuestro yogur de chipotle. 34 g de proteína por porción, listo en 25 minutos.\n\nINGREDIENTES (2 porciones)\n• 225 g de chorizo de pavo, sin tripa\n• 2 huevos grandes\n• 300 g de papitas cambray en cubos\n• 2 cdtas de aceite de oliva\n• 2 jitomates (tomates) roma picados\n• ¼ de cebolla morada picada fina\n• Un puñito de cilantro picado\n• 1 limón (el jugo)\n• ½ aguacate en rebanadas\n• ¼ taza (60 g) de yogur griego\n• 1 cdta de salsa de chipotles adobados\n• Sal y pimienta\n\nPREPARACIÓN\n1. Mezcla las papitas con 1 cdta de aceite, sal y pimienta. Cocínalas en la freidora de aire a 200 °C (400 °F) 15 min, agitando a la mitad, hasta que estén crujientes.\n2. Cocina el chorizo en un sartén antiadherente a fuego medio 6–8 min, desmenuzándolo, hasta que esté dorado y bien cocido. Resérvalo.\n3. Pon 1 cdta de aceite en el mismo sartén y fríe los huevos tapados 3 min, hasta que la clara esté cocida y la yema siga líquida.\n4. Mezcla el jitomate, la cebolla, el cilantro, el jugo de limón y una pizca de sal para un pico de gallo rápido. Mezcla el yogur con la salsa de chipotle hasta que quede liso.\n5. Reparte las papitas en 2 bowls. Agrega el chorizo, el pico y el aguacate, corona cada uno con un huevo y báñalo con el yogur de chipotle.\n\nPor porción: 515 kcal · 34 g de proteína · 37 g de carbohidratos · 26 g de grasa\n\nGuárdala para el fin de semana 📌 Compártela con alguien que necesite un mejor desayuno y sigue a Tenedor Fit para una receta alta en proteína cada día.\n\n#altoenproteina #recetasfit #desayunosaludable #chorizo #shorts",
+  "instagram_caption": "34 g de proteína antes de las 9 am 🍳 Papitas crujientes, chorizo de pavo, pico de gallo, aguacate, un huevo con la yema líquida y nuestro yogur de chipotle. Listo en 25 minutos.\n\nINGREDIENTES (2 porciones)\n• 225 g de chorizo de pavo, sin tripa\n• 2 huevos grandes\n• 300 g de papitas cambray en cubos\n• 2 cdtas de aceite de oliva\n• 2 jitomates (tomates) roma picados\n• ¼ de cebolla morada picada fina\n• Un puñito de cilantro picado\n• 1 limón (el jugo)\n• ½ aguacate en rebanadas\n• ¼ taza (60 g) de yogur griego\n• 1 cdta de salsa de chipotles adobados\n• Sal y pimienta\n\nPREPARACIÓN\n1. Mezcla las papitas con 1 cdta de aceite, sal y pimienta. Cocínalas en la freidora de aire a 200 °C (400 °F) 15 min, agitando a la mitad, hasta que estén crujientes.\n2. Cocina el chorizo en un sartén antiadherente a fuego medio 6–8 min, desmenuzándolo, hasta que esté dorado y bien cocido. Resérvalo.\n3. Pon 1 cdta de aceite en el mismo sartén y fríe los huevos tapados 3 min, hasta que la clara esté cocida y la yema siga líquida.\n4. Mezcla el jitomate, la cebolla, el cilantro, el jugo de limón y una pizca de sal para un pico de gallo rápido. Mezcla el yogur con la salsa de chipotle hasta que quede liso.\n5. Reparte las papitas en 2 bowls. Agrega el chorizo, el pico y el aguacate, corona cada uno con un huevo y báñalo con el yogur de chipotle.\n\nPor porción: 515 kcal · 34 g de proteína · 37 g de carbohidratos · 26 g de grasa\n\nGuárdala para el fin de semana 📌 Compártela con alguien que necesite un mejor desayuno y sigue a Tenedor Fit para una receta alta en proteína cada día.\n\n#altoenproteina #recetasfit #desayunosaludable #chorizo #huevos #mealprep #freidoradeaire #bowl",
+  "tiktok_caption": "Bowl de desayuno con chorizo y huevo, 34 g de proteína en 25 minutos 🍳 Guárdala #altoenproteina #recetasfit #desayunosaludable #chorizo",
+  "facebook_caption": "Este bowl de desayuno con chorizo y huevo tiene 34 g de proteína por porción y se hace en 25 minutos 🍳 Papitas crujientes, chorizo de pavo, pico de gallo, aguacate, huevo estrellado y nuestro yogur de chipotle.\n\nINGREDIENTES (2 porciones)\n• 225 g de chorizo de pavo, sin tripa\n• 2 huevos grandes\n• 300 g de papitas cambray en cubos\n• 2 cdtas de aceite de oliva\n• 2 jitomates (tomates) roma picados\n• ¼ de cebolla morada picada fina\n• Un puñito de cilantro picado\n• 1 limón (el jugo)\n• ½ aguacate en rebanadas\n• ¼ taza (60 g) de yogur griego\n• 1 cdta de salsa de chipotles adobados\n• Sal y pimienta\n\nPREPARACIÓN\n1. Mezcla las papitas con 1 cdta de aceite, sal y pimienta. Cocínalas en la freidora de aire a 200 °C (400 °F) 15 min, agitando a la mitad, hasta que estén crujientes.\n2. Cocina el chorizo en un sartén antiadherente a fuego medio 6–8 min, desmenuzándolo, hasta que esté dorado y bien cocido. Resérvalo.\n3. Pon 1 cdta de aceite en el mismo sartén y fríe los huevos tapados 3 min, hasta que la clara esté cocida y la yema siga líquida.\n4. Mezcla el jitomate, la cebolla, el cilantro, el jugo de limón y una pizca de sal para un pico de gallo rápido. Mezcla el yogur con la salsa de chipotle hasta que quede liso.\n5. Reparte las papitas en 2 bowls. Agrega el chorizo, el pico y el aguacate, corona cada uno con un huevo y báñalo con el yogur de chipotle.\n\nPor porción: 515 kcal · 34 g de proteína · 37 g de carbohidratos · 26 g de grasa\n\nGuárdala para el fin de semana 📌 Compártela con alguien que necesite un mejor desayuno y sigue a Tenedor Fit para una receta alta en proteína cada día.",
+  "hashtags": [
+   "#altoenproteina",
+   "#recetasfit",
+   "#desayunosaludable",
+   "#chorizo",
+   "#huevos",
+   "#mealprep",
+   "#freidoradeaire",
+   "#bowl"
+  ]
+ },
+ "hero_motion_prompt": "A fork gently breaks the egg yolk and the golden yolk slowly runs over the chorizo and potatoes. Nothing else changes; only the fork and a hand enter the frame.",
+ "meal": "breakfast",
+ "adaptations": [
+  "Our own name",
+  "Turkey chorizo instead of 1 lb pork chorizo; one egg per serving",
+  "Air-fried baby potatoes instead of pan-fried frozen sweet potatoes",
+  "Pico simplified; black beans and Cotija dropped (12 ingredients)",
+  "Our chipotle Greek yogurt sauce",
+  "½ avocado instead of 4 avocados",
+  "Scaled to 2 servings with US and metric units",
+  "Macros recalculated per serving"
+ ]
+}
