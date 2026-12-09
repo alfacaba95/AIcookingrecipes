@@ -50,14 +50,14 @@
   {
    "kind": "still",
    "image_prompt": "A vintage wooden cutting board: on the left a whole red bell pepper, a whole zucchini and half a red onion; on the right neat piles of chopped red bell pepper, chopped zucchini, red onion wedges and a handful of cherry tomatoes. No knife.",
-   "seconds": 2.5,
+   "seconds": 3,
    "overlay_en": "Pepper, zucchini, onion, tomatoes",
    "overlay_es": "Pimiento, calabacita, cebolla, jitomate"
   },
   {
    "kind": "clip",
    "image_prompt": "A dark metal sheet pan with raw chopped red bell pepper, chopped zucchini, cherry tomatoes and red onion wedges in a loose pile, olive oil, minced garlic and dried oregano just poured on top, not yet mixed.",
-   "motion_prompt": "A hand tosses the vegetables on the sheet pan until every piece is glossy with oil and flecked with oregano and garlic, then spreads them out.",
+   "motion_prompt": "A hand tosses only the vegetables already on the sheet pan until every piece is glossy with oil and flecked with oregano and garlic, then spreads them out. No food, herbs or green leaves are added; the hand holds nothing.",
    "end_prompt": "the chopped red bell pepper, chopped zucchini, cherry tomatoes and red onion wedges are spread out in one even layer on the sheet pan, every piece glossy with olive oil and flecked with oregano and garlic, no pile of seasoning left",
    "seconds": 4,
    "overlay_en": "Oil, garlic, oregano",
@@ -66,7 +66,7 @@
   {
    "kind": "still",
    "image_prompt": "Two raw chicken breasts on a small cream stoneware plate, rubbed with olive oil, dried oregano, black pepper and bright yellow lemon zest; a zested lemon beside the plate.",
-   "seconds": 2,
+   "seconds": 2.5,
    "overlay_en": "Lemon zest + oregano",
    "overlay_es": "Ralladura de limón + orégano"
   },
@@ -83,18 +83,25 @@
   {
    "kind": "still",
    "image_prompt": "A vintage wooden cutting board: on the left one whole golden roasted chicken breast flecked with oregano, on the right a neat fan of thick slices of the same chicken, juicy and white inside. No knife.",
-   "seconds": 2,
+   "seconds": 2.5,
    "overlay_en": "Rest 5 min, slice",
    "overlay_es": "Reposa 5 min, rebana"
   },
   {
    "kind": "clip",
-   "image_prompt": "A small cream stoneware bowl of thick white Greek yogurt with a squeeze of lemon juice pooled on top, not yet mixed, a small vintage spoon resting in it, half a lemon beside it.",
-   "motion_prompt": "A hand stirs the yogurt with the spoon until the lemon juice is fully mixed in and it is smooth and creamy.",
+   "image_prompt": "A small cream stoneware bowl of thick white Greek yogurt with a few drops of clear lemon juice on top, not yet mixed, a small vintage spoon resting in it, half a lemon beside it. The yogurt is pure white.",
+   "motion_prompt": "A hand stirs the white yogurt with the spoon until it is smooth and creamy. It stays pure white the whole time; nothing yellow appears.",
    "end_prompt": "the yogurt is completely smooth, creamy and evenly white, no pool of lemon juice left",
    "seconds": 3,
    "overlay_en": "Yogurt + lemon",
    "overlay_es": "Yogur + limón"
+  },
+  {
+   "kind": "still",
+   "image_prompt": "A vintage wooden cutting board: on the left a block of feta and a small pile of whole kalamata olives, on the right a small heap of crumbled feta. No knife.",
+   "seconds": 2.5,
+   "overlay_en": "Olives + feta, last 5 min",
+   "overlay_es": "Aceitunas + feta, últimos 5 min"
   }
  ],
  "build": [
