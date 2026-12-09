@@ -1,0 +1,171 @@
+{
+ "title_en": "Smoky Egg & Veggie Skillet (34 g Protein)",
+ "title_es": "Huevos con papas y verduras al pimentón (34 g de proteína)",
+ "hook_en": "Smoky Egg & Veggie Skillet",
+ "hook_es": "Huevos con verduras al pimentón",
+ "time_en": "30 min",
+ "time_es": "30 min",
+ "servings_en": "Serves 2",
+ "servings_es": "2 porciones",
+ "macros": {
+  "calories": 520,
+  "protein_g": 34,
+  "carbs_g": 56,
+  "fat_g": 17
+ },
+ "ingredients_en": [
+  "4 large eggs",
+  "9 oz (250 g) baby potatoes",
+  "1 zucchini",
+  "1 red bell pepper",
+  "3 green onions",
+  "1 can (15 oz) cannellini beans",
+  "1 tbsp olive oil",
+  "1 tsp smoked paprika",
+  "½ cup (140 g) Greek yogurt",
+  "1 small garlic clove",
+  "½ lemon",
+  "Salt + pepper"
+ ],
+ "ingredients_es": [
+  "4 huevos grandes",
+  "250 g de papitas cambray",
+  "1 calabacita (zucchini)",
+  "1 pimiento rojo (morrón)",
+  "3 cebollitas verdes",
+  "1 lata (425 g) de frijoles blancos",
+  "1 cda de aceite de oliva",
+  "1 cdta de pimentón ahumado",
+  "½ taza (140 g) de yogur griego",
+  "1 diente de ajo chico",
+  "½ limón",
+  "Sal y pimienta"
+ ],
+ "hero_prompt": "A wide shallow cream stoneware bowl, seen from directly above: golden halved baby potatoes, diced zucchini, diced red bell pepper and white cannellini beans, lightly charred and dusted with smoked paprika; two baked eggs on top with set whites and glossy runny yolks, two dollops of white garlic yogurt, sliced green onion tops and a pinch of paprika.",
+ "bowl_prompt": "An empty wide shallow cream stoneware bowl in the center, vintage wooden fork and spoon to the upper right. Nothing in the bowl.",
+ "flatlay_prompt": "Ingredient flat-lay seen from directly above, neatly arranged: four brown eggs, baby potatoes, one zucchini, one red bell pepper, three green onions, a small bowl of drained white cannellini beans, a small cruet of olive oil, a small dish of smoked paprika, a small bowl of thick Greek yogurt, one garlic clove, half a lemon, salt and a pepper mill.",
+ "hero_motion_prompt": "Gentle steam rises from the warm potatoes and vegetables; the egg yolks stay whole and glossy. No hands, no fork, nothing touches the food, nothing else changes.",
+ "meal": "breakfast",
+ "shots": [
+  {
+   "kind": "still",
+   "image_prompt": "A vintage wooden cutting board: on the left a few whole baby potatoes, on the right a pile of the same baby potatoes cut in half. No knife.",
+   "seconds": 2,
+   "overlay_en": "9 oz baby potatoes, halved",
+   "overlay_es": "250 g de papitas a la mitad"
+  },
+  {
+   "kind": "cook",
+   "image_prompt": "Halved baby potatoes, cut side down, glossy with olive oil, in a single layer in a large black cast-iron skillet, on the wooden table.",
+   "image_into_prompt": "Close-up, framed tightly from above on a large black cast-iron skillet centered on a vintage stovetop: halved baby potatoes cut side down sizzling in olive oil. Only the potatoes in the pan. No people in the frame.",
+   "image_after_prompt": "The same skillet with the same halved baby potatoes, now cut side up showing deep golden crispy faces. Nothing else changes.",
+   "motion_prompt": "The potatoes sizzle and bubble in the oil; a hand with a wooden spatula nudges them gently. They are never flipped or lifted; no food is added. Only the hand and forearm are visible.",
+   "seconds": 3,
+   "overlay_en": "Covered, 10 min",
+   "overlay_es": "Tapadas, 10 min",
+   "sound": true
+  },
+  {
+   "kind": "still",
+   "image_prompt": "A vintage wooden cutting board: on the left a whole zucchini, a whole red bell pepper and three green onions; on the right neat piles of diced zucchini, diced red bell pepper and sliced green onions. No knife.",
+   "seconds": 2.5,
+   "overlay_en": "Zucchini, pepper, green onion",
+   "overlay_es": "Calabacita, pimiento, cebollita"
+  },
+  {
+   "kind": "cook",
+   "image_prompt": "The black cast-iron skillet with the golden halved potatoes, diced zucchini, diced red bell pepper and sliced green onion whites, dusted with smoked paprika, on the wooden table.",
+   "image_into_prompt": "Close-up, framed tightly from above on the black cast-iron skillet centered on a vintage stovetop: golden halved potatoes, diced zucchini, red bell pepper and green onion dusted with smoked paprika, sizzling. Nothing else in the pan. No people in the frame.",
+   "image_after_prompt": "The same skillet, the vegetables now soft and lightly charred, with white cannellini beans stirred through. Nothing else changes.",
+   "motion_prompt": "The vegetables sizzle; a hand with a wooden spoon stirs them slowly so the paprika coats everything. No food is added; only the hand and forearm are visible.",
+   "seconds": 3,
+   "overlay_en": "Smoked paprika, 6 min",
+   "overlay_es": "Pimentón ahumado, 6 min",
+   "sound": true
+  },
+  {
+   "kind": "cook",
+   "image_prompt": "The black cast-iron skillet full of golden halved baby potatoes, diced zucchini, diced red bell pepper and white cannellini beans, lightly charred and dusted with smoked paprika, with four small wells, and four raw eggs cracked into the wells, whites still clear, yolks whole. Exactly four eggs.",
+   "image_into_prompt": "Close-up, framed tightly from above on the black cast-iron skillet centered on a vintage stovetop: golden halved baby potatoes, diced zucchini, diced red bell pepper and white cannellini beans, lightly charred and dusted with smoked paprika, with four raw eggs cracked into wells, the whites still clear, four whole yolks. Exactly four eggs. No people in the frame.",
+   "image_after_prompt": "The same skillet with exactly four eggs, whites now fully set and white, yolks round, glossy and runny. Nothing else changes.",
+   "motion_prompt": "The four eggs cook gently: the whites turn from clear to opaque white. The yolks stay whole. No eggs are added or removed; no hands in the frame.",
+   "seconds": 3,
+   "overlay_en": "Add eggs, covered 5–6 min",
+   "overlay_es": "Huevos, tapados 5–6 min"
+  },
+  {
+   "kind": "clip",
+   "image_prompt": "A small cream stoneware bowl of thick white Greek yogurt with a little grated garlic and a squeeze of lemon juice on top, not yet mixed, a small vintage spoon resting in it, half a lemon beside it.",
+   "motion_prompt": "A hand stirs the yogurt with the spoon until the garlic and lemon are fully mixed in and it is smooth and creamy.",
+   "end_prompt": "the yogurt is completely smooth and creamy, evenly white with tiny flecks of garlic spread through, no pile of garlic or pool of juice left",
+   "seconds": 3,
+   "overlay_en": "Yogurt, garlic, lemon",
+   "overlay_es": "Yogur, ajo, limón"
+  }
+ ],
+ "build": [
+  {
+   "add": "the base: golden halved baby potatoes, diced zucchini, diced red bell pepper and white cannellini beans, lightly charred and dusted with smoked paprika, filling the bowl",
+   "overlay_en": "Smoky potato & veg",
+   "overlay_es": "Papas y verduras"
+  },
+  {
+   "add": "two baked eggs with set whites and glossy runny yolks on top of the hash, side by side; the hash stays visible around them",
+   "overlay_en": "2 eggs each",
+   "overlay_es": "2 huevos por porción"
+  },
+  {
+   "add": "two dollops of smooth white garlic yogurt next to the eggs, not covering the yolks",
+   "overlay_en": "Garlic yogurt",
+   "overlay_es": "Yogur de ajo"
+  },
+  {
+   "add": "a sprinkle of sliced green onion tops and a pinch of smoked paprika over everything. The eggs and their whole glossy yolks stay fully visible",
+   "overlay_en": "Green onion + paprika",
+   "overlay_es": "Cebollita + pimentón"
+  }
+ ],
+ "copy_en": {
+  "youtube_title": "34g Protein Smoky Egg & Veggie Skillet in 30 Minutes 🍳 #shorts",
+  "youtube_description": "Smoky egg & veggie skillet: crispy potatoes, zucchini, red pepper and white beans with smoked paprika, eggs baked right in the pan and our garlic yogurt. 34 g of protein per serving, one pan, 30 minutes.\n\nINGREDIENTS (serves 2)\n• 4 large eggs\n• 9 oz (250 g) baby potatoes, halved\n• 1 zucchini, diced\n• 1 red bell pepper, diced\n• 3 green onions, sliced (whites and greens apart)\n• 1 can (15 oz / 425 g) cannellini beans, drained and rinsed\n• 1 tbsp olive oil\n• 1 tsp smoked paprika\n• ½ cup (140 g) Greek yogurt\n• 1 small garlic clove, grated\n• ½ lemon (juice)\n• Salt + pepper\n\nHOW TO\n1. Heat the oil in a large nonstick or cast-iron skillet over medium heat. Add the potatoes cut side down with a pinch of salt, cover and cook 10 min, until golden and almost tender.\n2. Add the zucchini, bell pepper, green onion whites and smoked paprika. Cook 6 min, stirring, until soft and lightly charred.\n3. Stir in the beans for 2 min to warm through. Season with salt and pepper.\n4. Make 4 wells, crack an egg into each, cover and cook on low for 5–6 min, until the whites are set and the yolks still runny.\n5. Stir the yogurt with the garlic, lemon juice and a pinch of salt.\n6. Split between 2 bowls with 2 eggs each, add the garlic yogurt and finish with the green onion tops and a pinch of paprika.\n\nPer serving: 520 kcal · 34 g protein · 56 g carbs · 17 g fat\n\nSave it for your next lazy brunch 📌 Share it with someone who'd love it, and follow Fit Fork for a new high-protein recipe every day.\n\n#highprotein #onepan #brunch #eggs #shorts",
+  "instagram_caption": "One pan, 34 g of protein 🍳 Crispy potatoes, veggies and white beans with smoked paprika, eggs baked right in and our garlic yogurt on top.\n\nINGREDIENTS (serves 2)\n• 4 large eggs\n• 9 oz (250 g) baby potatoes, halved\n• 1 zucchini, diced\n• 1 red bell pepper, diced\n• 3 green onions, sliced (whites and greens apart)\n• 1 can (15 oz / 425 g) cannellini beans, drained and rinsed\n• 1 tbsp olive oil\n• 1 tsp smoked paprika\n• ½ cup (140 g) Greek yogurt\n• 1 small garlic clove, grated\n• ½ lemon (juice)\n• Salt + pepper\n\nHOW TO\n1. Heat the oil in a large nonstick or cast-iron skillet over medium heat. Add the potatoes cut side down with a pinch of salt, cover and cook 10 min, until golden and almost tender.\n2. Add the zucchini, bell pepper, green onion whites and smoked paprika. Cook 6 min, stirring, until soft and lightly charred.\n3. Stir in the beans for 2 min to warm through. Season with salt and pepper.\n4. Make 4 wells, crack an egg into each, cover and cook on low for 5–6 min, until the whites are set and the yolks still runny.\n5. Stir the yogurt with the garlic, lemon juice and a pinch of salt.\n6. Split between 2 bowls with 2 eggs each, add the garlic yogurt and finish with the green onion tops and a pinch of paprika.\n\nPer serving: 520 kcal · 34 g protein · 56 g carbs · 17 g fat\n\nSave it for your next lazy brunch 📌 Share it with someone who'd love it, and follow Fit Fork for a new high-protein recipe every day.\n\n#highprotein #onepan #brunch #eggs #healthybreakfast #vegetarian #proteinbreakfast #fitfood",
+  "tiktok_caption": "34 g protein smoky egg & veggie skillet, one pan 🍳 Save it #highprotein #onepan #brunch #eggs",
+  "facebook_caption": "This smoky egg & veggie skillet has 34 g of protein per serving and needs just one pan 🍳 Crispy potatoes, zucchini, red pepper and white beans with smoked paprika, eggs baked right in and our garlic yogurt.\n\nINGREDIENTS (serves 2)\n• 4 large eggs\n• 9 oz (250 g) baby potatoes, halved\n• 1 zucchini, diced\n• 1 red bell pepper, diced\n• 3 green onions, sliced (whites and greens apart)\n• 1 can (15 oz / 425 g) cannellini beans, drained and rinsed\n• 1 tbsp olive oil\n• 1 tsp smoked paprika\n• ½ cup (140 g) Greek yogurt\n• 1 small garlic clove, grated\n• ½ lemon (juice)\n• Salt + pepper\n\nHOW TO\n1. Heat the oil in a large nonstick or cast-iron skillet over medium heat. Add the potatoes cut side down with a pinch of salt, cover and cook 10 min, until golden and almost tender.\n2. Add the zucchini, bell pepper, green onion whites and smoked paprika. Cook 6 min, stirring, until soft and lightly charred.\n3. Stir in the beans for 2 min to warm through. Season with salt and pepper.\n4. Make 4 wells, crack an egg into each, cover and cook on low for 5–6 min, until the whites are set and the yolks still runny.\n5. Stir the yogurt with the garlic, lemon juice and a pinch of salt.\n6. Split between 2 bowls with 2 eggs each, add the garlic yogurt and finish with the green onion tops and a pinch of paprika.\n\nPer serving: 520 kcal · 34 g protein · 56 g carbs · 17 g fat\n\nSave it for your next lazy brunch 📌 Share it with someone who'd love it, and follow Fit Fork for a new high-protein recipe every day.",
+  "hashtags": [
+   "#highprotein",
+   "#onepan",
+   "#brunch",
+   "#eggs",
+   "#healthybreakfast",
+   "#vegetarian",
+   "#proteinbreakfast",
+   "#fitfood"
+  ]
+ },
+ "copy_es": {
+  "youtube_title": "Huevos con papas y verduras al pimentón: 34 g de proteína 🍳 #shorts",
+  "youtube_description": "Huevos con papas y verduras al pimentón: papitas doradas, calabacita, pimiento y frijoles blancos con pimentón ahumado, los huevos cocidos en el mismo sartén y nuestro yogur de ajo. 34 g de proteína por porción, un solo sartén, 30 minutos.\n\nINGREDIENTES (2 porciones)\n• 4 huevos grandes\n• 250 g de papitas cambray, a la mitad\n• 1 calabacita (zucchini) en cubos\n• 1 pimiento rojo (morrón) en cubos\n• 3 cebollitas verdes en rodajas (lo blanco y lo verde aparte)\n• 1 lata (425 g) de frijoles blancos, escurridos y enjuagados\n• 1 cda de aceite de oliva\n• 1 cdta de pimentón ahumado\n• ½ taza (140 g) de yogur griego\n• 1 diente de ajo chico rallado\n• ½ limón (el jugo)\n• Sal y pimienta\n\nPREPARACIÓN\n1. Calienta el aceite en un sartén grande antiadherente o de hierro a fuego medio. Pon las papitas con el corte hacia abajo y una pizca de sal, tapa y cocina 10 min, hasta que estén doradas y casi suaves.\n2. Agrega la calabacita, el pimiento, lo blanco de las cebollitas y el pimentón. Cocina 6 min, moviendo, hasta que se suavicen y se doren un poco.\n3. Incorpora los frijoles 2 min para calentarlos. Sazona con sal y pimienta.\n4. Haz 4 huecos, rompe un huevo en cada uno, tapa y cocina a fuego bajo 5–6 min, hasta que la clara esté cocida y la yema siga líquida.\n5. Mezcla el yogur con el ajo, el jugo de limón y una pizca de sal.\n6. Reparte en 2 bowls con 2 huevos cada uno, agrega el yogur de ajo y termina con lo verde de las cebollitas y una pizca de pimentón.\n\nPor porción: 520 kcal · 34 g de proteína · 56 g de carbohidratos · 17 g de grasa\n\nGuárdala para tu próximo brunch 📌 Compártela con alguien a quien le encantaría y sigue a Tenedor Fit para una receta alta en proteína cada día.\n\n#altoenproteina #recetasfit #brunch #huevos #shorts",
+  "instagram_caption": "Un solo sartén, 34 g de proteína 🍳 Papitas doradas, verduras y frijoles blancos con pimentón ahumado, huevos cocidos ahí mismo y nuestro yogur de ajo encima.\n\nINGREDIENTES (2 porciones)\n• 4 huevos grandes\n• 250 g de papitas cambray, a la mitad\n• 1 calabacita (zucchini) en cubos\n• 1 pimiento rojo (morrón) en cubos\n• 3 cebollitas verdes en rodajas (lo blanco y lo verde aparte)\n• 1 lata (425 g) de frijoles blancos, escurridos y enjuagados\n• 1 cda de aceite de oliva\n• 1 cdta de pimentón ahumado\n• ½ taza (140 g) de yogur griego\n• 1 diente de ajo chico rallado\n• ½ limón (el jugo)\n• Sal y pimienta\n\nPREPARACIÓN\n1. Calienta el aceite en un sartén grande antiadherente o de hierro a fuego medio. Pon las papitas con el corte hacia abajo y una pizca de sal, tapa y cocina 10 min, hasta que estén doradas y casi suaves.\n2. Agrega la calabacita, el pimiento, lo blanco de las cebollitas y el pimentón. Cocina 6 min, moviendo, hasta que se suavicen y se doren un poco.\n3. Incorpora los frijoles 2 min para calentarlos. Sazona con sal y pimienta.\n4. Haz 4 huecos, rompe un huevo en cada uno, tapa y cocina a fuego bajo 5–6 min, hasta que la clara esté cocida y la yema siga líquida.\n5. Mezcla el yogur con el ajo, el jugo de limón y una pizca de sal.\n6. Reparte en 2 bowls con 2 huevos cada uno, agrega el yogur de ajo y termina con lo verde de las cebollitas y una pizca de pimentón.\n\nPor porción: 520 kcal · 34 g de proteína · 56 g de carbohidratos · 17 g de grasa\n\nGuárdala para tu próximo brunch 📌 Compártela con alguien a quien le encantaría y sigue a Tenedor Fit para una receta alta en proteína cada día.\n\n#altoenproteina #recetasfit #desayunosaludable #brunch #huevos #vegetariano #unsolosarten #recetasfaciles",
+  "tiktok_caption": "Huevos con verduras al pimentón, 34 g de proteína en un solo sartén 🍳 Guárdala #altoenproteina #recetasfit #brunch #huevos",
+  "facebook_caption": "Estos huevos con papas y verduras al pimentón tienen 34 g de proteína por porción y solo necesitas un sartén 🍳 Papitas doradas, calabacita, pimiento y frijoles blancos con pimentón ahumado, los huevos cocidos ahí mismo y nuestro yogur de ajo.\n\nINGREDIENTES (2 porciones)\n• 4 huevos grandes\n• 250 g de papitas cambray, a la mitad\n• 1 calabacita (zucchini) en cubos\n• 1 pimiento rojo (morrón) en cubos\n• 3 cebollitas verdes en rodajas (lo blanco y lo verde aparte)\n• 1 lata (425 g) de frijoles blancos, escurridos y enjuagados\n• 1 cda de aceite de oliva\n• 1 cdta de pimentón ahumado\n• ½ taza (140 g) de yogur griego\n• 1 diente de ajo chico rallado\n• ½ limón (el jugo)\n• Sal y pimienta\n\nPREPARACIÓN\n1. Calienta el aceite en un sartén grande antiadherente o de hierro a fuego medio. Pon las papitas con el corte hacia abajo y una pizca de sal, tapa y cocina 10 min, hasta que estén doradas y casi suaves.\n2. Agrega la calabacita, el pimiento, lo blanco de las cebollitas y el pimentón. Cocina 6 min, moviendo, hasta que se suavicen y se doren un poco.\n3. Incorpora los frijoles 2 min para calentarlos. Sazona con sal y pimienta.\n4. Haz 4 huecos, rompe un huevo en cada uno, tapa y cocina a fuego bajo 5–6 min, hasta que la clara esté cocida y la yema siga líquida.\n5. Mezcla el yogur con el ajo, el jugo de limón y una pizca de sal.\n6. Reparte en 2 bowls con 2 huevos cada uno, agrega el yogur de ajo y termina con lo verde de las cebollitas y una pizca de pimentón.\n\nPor porción: 520 kcal · 34 g de proteína · 56 g de carbohidratos · 17 g de grasa\n\nGuárdala para tu próximo brunch 📌 Compártela con alguien a quien le encantaría y sigue a Tenedor Fit para una receta alta en proteína cada día.",
+  "hashtags": [
+   "#altoenproteina",
+   "#recetasfit",
+   "#desayunosaludable",
+   "#brunch",
+   "#huevos",
+   "#vegetariano",
+   "#unsolosarten",
+   "#recetasfaciles"
+  ]
+ },
+ "adaptations": [
+  "Our own name",
+  "White beans and Greek yogurt added for 34 g of protein per serving",
+  "Smoked paprika and our garlic yogurt sauce",
+  "Cooked fully on the stove in one pan, covered",
+  "Scaled to 2 servings (2 eggs each) with US and metric units",
+  "12 ingredients, 30 minutes",
+  "Macros recalculated per serving"
+ ]
+}
