@@ -39,6 +39,7 @@ Target 50 to 60 seconds.
   sliding the pan into the oven, chicken sizzling in the skillet). Never a second clip of the same pan.
   The next shot shows the cooked protein (e.g. a whole cooked piece next to it sliced).
   This is the one shot that may leave the overhead view. Cooked food is evenly golden and caramelized, never burnt.
+  Never flip or lift the food in a clip: the AI turns it into a different cut (a flank steak became a ribeye).
   Avoid actions that add new pieces to a pan: the AI duplicates or deforms them. Start the clip with the food
   already on the heat (sizzling, being pressed or slid in), and keep the pan centered and fully in frame.
 - Step photos never copy the finished bowl or add extra dishes: only what the step needs, the napkin and utensils.
@@ -125,3 +126,5 @@ Recalculate the macros per serving after the changes (count the cooking oil). An
   got a plating frame. The thumbnail also shows "Save this". End card now asks to like, save, share and follow, to grow toward monetization.
 - 2026-12-07: Cut cost: Veo only for cooking, Seedance for mixes and the hero, photos for everything else.
 - 2026-12-08: Breaking the egg yolk in the hook looked ugly: the finished-dish clip never breaks, cuts or bites the food.
+- 2026-12-09 (burrito): flipping the steak changed its cut, so cook clips never flip or lift the food. Wraps and
+  burritos build on the open tortilla and finish rolled and cut, the halves large on the plate.

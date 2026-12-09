@@ -78,7 +78,7 @@
    "image_prompt": "The spice-rubbed raw flank steak next to an empty black cast-iron skillet with a thin film of olive oil, on the wooden table.",
    "image_into_prompt": "Close-up, framed tightly from above on a black cast-iron skillet centered on a vintage stovetop: one whole spice-rubbed flank steak searing in the pan, edges browning, a little smoke. Exactly one steak, whole. No people in the frame.",
    "image_after_prompt": "The same skillet with the same single whole flank steak, now seared deep golden brown with a caramelized chili crust. Nothing else changes.",
-   "motion_prompt": "The steak sizzles loudly in the hot pan; a hand with metal tongs presses it down and then flips it once, showing the seared brown side. The steak stays whole and is the only food; only the hand and forearm are visible.",
+   "motion_prompt": "The steak sizzles loudly in the hot pan with a little smoke; a hand with metal tongs presses it down gently. The steak is never flipped or lifted and keeps exactly its shape; it is the only food. Only the hand and forearm are visible.",
    "seconds": 3.5,
    "overlay_en": "Sear 3–4 min per side",
    "overlay_es": "Sella 3–4 min por lado",
@@ -112,7 +112,7 @@
   },
   {
    "kind": "still",
-   "image_prompt": "on a vintage wooden cutting board: on the left half an avocado with the pit and a small bunch of cilantro, on the right neat avocado slices and a little pile of cilantro leaves. No knife.",
+   "image_prompt": "A vintage wooden cutting board: on the left half an avocado with the pit and a small bunch of cilantro, on the right neat avocado slices and a little pile of cilantro leaves. No knife. No plates or bowls anywhere on the table.",
    "seconds": 2,
    "overlay_en": "Avocado + cilantro",
    "overlay_es": "Aguacate + cilantro"
@@ -145,7 +145,7 @@
    "overlay_es": "Yogur de salsa verde"
   },
   {
-   "add": "the tortilla is now rolled up tight into a burrito and cut in half; the two halves sit side by side in the middle of the plate with the cut sides facing the camera, showing the scrambled egg, potatoes, steak, avocado, cilantro and pale green sauce inside. Nothing else on the plate",
+   "add": "the tortilla is now rolled up tight into one big, thick burrito and cut in half; the two large halves fill most of the plate, side by side, the cut sides facing the camera, showing the scrambled egg, potatoes, steak, avocado, cilantro and pale green sauce inside. Nothing else on the plate",
    "finish": true,
    "overlay_en": "Roll + cut in half",
    "overlay_es": "Enrolla y corta"
