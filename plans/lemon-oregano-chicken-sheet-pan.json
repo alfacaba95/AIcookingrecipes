@@ -1,0 +1,165 @@
+{
+ "title_en": "Lemon Oregano Chicken Sheet Pan (48 g Protein)",
+ "title_es": "Pollo al limón y orégano al horno (48 g de proteína)",
+ "hook_en": "Lemon Oregano Chicken Sheet Pan",
+ "hook_es": "Pollo al limón y orégano",
+ "time_en": "35 min",
+ "time_es": "35 min",
+ "servings_en": "Serves 2",
+ "servings_es": "2 porciones",
+ "macros": {
+  "calories": 470,
+  "protein_g": 48,
+  "carbs_g": 18,
+  "fat_g": 22
+ },
+ "ingredients_en": [
+  "2 chicken breasts (12 oz / 340 g)",
+  "1 red bell pepper",
+  "1 zucchini",
+  "1 cup (150 g) cherry tomatoes",
+  "½ red onion",
+  "¼ cup kalamata olives",
+  "2 oz (60 g) feta",
+  "1 tbsp olive oil",
+  "2 garlic cloves + 1 tsp oregano",
+  "1 lemon",
+  "¼ cup (60 g) Greek yogurt",
+  "Salt + pepper"
+ ],
+ "ingredients_es": [
+  "2 pechugas de pollo (340 g)",
+  "1 pimiento rojo (morrón)",
+  "1 calabacita (zucchini)",
+  "1 taza (150 g) de jitomates cherry",
+  "½ cebolla morada",
+  "¼ taza de aceitunas negras",
+  "60 g de queso feta",
+  "1 cda de aceite de oliva",
+  "2 dientes de ajo + 1 cdta de orégano",
+  "1 limón",
+  "¼ taza (60 g) de yogur griego",
+  "Sal y pimienta"
+ ],
+ "hero_prompt": "A round cream stoneware plate, seen from directly above: roasted red bell pepper, zucchini, blistered cherry tomatoes and red onion; slices of golden roasted chicken breast with oregano; kalamata olives and crumbled feta; a dollop of white lemon yogurt at the edge and a lemon wedge.",
+ "bowl_prompt": "An empty round cream stoneware plate in the center, vintage wooden fork and knife to the upper right. Nothing on the plate.",
+ "flatlay_prompt": "Ingredient flat-lay seen from directly above, neatly arranged: two raw chicken breasts on a small plate, one red bell pepper, one zucchini, cherry tomatoes, half a red onion, a small bowl of kalamata olives, a block of feta, a small cruet of olive oil, two garlic cloves, a small dish of dried oregano, one lemon, a small bowl of thick Greek yogurt, salt and a pepper mill.",
+ "hero_motion_prompt": "Gentle steam rises from the warm chicken and roasted vegetables; nothing moves. No hands, no fork, nothing touches the food, nothing else changes.",
+ "meal": "dinner",
+ "shots": [
+  {
+   "kind": "still",
+   "image_prompt": "A vintage wooden cutting board: on the left a whole red bell pepper, a whole zucchini and half a red onion; on the right neat piles of chopped red bell pepper, chopped zucchini, red onion wedges and a handful of cherry tomatoes. No knife.",
+   "seconds": 2.5,
+   "overlay_en": "Pepper, zucchini, onion, tomatoes",
+   "overlay_es": "Pimiento, calabacita, cebolla, jitomate"
+  },
+  {
+   "kind": "clip",
+   "image_prompt": "A dark metal sheet pan with raw chopped red bell pepper, chopped zucchini, cherry tomatoes and red onion wedges in a loose pile, olive oil, minced garlic and dried oregano just poured on top, not yet mixed.",
+   "motion_prompt": "A hand tosses the vegetables on the sheet pan until every piece is glossy with oil and flecked with oregano and garlic, then spreads them out.",
+   "end_prompt": "the chopped red bell pepper, chopped zucchini, cherry tomatoes and red onion wedges are spread out in one even layer on the sheet pan, every piece glossy with olive oil and flecked with oregano and garlic, no pile of seasoning left",
+   "seconds": 4,
+   "overlay_en": "Oil, garlic, oregano",
+   "overlay_es": "Aceite, ajo, orégano"
+  },
+  {
+   "kind": "still",
+   "image_prompt": "Two raw chicken breasts on a small cream stoneware plate, rubbed with olive oil, dried oregano, black pepper and bright yellow lemon zest; a zested lemon beside the plate.",
+   "seconds": 2,
+   "overlay_en": "Lemon zest + oregano",
+   "overlay_es": "Ralladura de limón + orégano"
+  },
+  {
+   "kind": "cook",
+   "image_prompt": "A dark metal sheet pan with two seasoned raw chicken breasts nestled between oiled chopped red bell pepper, chopped zucchini, cherry tomatoes and red onion wedges, on the wooden table.",
+   "image_into_prompt": "Close-up, framed tightly on an open oven: hands in oven mitts sliding a dark metal sheet pan with two seasoned raw chicken breasts and chopped red bell pepper, chopped zucchini, cherry tomatoes and red onion wedges onto the oven rack. Only the oven and the pan in the frame. No face or body.",
+   "image_after_prompt": "The same sheet pan, the two chicken breasts now golden and roasted, the vegetables soft and charred at the edges, the tomatoes blistered, with kalamata olives and crumbled feta scattered over. Nothing else changes.",
+   "motion_prompt": "Hands in oven mitts slide the sheet pan onto the oven rack and pull back. No food is added; only hands and forearms in mitts are visible.",
+   "seconds": 3,
+   "overlay_en": "425°F (220°C), 20–22 min",
+   "overlay_es": "220 °C, 20–22 min"
+  },
+  {
+   "kind": "still",
+   "image_prompt": "A vintage wooden cutting board: on the left one whole golden roasted chicken breast flecked with oregano, on the right a neat fan of thick slices of the same chicken, juicy and white inside. No knife.",
+   "seconds": 2,
+   "overlay_en": "Rest 5 min, slice",
+   "overlay_es": "Reposa 5 min, rebana"
+  },
+  {
+   "kind": "clip",
+   "image_prompt": "A small cream stoneware bowl of thick white Greek yogurt with a squeeze of lemon juice pooled on top, not yet mixed, a small vintage spoon resting in it, half a lemon beside it.",
+   "motion_prompt": "A hand stirs the yogurt with the spoon until the lemon juice is fully mixed in and it is smooth and creamy.",
+   "end_prompt": "the yogurt is completely smooth, creamy and evenly white, no pool of lemon juice left",
+   "seconds": 3,
+   "overlay_en": "Yogurt + lemon",
+   "overlay_es": "Yogur + limón"
+  }
+ ],
+ "build": [
+  {
+   "add": "the base: roasted red bell pepper, zucchini, blistered cherry tomatoes and red onion covering the left half of the plate",
+   "overlay_en": "Roasted veggies",
+   "overlay_es": "Verduras rostizadas"
+  },
+  {
+   "add": "slices of golden roasted chicken breast fanned on the right half of the plate; the vegetables stay fully visible",
+   "overlay_en": "Lemon oregano chicken",
+   "overlay_es": "Pollo al limón"
+  },
+  {
+   "add": "a few kalamata olives and crumbled feta scattered over the vegetables, not over the chicken; the chicken and vegetables stay visible",
+   "overlay_en": "Olives + feta",
+   "overlay_es": "Aceitunas + feta"
+  },
+  {
+   "add": "a dollop of smooth white lemon yogurt at the top edge of the plate beside the chicken, not on it, and a lemon wedge. The chicken slices stay fully visible",
+   "overlay_en": "Lemon yogurt",
+   "overlay_es": "Yogur de limón"
+  }
+ ],
+ "copy_en": {
+  "youtube_title": "48g Protein Lemon Oregano Chicken Sheet Pan 🍋 #shorts",
+  "youtube_description": "Lemon oregano chicken sheet pan: juicy chicken breast roasted with peppers, zucchini, tomatoes and red onion, finished with olives, feta and our lemon yogurt. 48 g of protein per serving, one pan.\n\nINGREDIENTS (serves 2)\n• 2 chicken breasts (12 oz / 340 g total)\n• 1 red bell pepper, chopped\n• 1 zucchini, chopped\n• 1 cup (150 g) cherry tomatoes\n• ½ red onion, cut in wedges\n• ¼ cup kalamata olives\n• 2 oz (60 g) feta, crumbled\n• 1 tbsp olive oil\n• 2 garlic cloves, minced + 1 tsp dried oregano\n• 1 lemon (zest and juice)\n• ¼ cup (60 g) Greek yogurt\n• Salt + pepper\n\nHOW TO\n1. Heat the oven to 425°F (220°C).\n2. On a sheet pan, toss the vegetables with half the oil, the garlic, half the oregano, salt and pepper.\n3. Rub the chicken with the rest of the oil and oregano, the lemon zest, salt and pepper. Nestle it between the vegetables.\n4. Roast 20–22 min, until the chicken reaches 165°F (74°C). Scatter the olives and feta over for the last 5 min.\n5. Rest the chicken 5 min and slice. Stir the yogurt with 1 tbsp lemon juice and a pinch of salt.\n6. Plate the vegetables, chicken, olives and feta with the lemon yogurt on the side and a squeeze of lemon.\n\nPer serving: 470 kcal · 48 g protein · 18 g carbs · 22 g fat\n\nSave it for an easy weeknight dinner 📌 Share it with someone who'd love it, and follow Fit Fork for a new high-protein recipe every day.\n\n#highprotein #sheetpandinner #mediterraneandiet #chickenrecipes #shorts",
+  "instagram_caption": "One sheet pan, 48 g of protein 🍋 Lemon oregano chicken roasted with Mediterranean veggies, olives, feta and our lemon yogurt.\n\nINGREDIENTS (serves 2)\n• 2 chicken breasts (12 oz / 340 g total)\n• 1 red bell pepper, chopped\n• 1 zucchini, chopped\n• 1 cup (150 g) cherry tomatoes\n• ½ red onion, cut in wedges\n• ¼ cup kalamata olives\n• 2 oz (60 g) feta, crumbled\n• 1 tbsp olive oil\n• 2 garlic cloves, minced + 1 tsp dried oregano\n• 1 lemon (zest and juice)\n• ¼ cup (60 g) Greek yogurt\n• Salt + pepper\n\nHOW TO\n1. Heat the oven to 425°F (220°C).\n2. On a sheet pan, toss the vegetables with half the oil, the garlic, half the oregano, salt and pepper.\n3. Rub the chicken with the rest of the oil and oregano, the lemon zest, salt and pepper. Nestle it between the vegetables.\n4. Roast 20–22 min, until the chicken reaches 165°F (74°C). Scatter the olives and feta over for the last 5 min.\n5. Rest the chicken 5 min and slice. Stir the yogurt with 1 tbsp lemon juice and a pinch of salt.\n6. Plate the vegetables, chicken, olives and feta with the lemon yogurt on the side and a squeeze of lemon.\n\nPer serving: 470 kcal · 48 g protein · 18 g carbs · 22 g fat\n\nSave it for an easy weeknight dinner 📌 Share it with someone who'd love it, and follow Fit Fork for a new high-protein recipe every day.\n\n#highprotein #sheetpandinner #mediterraneandiet #chickenrecipes #healthydinner #lowcarb #mealprep #fitfood",
+  "tiktok_caption": "48 g protein lemon oregano chicken, one sheet pan 🍋 Save it #highprotein #sheetpandinner #mediterraneandiet #chickenrecipes",
+  "facebook_caption": "This lemon oregano chicken sheet pan has 48 g of protein per serving and only one pan to wash 🍋 Juicy chicken, roasted peppers, zucchini, tomatoes and red onion, with olives, feta and our lemon yogurt.\n\nINGREDIENTS (serves 2)\n• 2 chicken breasts (12 oz / 340 g total)\n• 1 red bell pepper, chopped\n• 1 zucchini, chopped\n• 1 cup (150 g) cherry tomatoes\n• ½ red onion, cut in wedges\n• ¼ cup kalamata olives\n• 2 oz (60 g) feta, crumbled\n• 1 tbsp olive oil\n• 2 garlic cloves, minced + 1 tsp dried oregano\n• 1 lemon (zest and juice)\n• ¼ cup (60 g) Greek yogurt\n• Salt + pepper\n\nHOW TO\n1. Heat the oven to 425°F (220°C).\n2. On a sheet pan, toss the vegetables with half the oil, the garlic, half the oregano, salt and pepper.\n3. Rub the chicken with the rest of the oil and oregano, the lemon zest, salt and pepper. Nestle it between the vegetables.\n4. Roast 20–22 min, until the chicken reaches 165°F (74°C). Scatter the olives and feta over for the last 5 min.\n5. Rest the chicken 5 min and slice. Stir the yogurt with 1 tbsp lemon juice and a pinch of salt.\n6. Plate the vegetables, chicken, olives and feta with the lemon yogurt on the side and a squeeze of lemon.\n\nPer serving: 470 kcal · 48 g protein · 18 g carbs · 22 g fat\n\nSave it for an easy weeknight dinner 📌 Share it with someone who'd love it, and follow Fit Fork for a new high-protein recipe every day.",
+  "hashtags": [
+   "#highprotein",
+   "#sheetpandinner",
+   "#mediterraneandiet",
+   "#chickenrecipes",
+   "#healthydinner",
+   "#lowcarb",
+   "#mealprep",
+   "#fitfood"
+  ]
+ },
+ "copy_es": {
+  "youtube_title": "Pollo al limón y orégano al horno: 48 g de proteína 🍋 #shorts",
+  "youtube_description": "Pollo al limón y orégano al horno: pechuga jugosa rostizada con pimiento, calabacita, jitomate y cebolla morada, con aceitunas, feta y nuestro yogur de limón. 48 g de proteína por porción, una sola charola.\n\nINGREDIENTES (2 porciones)\n• 2 pechugas de pollo (340 g en total)\n• 1 pimiento rojo (morrón) en trozos\n• 1 calabacita (zucchini) en trozos\n• 1 taza (150 g) de jitomates (tomates) cherry\n• ½ cebolla morada en gajos\n• ¼ taza de aceitunas negras (kalamata)\n• 60 g de queso feta desmoronado\n• 1 cda de aceite de oliva\n• 2 dientes de ajo picados + 1 cdta de orégano seco\n• 1 limón (la ralladura y el jugo)\n• ¼ taza (60 g) de yogur griego\n• Sal y pimienta\n\nPREPARACIÓN\n1. Precalienta el horno a 220 °C (425 °F).\n2. En una charola para horno, mezcla las verduras con la mitad del aceite, el ajo, la mitad del orégano, sal y pimienta.\n3. Unta el pollo con el resto del aceite y del orégano, la ralladura de limón, sal y pimienta. Acomódalo entre las verduras.\n4. Hornea 20–22 min, hasta que el pollo llegue a 74 °C (165 °F). Agrega las aceitunas y el feta los últimos 5 min.\n5. Deja reposar el pollo 5 min y rebánalo. Mezcla el yogur con 1 cda de jugo de limón y una pizca de sal.\n6. Sirve las verduras, el pollo, las aceitunas y el feta con el yogur de limón al lado y un chorrito de limón.\n\nPor porción: 470 kcal · 48 g de proteína · 18 g de carbohidratos · 22 g de grasa\n\nGuárdala para una cena fácil entre semana 📌 Compártela con alguien a quien le encantaría y sigue a Tenedor Fit para una receta alta en proteína cada día.\n\n#altoenproteina #recetasfit #pollo #dietamediterranea #shorts",
+  "instagram_caption": "Una sola charola, 48 g de proteína 🍋 Pollo al limón y orégano con verduras mediterráneas, aceitunas, feta y nuestro yogur de limón.\n\nINGREDIENTES (2 porciones)\n• 2 pechugas de pollo (340 g en total)\n• 1 pimiento rojo (morrón) en trozos\n• 1 calabacita (zucchini) en trozos\n• 1 taza (150 g) de jitomates (tomates) cherry\n• ½ cebolla morada en gajos\n• ¼ taza de aceitunas negras (kalamata)\n• 60 g de queso feta desmoronado\n• 1 cda de aceite de oliva\n• 2 dientes de ajo picados + 1 cdta de orégano seco\n• 1 limón (la ralladura y el jugo)\n• ¼ taza (60 g) de yogur griego\n• Sal y pimienta\n\nPREPARACIÓN\n1. Precalienta el horno a 220 °C (425 °F).\n2. En una charola para horno, mezcla las verduras con la mitad del aceite, el ajo, la mitad del orégano, sal y pimienta.\n3. Unta el pollo con el resto del aceite y del orégano, la ralladura de limón, sal y pimienta. Acomódalo entre las verduras.\n4. Hornea 20–22 min, hasta que el pollo llegue a 74 °C (165 °F). Agrega las aceitunas y el feta los últimos 5 min.\n5. Deja reposar el pollo 5 min y rebánalo. Mezcla el yogur con 1 cda de jugo de limón y una pizca de sal.\n6. Sirve las verduras, el pollo, las aceitunas y el feta con el yogur de limón al lado y un chorrito de limón.\n\nPor porción: 470 kcal · 48 g de proteína · 18 g de carbohidratos · 22 g de grasa\n\nGuárdala para una cena fácil entre semana 📌 Compártela con alguien a quien le encantaría y sigue a Tenedor Fit para una receta alta en proteína cada día.\n\n#altoenproteina #recetasfit #cenasaludable #pollo #dietamediterranea #bajoencarbohidratos #mealprep #recetasfaciles",
+  "tiktok_caption": "Pollo al limón y orégano en una sola charola, 48 g de proteína 🍋 Guárdala #altoenproteina #recetasfit #pollo #dietamediterranea",
+  "facebook_caption": "Este pollo al limón y orégano al horno tiene 48 g de proteína por porción y solo lavas una charola 🍋 Pollo jugoso, pimiento, calabacita, jitomate y cebolla rostizados, con aceitunas, feta y nuestro yogur de limón.\n\nINGREDIENTES (2 porciones)\n• 2 pechugas de pollo (340 g en total)\n• 1 pimiento rojo (morrón) en trozos\n• 1 calabacita (zucchini) en trozos\n• 1 taza (150 g) de jitomates (tomates) cherry\n• ½ cebolla morada en gajos\n• ¼ taza de aceitunas negras (kalamata)\n• 60 g de queso feta desmoronado\n• 1 cda de aceite de oliva\n• 2 dientes de ajo picados + 1 cdta de orégano seco\n• 1 limón (la ralladura y el jugo)\n• ¼ taza (60 g) de yogur griego\n• Sal y pimienta\n\nPREPARACIÓN\n1. Precalienta el horno a 220 °C (425 °F).\n2. En una charola para horno, mezcla las verduras con la mitad del aceite, el ajo, la mitad del orégano, sal y pimienta.\n3. Unta el pollo con el resto del aceite y del orégano, la ralladura de limón, sal y pimienta. Acomódalo entre las verduras.\n4. Hornea 20–22 min, hasta que el pollo llegue a 74 °C (165 °F). Agrega las aceitunas y el feta los últimos 5 min.\n5. Deja reposar el pollo 5 min y rebánalo. Mezcla el yogur con 1 cda de jugo de limón y una pizca de sal.\n6. Sirve las verduras, el pollo, las aceitunas y el feta con el yogur de limón al lado y un chorrito de limón.\n\nPor porción: 470 kcal · 48 g de proteína · 18 g de carbohidratos · 22 g de grasa\n\nGuárdala para una cena fácil entre semana 📌 Compártela con alguien a quien le encantaría y sigue a Tenedor Fit para una receta alta en proteína cada día.",
+  "hashtags": [
+   "#altoenproteina",
+   "#recetasfit",
+   "#cenasaludable",
+   "#pollo",
+   "#dietamediterranea",
+   "#bajoencarbohidratos",
+   "#mealprep",
+   "#recetasfaciles"
+  ]
+ },
+ "adaptations": [
+  "Our own name",
+  "Chicken breast roasted on one sheet pan with the vegetables",
+  "Lemon zest and oregano rub",
+  "Our lemon Greek yogurt sauce",
+  "Feta and olives added only at the end",
+  "12 ingredients, scaled to 2 servings with US and metric units",
+  "Macros recalculated per serving"
+ ]
+}
