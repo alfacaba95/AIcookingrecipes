@@ -16,6 +16,7 @@ When the owner gives feedback, update the rules here and add a line to the feedb
 3. **Steps, 2 to 5 s each.** Cooking steps, then quick prep of every topping, then a shot of the ready-made toppings.
 4. **Plating build, in phases.** Starts from the empty bowl or plate, then: the base (e.g. rice and greens),
    the main protein, all the toppings together, the dressing, then any extra (e.g. a garnish). Smooth cross-fades.
+   Sauces and toppings go beside the main element, never on it: an egg yolk or the protein always stays visible.
    Wraps, burritos, tacos and sandwiches build on the open tortilla or bread on a round plate, then a last
    `finish` stage shows it rolled or closed and cut in half, the filling visible: that is the hero.
 5. **Recipe recap, 5 s.** Dish name, macros per serving (calories, protein, carbs, fat), servings and total time.
@@ -128,3 +129,5 @@ Recalculate the macros per serving after the changes (count the cooking oil). An
 - 2026-12-08: Breaking the egg yolk in the hook looked ugly: the finished-dish clip never breaks, cuts or bites the food.
 - 2026-12-09 (burrito): flipping the steak changed its cut, so cook clips never flip or lift the food. Wraps and
   burritos build on the open tortilla and finish rolled and cut, the halves large on the plate.
+- 2026-12-09 (egg skillet): the yogurt dollops covered both eggs in the finished bowl; sauces now go beside the
+  main element, never over it.
